@@ -23,7 +23,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="../index.html" aria-label="Solar Mobility home"><img src="../assets/logo-dark.svg" alt="" width="104" height="73"><span>Solar Mobility</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/logo-dark.svg" alt="Solar Mobility, home" width="104" height="73"></a>
   <nav aria-label="Main"><a href="../map/index.html" aria-current=page>Players map</a><a href="../tenders/index.html">Tenders</a><a href="../jobs/index.html">Careers</a><a class="cta" href="mailto:info@dja-advisory.com?subject=Solar%20Mobility">Talk to us</a></nav>
 </div></header>
 <main id="main">
@@ -38,7 +38,7 @@
   <label>Country<select id="f-country"><option value="">All countries</option><option value="AT">Austria</option><option value="BE">Belgium</option><option value="DK">Denmark</option><option value="DE">Germany</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JP">Japan</option><option value="NL">Netherlands</option><option value="US">United States</option></select></label>
   <label>Type<select id="f-type"><option value="">All types</option><option value="supplier">Supplier</option><option value="oem">OEM</option><option value="startup">Startup</option><option value="research">Research</option><option value="association">Association</option></select></label>
   <div class="seg" role="group" aria-label="Map view"><button type="button" data-view="europe" aria-pressed="true">Europe</button><button type="button" data-view="world" aria-pressed="false">World</button></div>
-  <p class="count" id="count" aria-live="polite">Showing 21 of 21 players</p>
+  <p class="count" id="count" aria-live="polite">Filter by vehicle class, country or type.</p>
 </div>
 <div class="mapwrap"><div class="mapbox">
 <svg id="map" viewBox="1130.8 225.0 321.2 310.0" data-europe="1130.8 225.0 321.2 310.0" data-world="301.1 140.0 1940.5 700.0" role="img" aria-label="Map of the players; the list below holds the same entries">
@@ -48,7 +48,7 @@
 </div>
 <aside class="mpanel" aria-live="polite">
 <p class="eyebrow" id="mp-eye">How to read the map</p>
-<h2 id="mp-title">21 players, 9 countries</h2>
+<h2 id="mp-title">Solar mobility players</h2>
 <div id="mp-sel" hidden><div id="mp-list"></div><button type="button" class="btn ghost sm" id="reset">Show all players</button></div>
 <div id="mp-help"><p>Select a pin to see who is there. The list below follows your selection and the filters.</p>
 <ul class="legend"><li><span class="dot"></span>One player</li><li><span class="dot">4</span>Several players in one place</li><li><span class="dot gold"></span>Your selection</li></ul>
@@ -205,8 +205,8 @@ return (!s||c.getAttribute('data-seg').split('|').indexOf(s)>-1)&&(!k||c.getAttr
 function apply(){var live={},shown=0;
 cards.forEach(function(c){var ok=match(c);if(ok)live[c.getAttribute('data-g')]=1;var vis=ok&&(!sel||c.getAttribute('data-g')===sel);c.hidden=!vis;c.classList.toggle('hl',!!sel&&vis);if(vis)shown++;});
 pins.forEach(function(p){var g=p.getAttribute('data-g');p.classList.toggle('off',!live[g]);p.classList.toggle('sel',g===sel);});
-cnt.textContent='Showing '+shown+' of '+cards.length+' players';panel();}
-function panel(){var e=document.getElementById('mp-eye'),t=document.getElementById('mp-title'),ps=document.getElementById('mp-sel'),hp=document.getElementById('mp-help'),l=document.getElementById('mp-list');if(!sel){e.textContent='How to read the map';t.textContent='21 players, 9 countries';ps.hidden=true;hp.hidden=false;return;}var pin=document.querySelector('.pin[data-g="'+sel+'"]'),lab=(pin&&pin.getAttribute('aria-label')||'').split(':')[0];e.textContent='Selected';t.textContent=lab;l.textContent='';cards.forEach(function(c){if(c.hidden)return;var d=document.createElement('div');d.className='mp-p';var a=document.createElement('a');a.href='#'+c.id;a.textContent=c.querySelector('h3').textContent;var m=document.createElement('p');m.textContent=c.querySelector('.meta').textContent;d.appendChild(a);d.appendChild(m);l.appendChild(d);});ps.hidden=false;hp.hidden=true;}
+var n=0;cards.forEach(function(c){if(match(c))n++;});cnt.textContent=(fs.value||fc.value||ft.value)?(n+(n===1?' player matches':' players match')+' your filters'):'Filter by vehicle class, country or type.';panel();}
+function panel(){var e=document.getElementById('mp-eye'),t=document.getElementById('mp-title'),ps=document.getElementById('mp-sel'),hp=document.getElementById('mp-help'),l=document.getElementById('mp-list');if(!sel){e.textContent='How to read the map';t.textContent='Solar mobility players';ps.hidden=true;hp.hidden=false;return;}var pin=document.querySelector('.pin[data-g="'+sel+'"]'),lab=(pin&&pin.getAttribute('aria-label')||'').split(':')[0];e.textContent='Selected';t.textContent=lab;l.textContent='';cards.forEach(function(c){if(c.hidden)return;var d=document.createElement('div');d.className='mp-p';var a=document.createElement('a');a.href='#'+c.id;a.textContent=c.querySelector('h3').textContent;var m=document.createElement('p');m.textContent=c.querySelector('.meta').textContent;d.appendChild(a);d.appendChild(m);l.appendChild(d);});ps.hidden=false;hp.hidden=true;}
 function pick(g){sel=(sel===g)?null:g;apply();if(sel){var f=document.querySelector('.player[data-g="'+g+'"]:not([hidden])');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'});}}
 pins.forEach(function(p){p.addEventListener('click',function(){pick(p.getAttribute('data-g'));});
 p.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(p.getAttribute('data-g'));}});});
@@ -219,7 +219,7 @@ window.addEventListener('resize',size);size();apply();
 </script>
 </main>
 <footer><div class="wrap">
-  <p>Solar Mobility is run by Denis Azhar Unternehmensberatung (<span class="nobr">dja-advisory</span>), Auenstr. 4G, 82515 Wolfratshausen · <a href="../impressum/index.html">Impressum</a> · <a href="../datenschutz/index.html">Datenschutz</a> · <a href="../map/index.html">Players map</a> · <a href="../tenders/index.html">Tenders</a> · <a href="../jobs/index.html">Careers</a></p>
+  <p><a href="../impressum/index.html">Impressum</a> · <a href="../datenschutz/index.html">Datenschutz</a> · <a href="../map/index.html">Players map</a> · <a href="../tenders/index.html">Tenders</a> · <a href="../jobs/index.html">Careers</a></p>
 </div></footer>
 </body>
 </html>
