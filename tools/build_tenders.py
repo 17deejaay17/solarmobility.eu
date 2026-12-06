@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Build tenders/index.html from website sheet rows (CTO-158, design CTO-R39).
+
+Usage: python3 tools/build_tenders.py ROWS.json BUILD_DATE(dd.mm.yyyy)
+
+ROWS.json is a list of row objects with the website sheet header. It is read
+from outside the repo and never committed. Only rows that pass are rendered;
+held back rows are only counted (N), none of their fields reach the output.
+Python 3 standard library only.
+"""
+import html, json, re, sys, datetime, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "tenders" / "index.html"
+
+CONFIG = {
+    "cutoff": "2026-11-30",          # CCO-F171
+    "release": "2027-01-01",         # LEGAL-R39 (b)
+}
+
+# Strings. DRAFT = CCO-R165 Option A, waiting for Legal (CCO-N104).
+S = {
+    "h1": "Public vehicle tenders: solar on the vehicle and energy scoring",  # DRAFT, new, not in CCO-R165
+    "lead": "EU tender watch: public vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost, each with its source. No completeness guarantee.",  # DRAFT CCO-R165 (1)
+    "meta": "EU tender watch for vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost. Each links to its source. No completeness guarantee.",  # DRAFT CCO-R165 (2), (3)
+    "use_hint": "The shaded note under each tender says how suppliers can use it.",
+    "tsrc": "Notices published up to 30 November 2026, from our weekly search of the sources listed in our <a href=\"#method\">method</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R39 (a)
+    "method": "<b>Method:</b> every week we search TED, the EU's official journal for public tenders above the EU thresholds from all member states, and these national portals: BOAMP (France), Find a Tender (UK), oeffentlichevergabe.de (Germany) and Polish procurement portals; we also search the web, including trade press. "
+              "We list a vehicle tender when its specification asks for solar on the vehicle, or when its published award criteria score energy use, fuel, CO2 or lifecycle cost; the criterion is shown as published, with its weight where the notice gives one. "  # DRAFT CCO-R165 (5)
+              "Notices below the EU thresholds therefore come mainly from those portals and from press reports. Each tender links to the source we read. Where that source is a press report, a company release or a tender aggregator rather than the official notice or the buyer's own page, the details are as reported there and may differ from the official notice, which is binding.",  # LEGAL-R41 (A)
+    "sec1": "Solar on the vehicle in the specification",  # DRAFT CCO-R165 (6)
+    "sec1_desc": "Tenders where PV on the bus or truck is required, scored or in the delivered spec.",
+    "sec2": "Energy, fuel, CO2 or lifecycle cost in the award criteria",  # DRAFT CCO-R165 (6)
+    "held_n": "{n} newer notices, published since 1 December 2026, will be listed here in full from 1 January 2027.",  # LEGAL-R39 (b)
+    "held_0": "Notices published since 1 December 2026 will be listed here in full from 1 January 2027.",  # LEGAL-R39 (b)
+    "use_open": "OPEN. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the deadline and the documents.",  # DRAFT CCO-R165 (8)
+    "use_awarded": "Awarded. The buyer scored energy, fuel, CO2 or lifecycle cost in this award; a reference for its next vehicle tender.",  # DRAFT CCO-R165 (8)
+    "use_other": "Closed or status not confirmed. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the status.",  # DRAFT CCO-R165 (8)
+    "sources": "Sources: TED (Tenders Electronic Daily), national procurement portals, buyers' own pages, tender aggregators, press reports and company press releases. Contacts are the buyers' procurement offices or platforms. Last updated: {build}.",  # LEGAL-R41 (B)
+}
+
+WAITLIST_MAILTO = ("mailto:info@dja-advisory.com?subject=Tender%20alert%20waitlist&amp;body=Please%20put%20me%20on%20the%20waitlist%20for%20the%20planned%20paid%20ad%20hoc%20tender%20alerts.%20I%20agree%20that%20Denis%20Azhar%20Unternehmensberatung%20emails%20me%20once%20at%20this%20address%20if%20and%20when%20they%20start.%20I%20can%20withdraw%20this%20at%20any%20time%20by%20email%20to%20info%40dja-advisory.com.%20Privacy%3A%20https%3A%2F%2Fsolarmobility.eu%2Fdatenschutz%2F")
+ALERTBOX = ('<div class="alertbox"><p><b>Want email alerts for new tenders as we find them?</b> We plan paid ad hoc tender alerts from 2027. Join the free waitlist and we email you once if and when they start.</p>'  # LEGAL-R39 (d)
+            '<div class="act"><a class="btn" href="' + WAITLIST_MAILTO + '">Join the alert waitlist</a>'
+            '<span class="small muted">Opens your email app. We use your address only for that one email; you can withdraw at any time. <a href="../datenschutz/index.html#warteliste">Privacy policy</a></span></div></div>')  # LEGAL-R38 (4), (5)
+
+COUNTRIES = {"PL": "Poland", "DE": "Germany", "CZ": "Czechia", "RO": "Romania", "ES": "Spain", "FR": "France",
+             "IT": "Italy", "BG": "Bulgaria", "CH": "Switzerland", "NL": "Netherlands", "AT": "Austria",
+             "HU": "Hungary", "SK": "Slovakia", "SI": "Slovenia", "BE": "Belgium", "DK": "Denmark", "SE": "Sweden",
+             "FI": "Finland", "PT": "Portugal", "IE": "Ireland", "LU": "Luxembourg", "LT": "Lithuania",
+             "LV": "Latvia", "EE": "Estonia", "GR": "Greece", "HR": "Croatia", "GB": "United Kingdom", "NO": "Norway"}
+
+e = lambda s: html.escape(s or "", quote=True)
+
+
+def first_date(s):
+    m = re.search(r"(\d{2})\.(\d{2})\.(\d{4})", s or "")
+    return datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+
+
+def nf(s):
+    s = (s or "").strip()
+    return "" if (not s or s.upper().startswith("NOT FOUND") or s.startswith("[open")) else s
+
+
+def passes(r, build_iso):
+    """Same rule as CTO-R39: publish yes and verified, then the date rule. Returns 'show', 'held' or None."""
+    if r.get("publish", "").strip().lower() != "yes" or not r.get("verified_by", "").strip():
+        return None
+    if r.get("section") not in ("vehicle", "energy criteria"):
+        return None
+    vf = r.get("visible_from", "").strip()
+    nd = r.get("notice_date", "").strip()
+    eff = vf if vf else (nd if (nd and nd <= CONFIG["cutoff"]) else CONFIG["release"])
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", nd or "") and not vf:
+        eff = CONFIG["release"]
+    return "show" if eff <= build_iso else "held"
+
+
+def state(r, build):
+    st = (r.get("status") or "").lower()
+    dl = first_date(r.get("deadline_or_opening"))
+    if st.startswith("open"):
+        if dl and dl >= build:
+            return "open", "Open"
+        return "other", "Deadline passed"
+    if st.startswith("awarded"):
+        return "awarded", "Awarded"
+    if st.startswith("cancel"):
+        return "other", "Cancelled"
+    if st.startswith("closed"):
+        return "other", "Closed"
+    return "other", "Status not confirmed"
+
+
+def domain(u):
+    m = re.match(r"https?://(?:www\.)?([^/]+)", u or "")
+    return m.group(1) if m else u
+
+
+def contact_html(r):
+    c = nf(r.get("contact"))
+    src = nf(r.get("contact_source"))
+    if not c:
+        out = "Contracting office named in the notice"
+    else:
+        parts = []
+        for p in c.split(";"):
+            p = p.strip()
+            m = re.match(r"^(\S+@\S+?)(\s.*)?$", p)
+            u = re.match(r"^(https?://\S+)(\s.*)?$", p)
+            if m:
+                parts.append('<a href="mailto:%s">%s</a>%s' % (e(m.group(1)), e(m.group(1)), e(m.group(2) or "")))
+            elif u:
+                parts.append('<a href="%s" rel="noopener">%s</a>%s' % (e(u.group(1)), e(re.sub(r"^https?://(www\.)?", "", u.group(1)).rstrip("/")), e(u.group(2) or "")))
+            else:
+                parts.append(e(p))
+        out = "; ".join(parts)
+    if src:
+        out += ' <span class="muted small">(per %s)</span>' % e(src)
+    return out
+
+
+def article(r, build, sec):
+    key, badge = state(r, build)
+    tid = "t-" + re.sub(r"[^a-z0-9-]", "-", r["tender_id"].lower())
+    if sec == 1:
+        kind = {"required": "Required", "scored": "Scored", "in delivered spec": "In the delivered spec"}.get(r["solar_in_spec"].strip().lower(), r["solar_in_spec"])
+        spec = ("Solar in the spec", "%s: %s" % (kind, r["solar_detail"]))
+        use = r.get("how_to_use", "")
+        use = re.sub(r"^(Closed|Awarded|Open[^.]*)\.\s*", "", use) if use else use
+    else:
+        spec = ("Award criteria", "Scored: " + r["solar_detail"])  # CCO-R165 (7)
+        use = S["use_" + key]
+    dl = nf(r.get("deadline_or_opening")) or "not stated in the notice"
+    status_txt = (r.get("status") or "").strip()
+    status_txt = (status_txt[:1].upper() + status_txt[1:]) if status_txt and status_txt.lower() != "unknown" else "Status not confirmed"
+    notice = nf(r.get("official_notice"))
+    src = r.get("source_url", "")
+    src_html = '<p><a href="%s" rel="noopener">%s</a>, retrieved %s</p>' % (e(src), e(domain(src)), e(r.get("retrieved", "")))
+    if notice:
+        src_html += '<p class="n">Notice: %s</p>' % e(notice)
+    country = COUNTRIES.get(r["country"].strip(), r["country"].strip())
+    return ('<article class="tender%s" id="%s" data-open="%s"><div class="top"><div><h3>%s</h3><p class="buyer">%s · %s</p></div><span class="badge">%s</span></div>\n'
+            '<div class="facts">\n'
+            '<div><p class="k">%s</p><p>%s</p></div>\n'
+            '<div><p class="k">Status and deadline</p><p>%s · %s</p></div>\n'
+            '<div><p class="k">Source</p>%s</div>\n'
+            '<div><p class="k">Contact</p><p>%s</p></div>\n'
+            '</div>\n<p class="use">%s</p>\n</article>') % (
+        " open" if key == "open" else "", tid, "1" if key == "open" else "0", e(r["what_is_bought"]), e(r["buyer"]), e(country), e(badge),
+        e(spec[0]), e(spec[1]), e(status_txt), e(dl), src_html, contact_html(r), e(use))
+
+
+def sort_key(r, build):
+    key, _ = state(r, build)
+    dl = first_date(r.get("deadline_or_opening")) or datetime.date(1900, 1, 1)
+    nd = r.get("notice_date") or ""
+    return (0 if key == "open" else 1, dl.toordinal() if key == "open" else -int(nd.replace("-", "") or 0))
+
+
+def main():
+    rows = json.load(open(sys.argv[1]))
+    build_s = sys.argv[2]
+    build = datetime.datetime.strptime(build_s, "%d.%m.%Y").date()
+    shown, n_held = [], 0
+    for r in rows:
+        p = passes(r, build.isoformat())
+        if p == "show":
+            shown.append(r)
+        elif p == "held":
+            n_held += 1
+    ids = [r["tender_id"] for r in shown]
+    if len(ids) != len(set(ids)):
+        sys.exit("duplicate tender_id, abort")
+    s1 = [r for r in shown if r["section"] == "vehicle"]
+    s2 = sorted([r for r in shown if r["section"] == "energy criteria"], key=lambda r: sort_key(r, build))
+    opens = sorted([r for r in shown if state(r, build)[0] == "open"], key=lambda r: first_date(r["deadline_or_opening"]))
+    tpl = OUT.read_text(encoding="utf-8")
+    head_end = tpl.index('<div class="page-head">')
+    script_start = tpl.index("<script>\n(function(){")
+    head = tpl[:head_end]
+    script = tpl[script_start:]
+    head = re.sub(r'(<meta content=")[^"]*(" name="description"/>)', lambda m: m.group(1) + e(S["meta"]) + m.group(2), head)
+    head = re.sub(r'(<meta content=")[^"]*(" property="og:description"/>)', lambda m: m.group(1) + e(S["meta"]) + m.group(2), head)
+    script = re.sub(r"BUILD='[0-9.]+'", "BUILD='%s'" % build_s, script)
+    total = len(shown)
+    parts = [
+        '<div class="page-head"><p class="eyebrow">Tenders</p>\n<h1>%s</h1>\n<p class="lead">%s</p><p class="muted">%s</p>\n' % (e(S["h1"]), e(S["lead"]), e(S["use_hint"])),
+        '<div class="actions"><a class="btn" href="%s">Join the alert waitlist</a><a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Solar%%20Mobility">Talk to us</a></div>\n</div>\n' % WAITLIST_MAILTO,
+    ]
+    for i, r in enumerate(opens[:3]):
+        parts.append('<div class="opennow"%s><span class="tagg">Open now</span><p><b>%s:</b> %s. Deadline %s.</p><a href="#t-%s">Go to this tender</a></div>' % (
+            ' style="margin-bottom:12px"' if i < min(3, len(opens)) - 1 else "", e(r["buyer"]), e(r["what_is_bought"].rstrip(".")), e(nf(r["deadline_or_opening"])), e(r["tender_id"].lower())))
+    parts.append('<p class="tsrc">%s</p>\n' % S["tsrc"])
+    parts.append('<div class="method" id="method"><p>%s</p></div>\n' % S["method"].replace("'", "&#x27;").replace("&#x27;", "'"))
+    parts.append('<div class="heldback"><p>%s</p></div>\n' % e(S["held_n"].format(n=n_held) if n_held > 0 else S["held_0"]))
+    parts.append(ALERTBOX + "\n")
+    parts.append('<div class="fnote"><p id="fnote-text" aria-live="polite">Showing all %d listed tenders, open and closed.</p><button type="button" class="btn ghost" id="ftoggle" hidden></button></div>\n' % total)
+    parts.append('<div id="tlist">')
+    if s1:
+        parts.append('<div class="tsection"><h2 class="h2s">%s <span class="muted cnt" style="font-size:18px">(%d)</span></h2><p class="muted">%s</p>' % (e(S["sec1"]), len(s1), e(S["sec1_desc"])))
+        parts.append("".join(article(r, build, 1) for r in s1) + "</div>\n")
+    if s2:
+        parts.append('<div class="tsection"><h2 class="h2s">%s <span class="muted cnt" style="font-size:18px">(%d)</span></h2>' % (e(S["sec2"]), len(s2)))
+        parts.append("".join(article(r, build, 2) for r in s2) + "</div>")
+    parts.append("</div>\n")
+    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p>%s</p>\n<p>Know a tender we missed? Write to <a href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % e(S["sources"].format(build=build_s)))
+    out = head + "".join(parts) + script
+    # fail closed: no held back tender id may appear
+    for r in rows:
+        if passes(r, build.isoformat()) == "held" and r["tender_id"].lower() in out.lower():
+            sys.exit("held back row leaked: abort")
+    OUT.write_text(out, encoding="utf-8")
+    print("shown %d (vehicle %d, energy %d), open %d, held back N=%d" % (total, len(s1), len(s2), len(opens), n_held))
+
+
+if __name__ == "__main__":
+    main()
