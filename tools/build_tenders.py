@@ -18,26 +18,36 @@ CONFIG = {
     "release": "2027-01-01",         # LEGAL-R39 (b)
 }
 
-# Strings. DRAFT = CCO-R165 Option A, waiting for Legal (CCO-N104).
+# Strings. Cleared: LEGAL-R44, LEGAL-R46, LEGAL-R47, LEGAL-N40 (06.12.2026).
 S = {
-    "h1": "Public vehicle tenders: solar on the vehicle and energy scoring",  # DRAFT, new, not in CCO-R165
-    "lead": "EU tender watch: public vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost, each with its source. No completeness guarantee.",  # DRAFT CCO-R165 (1)
-    "meta": "EU tender watch for vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost. Each links to its source. No completeness guarantee.",  # DRAFT CCO-R165 (2), (3)
+    "h1": "Public vehicle tenders: solar on the vehicle and energy scoring",  # LEGAL-R44
+    "lead": "EU tender watch: public vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost, each with its source. No completeness guarantee.",  # LEGAL-R44 (1)
+    "meta": "EU tender watch for vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost. Each links to its source. No completeness guarantee.",  # LEGAL-R44 (2), (3)
     "use_hint": "The shaded note under each tender says how suppliers can use it.",
-    "tsrc": "Notices published up to 30 November 2026, from our weekly search of the sources listed in our <a href=\"#method\">method</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R39 (a)
+    "tsrc": "Notices published up to 30 November 2026, from our weekly search of the sources listed in our <a href=\"#method\">method</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R39 (a), method variant
+    "tsrc_a1": "Notices published up to 30 November 2026, from our weekly search of the <a href=\"#sources\">sources listed at the end of this page</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R47 (A1)
+    "t1": "English award criteria are our translations, made with machine translation, with the original wording shown beneath. Titles are shown in English: where the original title is shown beneath, the English title is our translation; where it is not, it is the notice's English title or our short description of what is bought. Rows marked \"Our summary\" show our English summary of the notice instead. Translations, descriptions and summaries may contain errors; the official notice in its original language is binding.",  # LEGAL-R48 (T1, replaces LEGAL-R46 T1)
+    "t3": "Our summary: ",  # LEGAL-R46 (T3)
+    "b2": "Our view: solar on the vehicle can lower energy and fuel use. Whether it earns points depends on how each tender measures the criterion, for example a standard test cycle or the bidder's own figures; check the tender documents.",  # LEGAL-R44 (B2)
     "method": "<b>Method:</b> every week we search TED, the EU's official journal for public tenders above the EU thresholds from all member states, and these national portals: BOAMP (France), Find a Tender (UK), oeffentlichevergabe.de (Germany) and Polish procurement portals; we also search the web, including trade press. "
-              "We list a vehicle tender when its specification asks for solar on the vehicle, or when its published award criteria score energy use, fuel, CO2 or lifecycle cost; the criterion is shown as published, with its weight where the notice gives one. "  # DRAFT CCO-R165 (5)
+              "We list a vehicle tender when its specification asks for solar on the vehicle, or when its published award criteria score energy use, fuel, CO2 or lifecycle cost; the criterion is shown as published, in English with the original wording beneath, with its weight where the notice gives one. "  # LEGAL-R44 (5) with LEGAL-R46 t4 ending
               "Notices below the EU thresholds therefore come mainly from those portals and from press reports. Each tender links to the source we read. Where that source is a press report, a company release or a tender aggregator rather than the official notice or the buyer's own page, the details are as reported there and may differ from the official notice, which is binding.",  # LEGAL-R41 (A)
-    "sec1": "Solar on the vehicle in the specification",  # DRAFT CCO-R165 (6)
+    "sec1": "Solar on the vehicle in the tender or the delivered vehicles",  # LEGAL-R44 (6), CCO-N109 (2)
     "sec1_desc": "Tenders where PV on the bus or truck is required, scored or in the delivered spec.",
-    "sec2": "Energy, fuel, CO2 or lifecycle cost in the award criteria",  # DRAFT CCO-R165 (6)
+    "sec2": "Energy, fuel, CO2 or lifecycle cost in the award criteria",  # LEGAL-R44 (6)
     "held_n": "{n} newer notices, published since 1 December 2026, will be listed here in full from 1 January 2027.",  # LEGAL-R39 (b)
     "held_0": "Notices published since 1 December 2026 will be listed here in full from 1 January 2027.",  # LEGAL-R39 (b)
-    "use_open": "OPEN. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the deadline and the documents.",  # DRAFT CCO-R165 (8)
-    "use_awarded": "Awarded. The buyer scored energy, fuel, CO2 or lifecycle cost in this award; a reference for its next vehicle tender.",  # DRAFT CCO-R165 (8)
-    "use_other": "Closed or status not confirmed. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the status.",  # DRAFT CCO-R165 (8)
-    "sources": "Sources: TED (Tenders Electronic Daily), national procurement portals, buyers' own pages, tender aggregators, press reports and company press releases. Contacts are the buyers' procurement offices or platforms. Last updated: {build}.",  # LEGAL-R41 (B)
+    "use_open": "OPEN. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the deadline and the documents.",  # LEGAL-R44 (8)
+    "use_awarded": "Awarded. The buyer scored energy, fuel, CO2 or lifecycle cost in this award; useful as a reference if it tenders again.",  # LEGAL-R44 (8), only where an award notice confirms the award
+    "use_other": "Closed or status not confirmed. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the status.",  # LEGAL-R44 (8)
+    "sources": "Sources: TED (Tenders Electronic Daily), national procurement portals, buyers' own pages, tender aggregators, press reports and company press releases. Contacts are the buyers' procurement offices or platforms. Last updated: {build}.",  # LEGAL-R41 (B), method variant
+    "sources_s1": "Sources: every week we search TED (Tenders Electronic Daily), the EU's official journal for tenders above the EU thresholds, and national procurement portals in France, the UK, Germany and Poland, so tenders below the EU thresholds come mainly from those countries and from press reports. We also use buyers' own pages, tender aggregators and company press releases. Where a row's source is not the official notice or the buyer's page, the details are as reported there and may differ from the official notice, which is binding. Contacts are the buyers' procurement offices or platforms. Last updated: {build}.",  # LEGAL-R47 (S1)
 }
+
+LANGS = {"pl": "Polish", "de": "German", "ro": "Romanian", "cs": "Czech", "fr": "French", "es": "Spanish",
+         "bg": "Bulgarian", "it": "Italian", "nl": "Dutch"}
+# T3 'Our summary: ' follows the V/F rule in texts(), no fixed list (CCO-N112).
+BANNED = ("NOT FOUND", "unknown", "[open")  # case insensitive, asserted on every built file
 
 WAITLIST_MAILTO = ("mailto:info@dja-advisory.com?subject=Tender%20alert%20waitlist&amp;body=Please%20put%20me%20on%20the%20waitlist%20for%20the%20planned%20paid%20ad%20hoc%20tender%20alerts.%20I%20agree%20that%20Denis%20Azhar%20Unternehmensberatung%20emails%20me%20once%20at%20this%20address%20if%20and%20when%20they%20start.%20I%20can%20withdraw%20this%20at%20any%20time%20by%20email%20to%20info%40dja-advisory.com.%20Privacy%3A%20https%3A%2F%2Fsolarmobility.eu%2Fdatenschutz%2F")
 ALERTBOX = ('<div class="alertbox"><p><b>Want email alerts for new tenders as we find them?</b> We plan paid ad hoc tender alerts from 2027. Join the free waitlist and we email you once if and when they start.</p>'  # LEGAL-R39 (d)
@@ -121,35 +131,92 @@ def contact_html(r):
     return out
 
 
+def lang_name(r):
+    return LANGS.get((r.get("source_language") or "").strip().lower())
+
+
+def texts(r):
+    """Title and criterion text shown as main text (columns U, V with fallback to E, F), original beneath.
+    Returns dict: title, title_orig, detail, detail_orig, summary (T3), lang."""
+    E_, F_ = (r.get("what_is_bought") or "").strip(), (r.get("solar_detail") or "").strip()
+    U_, V_ = (r.get("title_en") or "").strip(), (r.get("solar_detail_en") or "").strip()
+    lang = (r.get("source_language") or "").strip().lower()
+    nonen = lang not in ("", "en")
+    title, detail = U_ or E_, V_ or F_
+    t_orig = E_ if (U_ and U_ != E_) else None
+    d_orig = F_ if (V_ and V_ != F_) else None
+    summary = nonen and not d_orig  # T3 by the V/F rule: non English row whose V is empty or equals F (no translation to put beside an original)
+    return {"title": title, "title_orig": t_orig, "detail": detail, "detail_orig": d_orig, "summary": summary, "lang": lang, "nonen": nonen}
+
+
+_NUM = r"\d+(?:[.,]\d+)?"
+_TOK = r"(?:%s\s*(?:percent|points?)\b|(?:T\d+ points|weight): see the official notice)" % _NUM
+# English weight parentheticals: whole parenthesis made only of English weight words ...
+WEIGHT_PAREN = re.compile(r"\s*\((?:%s(?: in (?:one|the other) lots?)?(?:, )?)+\)" % _TOK, re.I)
+# ... or an English weight token inside a parenthesis of the notice's own words, e.g. '(maxim 15 puncte, 15 percent)'
+WEIGHT_PART = [re.compile(r"(?<=\()%s, " % _TOK, re.I), re.compile(r", %s(?=\))" % _TOK, re.I)]
+WEIGHT_TOK = re.compile(_TOK, re.I)
+
+
+def strip_weight(text):
+    """LEGAL-R48 (1): the original line holds the notice's own words, no English weight word
+    ('(n percent)', '(n points)', '(weight: see the official notice)') anywhere in it.
+    Returns (text without them, list of stripped weight tokens)."""
+    text = text or ""
+    toks = [m.group(0) for m in WEIGHT_TOK.finditer(text)]
+    out = WEIGHT_PAREN.sub("", text)
+    for rx in WEIGHT_PART:
+        out = rx.sub("", out)
+    return re.sub(r"\s{2,}", " ", out).strip(), toks
+
+
+def orig_line(text, lang, cls="orig"):
+    name = LANGS.get(lang)
+    if not text or not name:
+        return ""
+    return '<p class="%s">Original (%s): %s</p>' % (cls, name, e(text))
+
+
+def award_confirmed(r):
+    """LEGAL-R44 (8): the awarded line only where an award notice confirms the award."""
+    return bool(re.search(r"award notice", r.get("deadline_or_opening") or "", re.I))
+
+
 def article(r, build, sec):
     key, badge = state(r, build)
+    t = texts(r)
     tid = "t-" + re.sub(r"[^a-z0-9-]", "-", r["tender_id"].lower())
+    detail = (S["t3"] if t["summary"] else "") + t["detail"]
     if sec == 1:
         kind = {"required": "Required", "scored": "Scored", "in delivered spec": "In the delivered spec"}.get(r["solar_in_spec"].strip().lower(), r["solar_in_spec"])
-        spec = ("Solar in the spec", "%s: %s" % (kind, r["solar_detail"]))
+        spec = ("Solar in the spec", "%s: %s" % (kind, detail))
         use = r.get("how_to_use", "")
         use = re.sub(r"^(Closed|Awarded|Open[^.]*)\.\s*", "", use) if use else use
     else:
-        spec = ("Award criteria", "Scored: " + r["solar_detail"])  # CCO-R165 (7)
-        use = S["use_" + key]
-    dl = nf(r.get("deadline_or_opening")) or "not stated in the notice"
+        spec = ("Award criteria", "Scored: " + detail)  # LEGAL-R44 (7): the weight is part of the criterion text or reads '(weight: see the official notice)'
+        use = S["use_awarded"] if (key == "awarded" and award_confirmed(r)) else (S["use_other"] if key == "awarded" else S["use_" + key])
+    dl = nf(r.get("deadline_or_opening")) or "not stated"
     status_txt = (r.get("status") or "").strip()
-    status_txt = (status_txt[:1].upper() + status_txt[1:]) if status_txt and status_txt.lower() != "unknown" else "Status not confirmed"
+    if not status_txt or status_txt.lower().startswith("unknown"):
+        status_txt = "Status not confirmed"
+    status_txt = status_txt[:1].upper() + status_txt[1:]
+    sd = status_txt if dl.lower() == status_txt.lower() else "%s · %s" % (status_txt, dl)
     notice = nf(r.get("official_notice"))
     src = r.get("source_url", "")
     src_html = '<p><a href="%s" rel="noopener">%s</a>, retrieved %s</p>' % (e(src), e(domain(src)), e(r.get("retrieved", "")))
     if notice:
         src_html += '<p class="n">Notice: %s</p>' % e(notice)
     country = COUNTRIES.get(r["country"].strip(), r["country"].strip())
-    return ('<article class="tender%s" id="%s" data-open="%s"><div class="top"><div><h3>%s</h3><p class="buyer">%s · %s</p></div><span class="badge">%s</span></div>\n'
+    return ('<article class="tender%s" id="%s" data-open="%s"><div class="top"><div><h3>%s</h3>%s<p class="buyer">%s · %s</p></div><span class="badge">%s</span></div>\n'
             '<div class="facts">\n'
-            '<div><p class="k">%s</p><p>%s</p></div>\n'
-            '<div><p class="k">Status and deadline</p><p>%s · %s</p></div>\n'
+            '<div><p class="k">%s</p><p>%s</p>%s</div>\n'
+            '<div><p class="k">Status and deadline</p><p>%s</p></div>\n'
             '<div><p class="k">Source</p>%s</div>\n'
             '<div><p class="k">Contact</p><p>%s</p></div>\n'
             '</div>\n<p class="use">%s</p>\n</article>') % (
-        " open" if key == "open" else "", tid, "1" if key == "open" else "0", e(r["what_is_bought"]), e(r["buyer"]), e(country), e(badge),
-        e(spec[0]), e(spec[1]), e(status_txt), e(dl), src_html, contact_html(r), e(use))
+        " open" if key == "open" else "", tid, "1" if key == "open" else "0", e(t["title"]), orig_line(t["title_orig"], t["lang"]),
+        e(r["buyer"]), e(country), e(badge),
+        e(spec[0]), e(spec[1]), orig_line(strip_weight(t["detail_orig"])[0], t["lang"]), e(sd), src_html, contact_html(r), e(use))
 
 
 def sort_key(r, build):
@@ -160,8 +227,10 @@ def sort_key(r, build):
 
 
 def main():
-    rows = json.load(open(sys.argv[1]))
-    build_s = sys.argv[2]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    keep_method = "--method" in sys.argv
+    rows = json.load(open(args[0]))
+    build_s = args[1]
     build = datetime.datetime.strptime(build_s, "%d.%m.%Y").date()
     shown, n_held = [], 0
     for r in rows:
@@ -173,6 +242,26 @@ def main():
     ids = [r["tender_id"] for r in shown]
     if len(ids) != len(set(ids)):
         sys.exit("duplicate tender_id, abort")
+    # LEGAL-R46 t3: every shown row with a source language other than English shows T2 (original line) or T3 (Our summary)
+    n_t2 = n_t3 = n_nonen = n_w = 0
+    for r in shown:
+        t = texts(r)
+        if t["nonen"]:
+            n_nonen += 1
+            if not (t["title_orig"] or t["detail_orig"] or t["summary"]):
+                sys.exit("translation assert failed for " + r["tender_id"])
+            if t["title_orig"] or t["detail_orig"]:
+                n_t2 += 1
+        if t["summary"]:
+            n_t3 += 1
+        # LEGAL-R48 assert 2: every weight stripped from the original line stands in the English Scored line of the row
+        if t["detail_orig"]:
+            for w in strip_weight(t["detail_orig"])[1]:
+                if w.lower() not in t["detail"].lower():
+                    sys.exit("stripped weight %s not in Scored line of %s" % (w, r["tender_id"]))
+                n_w += 1
+        if t["nonen"] and not LANGS.get(t["lang"]):
+            sys.exit("unknown source language for " + r["tender_id"])
     s1 = [r for r in shown if r["section"] == "vehicle"]
     s2 = sorted([r for r in shown if r["section"] == "energy criteria"], key=lambda r: sort_key(r, build))
     opens = sorted([r for r in shown if state(r, build)[0] == "open"], key=lambda r: first_date(r["deadline_or_opening"]))
@@ -189,11 +278,19 @@ def main():
         '<div class="page-head"><p class="eyebrow">Tenders</p>\n<h1>%s</h1>\n<p class="lead">%s</p><p class="muted">%s</p>\n' % (e(S["h1"]), e(S["lead"]), e(S["use_hint"])),
         '<div class="actions"><a class="btn" href="%s">Join the alert waitlist</a><a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Solar%%20Mobility">Talk to us</a></div>\n</div>\n' % WAITLIST_MAILTO,
     ]
+    # line (a), then T1 once (LEGAL-R46), then the Open now boxes
+    parts.append('<p class="tsrc">%s</p>\n' % (S["tsrc"] if keep_method else S["tsrc_a1"]))
+    parts.append('<p class="tsrc small muted" id="translation-note">%s</p>\n' % e(S["t1"]))
     for i, r in enumerate(opens[:3]):
-        parts.append('<div class="opennow"%s><span class="tagg">Open now</span><p><b>%s:</b> %s. Deadline %s.</p><a href="#t-%s">Go to this tender</a></div>' % (
-            ' style="margin-bottom:12px"' if i < min(3, len(opens)) - 1 else "", e(r["buyer"]), e(r["what_is_bought"].rstrip(".")), e(nf(r["deadline_or_opening"])), e(r["tender_id"].lower())))
-    parts.append('<p class="tsrc">%s</p>\n' % S["tsrc"])
-    parts.append('<div class="method" id="method"><p>%s</p></div>\n' % S["method"].replace("'", "&#x27;").replace("&#x27;", "'"))
+        t = texts(r)
+        orig = ""
+        if t["title_orig"] and LANGS.get(t["lang"]):
+            orig = '<span class="orig">Original (%s): %s</span>' % (LANGS[t["lang"]], e(t["title_orig"]))
+        parts.append('<div class="opennow"%s><span class="tagg">Open now</span><p><b>%s:</b> %s. Deadline %s. %s</p><a href="#t-%s">Go to this tender</a></div>' % (
+            ' style="margin-bottom:12px"' if i < min(3, len(opens)) - 1 else "", e(r["buyer"]), e(t["title"].rstrip(".")), e(nf(r["deadline_or_opening"]) or "not stated"), orig, e(r["tender_id"].lower())))
+    if keep_method:
+        parts.append('<div class="method" id="method"><p>%s</p></div>\n' % S["method"])
+        parts.append('<div class="method" id="b2"><p>%s</p></div>\n' % e(S["b2"]))
     parts.append('<div class="heldback"><p>%s</p></div>\n' % e(S["held_n"].format(n=n_held) if n_held > 0 else S["held_0"]))
     parts.append(ALERTBOX + "\n")
     parts.append('<div class="fnote"><p id="fnote-text" aria-live="polite">Showing all %d listed tenders, open and closed.</p><button type="button" class="btn ghost" id="ftoggle" hidden></button></div>\n' % total)
@@ -203,16 +300,41 @@ def main():
         parts.append("".join(article(r, build, 1) for r in s1) + "</div>\n")
     if s2:
         parts.append('<div class="tsection"><h2 class="h2s">%s <span class="muted cnt" style="font-size:18px">(%d)</span></h2>' % (e(S["sec2"]), len(s2)))
+        if not keep_method:
+            parts.append('<div class="method" id="b2"><p>%s</p></div>' % e(S["b2"]))  # LEGAL-R47: B2 once under the section 2 heading
         parts.append("".join(article(r, build, 2) for r in s2) + "</div>")
     parts.append("</div>\n")
-    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p>%s</p>\n<p>Know a tender we missed? Write to <a href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % e(S["sources"].format(build=build_s)))
+    src_p = (S["sources"] if keep_method else S["sources_s1"]).format(build=build_s)
+    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p%s>%s</p>\n<p>Know a tender we missed? Write to <a href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % ("" if keep_method else ' id="sources"', e(src_p)))
     out = head + "".join(parts) + script
     # fail closed: no held back tender id may appear
     for r in rows:
         if passes(r, build.isoformat()) == "held" and r["tender_id"].lower() in out.lower():
             sys.exit("held back row leaked: abort")
+    # build asserts: strings that must not print
+    hits = {b: len(re.findall(re.escape(b), out, re.I)) for b in BANNED}
+    if any(hits.values()):
+        sys.exit("banned strings in tenders page: %s" % hits)
+    for must, cnt in (("id=\"translation-note\"", 1),):
+        if out.count(must) != cnt:
+            sys.exit("T1 must appear exactly once")
+    if out.count(S["b2"].replace("'", "&#x27;")) != 1:
+        sys.exit("B2 must appear exactly once")
+    # LEGAL-R48 assert 1 (widened, CCO-N115): no 'Original (' line, in any block, carries an English weight tail
+    bad_re = re.compile(r"\(weight\b|\bweight:|\d\s*percent\b|\bpercent\)|\bpoints?\)|see the official notice|Formblatt Zuschlagskriterien in the tender", re.I)
+    n_orig = 0
+    for ln in re.findall(r'Original \([^)<]{1,40}\):[^<]*', out):
+        n_orig += 1
+        if bad_re.search(ln):
+            sys.exit("English weight inside an Original line: " + ln[:160])
+    if n_orig == 0:
+        sys.exit("assert 1 found no Original lines, pattern broken")
+    # Open now: 'Deadline dd.mm.yyyy.' and the Original line must not run together
+    if re.search(r"Deadline \d{2}\.\d{2}\.\d{4}\.<span", out) or re.search(r"Deadline \d{2}\.\d{2}\.\d{4}\.Original", out):
+        sys.exit("Deadline and Original run together")
     OUT.write_text(out, encoding="utf-8")
-    print("shown %d (vehicle %d, energy %d), open %d, held back N=%d" % (total, len(s1), len(s2), len(opens), n_held))
+    print("variant %s; shown %d (vehicle %d, energy %d), open %d, held back N=%d; non-en rows %d, with T2 %d, T3 summary rows %d; banned hits %s" % (
+        "method kept" if keep_method else "no method block", total, len(s1), len(s2), len(opens), n_held, n_nonen, n_t2, n_t3, hits))
 
 
 if __name__ == "__main__":
