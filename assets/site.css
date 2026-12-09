@@ -275,3 +275,9 @@ sup a{font-size:inherit;line-height:inherit}
 .seg button+button{box-shadow:inset 1px 0 0 var(--hairline)}
 .seg button:focus-visible{outline-offset:-3px}
 @media (max-width:640px){.filters select{width:calc(100% + var(--fx))}.viewbar{order:2;flex:0 0 100%;margin:0}.seg{width:100%}.filters .count{order:3;flex:0 0 100%}}
+
+/* Select arrow room ([Denis, 09.12.2026: "the arrows space is too tight on all boxes"]): custom chevron 12 x 8 px, 14 px from the right border (inside it), text padding 40 px so the gap text to arrow is at least 14 px. Same on all selects. */
+select,.filters select{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232B1F45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;text-overflow:ellipsis}
+/* "All vehicle classes" (122 px at 15 px) needs 10 + 122 + 40 + 2 = 174 px, so the select width is 176 px (was 164) and on phones each select has its own row. */
+.filters select{width:176px;height:38px;box-sizing:border-box}
+@media (max-width:640px){.filters select{width:calc(100% + var(--fx))}.filters label{flex:1 1 100%}}
