@@ -188,6 +188,8 @@ footer p{margin:0}
 /* who this is for: four hub style tiles, 2 columns from 641 px */
 .cards.who2{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.who2 .card h3{margin:0 0 8px;font-size:22px;line-height:28px}
 @media (max-width:640px){.cards.who2{grid-template-columns:1fr}}
+/* who this is for: long full width tile, own colour combo (Dusk v0.6 CCO-R43): gold fill, dusk-900 title 6.9:1, ink text 8.0:1, night accent bar */
+.card.long{background:var(--gold-400);border-color:var(--gold-400);border-left:6px solid var(--night);margin:0 0 20px}.card.long h2{margin:0 0 8px;font-size:22px;line-height:28px;color:var(--dusk-900)}.card.long p{margin:0;color:var(--ink)}
 /* tenders: method, filter note */
 .method{max-width:780px;margin:0 0 20px;padding:16px 20px;background:var(--dusk-100);border-radius:8px;font-size:15px;line-height:24px}.method p{margin:0}
 .tsrc{max-width:780px;margin:0 0 12px}
