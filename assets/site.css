@@ -203,3 +203,19 @@ footer p{margin:0}
 
 /* home row of three boxes, equal height, button at the bottom (CTO-142) */
 .cards.hrow .hcard{display:flex;flex-direction:column}.cards.hrow .hcard .fig{flex:1}.cards.hrow .hcard .fig p{flex:1}
+/* home news slider (CTO-193, CCO-R205): same soft card as the three home boxes, own graphic, no image file */
+.hcard.news .news-track{display:flex;flex-direction:column;gap:22px}
+.news-tile{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.news-art{display:block;width:100%;height:auto;aspect-ratio:320/112;border-radius:8px;margin:0 0 14px}
+.news-tile h3{margin:0 0 6px;font-size:18px;line-height:24px;font-weight:500;color:var(--ink)}
+.news-tile .fact{margin:0 0 8px;font-size:15px;line-height:22px;color:var(--dusk-700)}
+.news-tile .src{margin:0 0 10px;font-size:14px;line-height:22px;color:var(--ink-muted)}
+.news-tile .more{font-weight:500;font-size:15px;line-height:22px;overflow-wrap:anywhere}
+.news-ctl{display:none}
+.js .news[data-mode=slider] .news-tile{display:none}
+.js .news[data-mode=slider] .news-tile.cur,.js .news[data-mode=slider].measure .news-tile{display:flex}
+.js .news[data-mode=slider] .news-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.news-ctl button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--dusk-700);background:transparent;color:var(--dusk-900);font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.news-ctl button:hover{background:var(--dusk-200)}
+.news-pos{font-size:14px;line-height:22px;color:var(--ink-muted)}
+@media (prefers-reduced-motion:no-preference){.js .news[data-mode=slider] .news-tile.cur{animation:newsin .25s ease-out}@keyframes newsin{from{opacity:.4}to{opacity:1}}}

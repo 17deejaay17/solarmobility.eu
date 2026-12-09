@@ -225,57 +225,6 @@ def sort_key(r, build):
     return (0 if key == "open" else 1, dl.toordinal() if key == "open" else -int(nd.replace("-", "") or 0))
 
 
-HOME_NOTE = "English texts are our machine translations or short descriptions; originals and sources on the Tenders page. The official notice is binding."  # LEGAL-R63 (2), once, small
-
-
-def home_samples(shown, held_ids, build, out_tenders):
-    """Home Tenders box, LEGAL-R63 (2) / LEGAL-N58: build output only, never typed.
-    Rule (fixed): published and verified rows that show on /tenders/ (passes), notice_date on or before the cutoff,
-    status open with a confirmed deadline on or after the build date, nearest deadline first, tender_id as tie break.
-    No held back row, no label such as best or top, no savings figure."""
-    cand = [r for r in shown
-            if state(r, build)[0] == "open" and first_date(r.get("deadline_or_opening"))
-            and re.fullmatch(r"\d{4}-\d{2}-\d{2}", (r.get("notice_date") or "").strip())
-            and r["notice_date"].strip() <= CONFIG["cutoff"]]
-    cand.sort(key=lambda r: (first_date(r["deadline_or_opening"]), r["tender_id"]))
-    pick = cand[:3]
-    rows_html = []
-    for r in pick:
-        t = texts(r)
-        tid = "t-" + re.sub(r"[^a-z0-9-]", "-", r["tender_id"].lower())
-        detail = (S["t3"] if t["summary"] else "") + t["detail"]
-        if r["section"] == "vehicle":
-            kind = {"required": "Required", "scored": "Scored", "in delivered spec": "In the delivered spec", "in spec": "In the delivered spec"}.get(r["solar_in_spec"].strip().lower(), r["solar_in_spec"])
-            crit = "%s: %s" % (kind, detail)
-        else:
-            crit = "Scored: " + detail
-        country = COUNTRIES.get(r["country"].strip(), r["country"].strip())
-        dl = nf(r.get("deadline_or_opening")) or "not stated"
-        rows_html.append('<div class="row"><h3><a href="./tenders/index.html#%s">%s</a></h3><p>%s · %s · Deadline %s</p><p>%s</p></div>' % (
-            tid, e(t["title"]), e(r["buyer"]), e(country), e(dl), e(crit)))
-        # asserts: same strings as the row on /tenders/, published set only, not held back, dates
-        if r["tender_id"] in held_ids:
-            sys.exit("home sample is a held back row: " + r["tender_id"])
-        if r["notice_date"].strip() > CONFIG["cutoff"] or first_date(r["deadline_or_opening"]) < build:
-            sys.exit("home sample date rule failed: " + r["tender_id"])
-        if ('<h3>%s</h3>' % e(t["title"])) not in out_tenders or e(crit) not in out_tenders:
-            sys.exit("home sample strings differ from /tenders/ row: " + r["tender_id"])
-    body = "".join(rows_html)
-    if pick:
-        body += '<div class="row"><p class="small">%s</p></div>' % e(HOME_NOTE)
-    body += '<div class="row"><p><a href="./tenders/index.html">See the tenders</a></p></div>'
-    box = '<!--home-tenders--><div class="hcard">\n      <p class="eyebrow">Tenders</p>\n      %s\n    </div><!--/home-tenders-->' % body
-    if "Original (" in box:
-        sys.exit("home box carries an Original line")
-    idx = ROOT / "index.html"
-    h = idx.read_text(encoding="utf-8")
-    h2, n = re.subn(r"<!--home-tenders-->.*?<!--/home-tenders-->", lambda m: box, h, flags=re.S)
-    if n != 1:
-        sys.exit("home markers not found")
-    idx.write_text(h2, encoding="utf-8")
-    return [r["tender_id"] for r in pick]
-
-
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     keep_method = "--method" in sys.argv
@@ -384,13 +333,11 @@ def main():
         sys.exit("Deadline and Original run together")
     OUT.write_text(out, encoding="utf-8")
     held_ids = {r["tender_id"] for r in rows if passes(r, build.isoformat()) == "held"}
-    picked = home_samples(shown, held_ids, build, out)
     for f in list(ROOT.glob("*.html")) + list(ROOT.glob("*/index.html")) + [ROOT / "players.json"]:
         txt = f.read_text(encoding="utf-8").lower()
         for hid in held_ids:
             if hid.lower() in txt:
                 sys.exit("held back id %s in %s" % (hid, f))
-    print("home samples", picked)
     print("variant %s; shown %d (vehicle %d, energy %d), open %d, held back N=%d; non-en rows %d, with T2 %d, T3 summary rows %d; banned hits %s" % (
         "method kept" if keep_method else "no method block", total, len(s1), len(s2), len(opens), n_held, n_nonen, n_t2, n_t3, hits))
 
