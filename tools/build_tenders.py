@@ -292,7 +292,7 @@ def main():
         parts.append('<div class="method" id="b2"><p>%s</p></div>\n' % e(S["b2"]))
     parts.append('<div class="heldback"><p>%s</p></div>\n' % e(S["held_n"].format(n=n_held) if n_held > 0 else S["held_0"]))
     parts.append(ALERTBOX + "\n")
-    parts.append('<div class="fnote"><p id="fnote-text" aria-live="polite">Showing all %d listed tenders, open and closed.</p><button type="button" class="btn ghost" id="ftoggle" hidden></button></div>\n' % total)
+    parts.append('<div class="fnote"><p id="fnote-text" aria-live="polite">Showing %d listed tenders, open and closed.</p><button type="button" class="btn ghost" id="ftoggle" hidden></button></div>\n' % total)
     parts.append('<div id="tlist">')
     if s1:
         parts.append('<div class="tsection"><h2 class="h2s">%s <span class="muted cnt" style="font-size:18px">(%d)</span></h2><p class="muted">%s</p>' % (e(S["sec1"]), len(s1), e(S["sec1_desc"])))

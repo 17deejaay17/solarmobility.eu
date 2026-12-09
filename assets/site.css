@@ -93,7 +93,7 @@ footer p{margin:0}
 .player dl{margin:0;font-size:13px;line-height:20px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
 .player dt{color:var(--ink-muted)}
 .player dd{margin:0;overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border-radius:99px;background:var(--dusk-100);color:var(--dusk-900);margin:0 4px 4px 0}
+.tag{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border-radius:99px;background:var(--gold-400);color:var(--ink);font-weight:500;margin:0 4px 4px 0}
 .reset{font:inherit;font-size:14px;background:none;border:0;color:var(--dusk-700);text-decoration:underline;cursor:pointer;padding:0}
 /* tenders */
 .tsection{margin:0 0 44px}
@@ -102,7 +102,7 @@ footer p{margin:0}
 .tender.open{border-color:var(--gold-400);box-shadow:0 0 0 2px var(--gold-400) inset}
 .tender .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .badge{font-size:12px;line-height:18px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--dusk-100);color:var(--dusk-900);white-space:nowrap}
-.badge.open{background:var(--gold-400);color:var(--night)}
+.badge.open{background:var(--dusk-700);color:#fff}
 .tender dl{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;margin:14px 0;font-size:15px;line-height:23px}
 .tender dt{color:var(--ink-muted)}
 .tender dd{margin:0;overflow-wrap:anywhere}
@@ -136,7 +136,7 @@ footer p{margin:0}
 .hcard .fig p{margin:0;min-width:0;font-size:15px;line-height:22px;color:var(--dusk-700)}.hcard .fig p b{font-weight:500;color:var(--ink)}
 .btn.sm{padding:12px 16px;font-size:14px;line-height:20px}
 .opennow{background:var(--dusk-900);color:var(--dusk-100);border-radius:12px;padding:18px 22px;margin:0 0 40px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
-.opennow .tagg{background:var(--gold-400);color:var(--ink);font-size:13px;line-height:18px;font-weight:500;padding:3px 10px;border-radius:4px}
+.opennow .tagg{background:var(--dusk-100);color:var(--dusk-900);font-size:13px;line-height:18px;font-weight:500;padding:3px 10px;border-radius:4px}
 .opennow p{margin:0;flex:1 1 320px;color:#fff}.opennow p b{font-weight:500}.opennow a{color:#fff;font-weight:500}
 .tender .top{display:flex;justify-content:space-between;gap:8px 12px;align-items:flex-start;flex-wrap:wrap;margin:0 0 16px}
 .tender .top > div{min-width:0;flex:1 1 300px}.tender .top h3{margin:0 0 2px;font-size:19px;line-height:26px}.tender .top .buyer{margin:0;font-size:14px;line-height:20px;color:var(--ink-muted)}
