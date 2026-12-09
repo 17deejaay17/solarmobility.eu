@@ -23,8 +23,8 @@ S = {
     "h1": "Public vehicle tenders: solar and energy scoring",  # LEGAL-R63 (1), cleared as written (was LEGAL-R44)
     "lead": "EU tender watch: public vehicle tenders that ask for solar or score energy use, each with its source.",  # LEGAL-R62 (2a)
     "meta": "EU tender watch for vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost. Each links to its source. No completeness guarantee.",  # LEGAL-R44 (2), (3)
-    "tsrc": "Notices published up to 30 November 2026, from our weekly search of the sources listed in our <a href=\"#method\">method</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R39 (a), method variant
-    "tsrc_a1": "A selection of notices published up to 30 November 2026. No completeness guarantee; the official notice is binding.",  # LEGAL-R67 (alternative via intro), Denis 09.12.2026
+    "tsrc": "Notices published up to 30 November 2026, from our weekly search of the sources listed in our <a href=\"#method\">method</a>. No completeness guarantee; the official notice is binding. English texts are partly our translations (see <a href=\"#translations\">note</a>).",  # LEGAL-R39 (a), method variant; pointer LEGAL-R69 (3)
+    "tsrc_a1": "A selection of notices published up to 30 November 2026. No completeness guarantee; the official notice is binding. English texts are partly our translations (see <a href=\"#translations\">note</a>).",  # LEGAL-R67 (alternative via intro), Denis 09.12.2026; pointer LEGAL-R69 (3)
     "t1": "English titles and award criteria are our machine translations, with the original beneath; a title without an original is the notice's English title or our short description. Errors are possible; the official notice is binding.",  # LEGAL-R62 (2c)
     "t3": "Our summary: ",  # LEGAL-R46 (T3)
     "b2": "Our view: solar on the vehicle can lower energy and fuel use. Whether it earns points depends on how each tender measures the criterion, for example a standard test cycle or the bidder's own figures; check the tender documents.",  # LEGAL-R44 (B2)
@@ -279,7 +279,7 @@ def main():
     ]
     # line (a), then T1 once (LEGAL-R46), then the Open now boxes
     parts.append('<p class="tsrc">%s</p>\n' % (S["tsrc"] if keep_method else S["tsrc_a1"]))
-    parts.append('<p class="tsrc small muted" id="translation-note">%s</p>\n' % e(S["t1"]))
+    # T1 moved to the end block above Sources (LEGAL-R69 (1), [Denis, 09.12.2026]); pointer sentence sits in line (a)
     for i, r in enumerate(opens[:3]):
         t = texts(r)
         orig = ""
@@ -304,7 +304,7 @@ def main():
         parts.append("".join(article(r, build, 2) for r in s2) + "</div>")
     parts.append("</div>\n")
     src_p = (S["sources"] if keep_method else S["sources_s1"]).format(build=build_s)
-    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p%s>%s</p>\n<p>Know a tender we missed? Write to <a href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % ("" if keep_method else ' id="sources"', e(src_p)))
+    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p id="translations">%s</p>\n<p%s>%s</p>\n<p>Know a tender we missed? Write to <a href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % (e(S["t1"]), "" if keep_method else ' id="sources"', e(src_p)))
     out = head + "".join(parts) + script
     # fail closed: no held back tender id may appear
     for r in rows:
@@ -314,9 +314,13 @@ def main():
     hits = {b: len(re.findall(re.escape(b), out, re.I)) for b in BANNED}
     if any(hits.values()):
         sys.exit("banned strings in tenders page: %s" % hits)
-    for must, cnt in (("id=\"translation-note\"", 1),):
-        if out.count(must) != cnt:
-            sys.exit("T1 must appear exactly once")
+    # LEGAL-R69 asserts: the note once (text and id), anchor resolves, pointer links to it, no other copy
+    if out.count('id="translations"') != 1 or out.count(e(S["t1"])) != 1 or "translation-note" in out:
+        sys.exit("translation note must appear exactly once as id translations")
+    if out.count('href="#translations"') != 1 or out.count("English texts are partly our translations (see ") != 1:
+        sys.exit("translation pointer sentence must appear once and link to #translations")
+    if out.index('id="translations"') > out.index("Last updated:"):
+        sys.exit("translation note must sit above the Sources paragraph")
     if out.count(S["b2"].replace("'", "&#x27;")) != 1:
         sys.exit("B2 must appear exactly once")
     # LEGAL-R48 assert 1 (widened, CCO-N115): no 'Original (' line, in any block, carries an English weight tail
