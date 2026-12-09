@@ -34,7 +34,7 @@ S = {
     "sec1": "Solar on the vehicle in the tender or the delivered vehicles",  # LEGAL-R44 (6), CCO-N109 (2)
     "sec1_desc": "Tenders where PV on the bus or truck is required, scored or in the delivered spec.",
     "sec2": "Energy use in the award criteria: where solar can add benefit",  # LEGAL-R62 (2e)
-    "held_n": "{n} new tenders found since {since}. They show here in full on {release}.",  # LEGAL-R55 (2) long form, cleared; Denis's short form '{n} newer notices ...' is not cleared. {since} = day after the cutoff, {release} = CONFIG release, both from CONFIG, never typed
+    "held_n": "{n} newer notices, published since {since}, are held back and will be listed here with our next release.",  # LEGAL-R57 (2) date free fallback (no release date: the scheduled release build 9579153 / 096ec69 is not in this push); {since} = 1 December 2026 = day after the cutoff, from CONFIG
     "use_open": "OPEN. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the deadline and the documents.",  # LEGAL-R44 (8)
     "use_awarded": "Awarded. The buyer scored energy, fuel, CO2 or lifecycle cost in this award; useful as a reference if it tenders again.",  # LEGAL-R44 (8), only where an award notice confirms the award
     "use_other": "Closed or status not confirmed. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the status.",  # LEGAL-R44 (8)
@@ -274,7 +274,7 @@ def main():
     total = len(shown)
     parts = [
         '<div class="page-head"><p class="eyebrow">Tenders</p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n' % (e(S["h1"]), e(S["lead"])),
-        '<div class="actions"><a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Solar%%20Mobility">Talk to us</a></div>\n</div>\n',
+        '<div class="actions"><a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Solar%20Mobility">Talk to us</a></div>\n</div>\n',
     ]
     # line (a), then T1 once (LEGAL-R46), then the Open now boxes
     parts.append('<p class="tsrc">%s</p>\n' % (S["tsrc"] if keep_method else S["tsrc_a1"]))
@@ -286,11 +286,11 @@ def main():
     # Stack of blurred placeholder cards, one per held back tender (CTO-192, [Denis, 09.12.2026: "a"], LEGAL-R55 (1), (2), (4)).
     # Only the count and two generated dates reach the page; hidden at 0. Cards are aria-hidden bars, the text line is the accessible content.
     if n_held > 0:
-        since = (datetime.date.fromisoformat(CONFIG["cutoff"]) + datetime.timedelta(days=1)).strftime("%d.%m.%Y")
-        rel = datetime.date.fromisoformat(CONFIG["release"]).strftime("%d.%m.%Y")
+        since = (datetime.date.fromisoformat(CONFIG["cutoff"]) + datetime.timedelta(days=1))
+        since = "%d %s %d" % (since.day, since.strftime("%B"), since.year)
         bars = "".join('<i class="%s"></i>' % c for c in ("tg", "l1", "l2", "l3", "l4", "l5", "bt"))
         parts.append('<div class="heldstack" style="--n:%d"><p class="heldline">%s</p><div class="hcards" aria-hidden="true">%s</div></div>\n' % (
-            n_held, e(S["held_n"].format(n=n_held, since=since, release=rel)),
+            n_held, e(S["held_n"].format(n=n_held, since=since)),
             "".join('<div class="hc" style="--i:%d">%s</div>' % (i, bars) for i in range(n_held))))
     parts.append(ALERTBOX + "\n")
     parts.append('<div class="fnote"><p id="fnote-text" aria-live="polite">Showing %d listed tenders, open and closed.</p><button type="button" class="btn ghost" id="ftoggle" hidden></button></div>\n' % total)
@@ -327,9 +327,9 @@ def main():
         cards = re.findall(r'<div class="hc" style="--i:\d+">(.*?)</div>', m_st.group(0), re.S) if m_st else []
         if not m_st or len(cards) != n_held or any(re.sub(r"<i class=\"[a-z0-9]+\"></i>", "", c) for c in cards) or 'aria-hidden="true"' not in m_st.group(0):
             sys.exit("stack must hold exactly n empty aria-hidden cards")
-        exp = "%d new tenders found since 01.12.2026. They show here in full on 28.12.2026." % n_held
-        if "<p class=\"heldline\">%s</p>" % exp not in out or "newer notices" in out or "1 January 2027" in out:
-            sys.exit("stack line must be the long form with one release date")
+        exp = "%d newer notices, published since 1 December 2026, are held back and will be listed here with our next release." % n_held
+        if "<p class=\"heldline\">%s</p>" % exp not in out or "1 January 2027" in out or "28.12.2026" in out or "28 December" in out or "They show here in full" in out:
+            sys.exit("stack line must be the date free LEGAL-R57 string, no release date anywhere")
     elif m_st or "heldstack" in out.split("<script>")[0].split("</style>")[-1]:
         sys.exit("stack must be hidden at 0")
     # LEGAL-R69 asserts: the note once (text and id), anchor resolves, pointer links to it, no other copy
