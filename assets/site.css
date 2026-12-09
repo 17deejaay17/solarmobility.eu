@@ -363,3 +363,5 @@ a.nobr{white-space:nowrap}
 .page-head dl.signed{margin:0 0 24px;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:10px 16px}
 .page-head dl.signed dt{font-weight:500;color:var(--dusk-900)}.page-head dl.signed dd{margin:0}
 @media (max-width:640px){.page-head dl.signed{grid-template-columns:minmax(0,1fr);gap:2px}.page-head dl.signed dd{margin:0 0 10px}}
+
+.sform .fline{margin:18px 0 0;font-size:13px;line-height:20px;color:var(--ink-muted)}.sform .fline+.srow{margin-top:10px}

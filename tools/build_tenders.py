@@ -51,7 +51,7 @@ BANNED = ("NOT FOUND", "unknown", "[open")  # case insensitive, asserted on ever
 # Mailchimp on page open; the POST is the only request and only on submit. Consent sentences A and B exactly as LEGAL-R54 (1) / LEGAL-F113.
 MC_ACTION = "https://solarmobility.us17.list-manage.com/subscribe/post?u=cb5909cc243aa5446466ce511&amp;id=6902724299&amp;f_id=001d18e1f0"
 MC_HONEYPOT = "b_cb5909cc243aa5446466ce511_6902724299"
-CONSENT_VERSION = "v0.5-2026-12-09"  # hidden audience field CONSENTV; bump with every change of A or B (LEGAL-R54 (2))
+CONSENT_VERSION = "v0.6-2026-12-09"  # hidden audience field CONSENTV; bump with every change of A or B (LEGAL-R54 (2))
 CONSENT_A = ("Yes, send me the free Solar Mobility quarterly tender update by email, with short news about our own tender alerts and advisory. "
              "Sender: Denis Azhar Unternehmensberatung. You can withdraw any time via the link in every email or at info@dja-advisory.com. ")
 CONSENT_B = ("Put me on the waitlist for paid ad hoc alerts; we email you once if and when they start. "
@@ -68,7 +68,7 @@ ALERTBOX = (
     '<div class="sintro"><p class="eyebrow">Tender alerts</p><h2 id="alerts-h">Get solar vehicle tenders by email</h2>'
     '<p class="sshort">' + SHORT_INTRO + '</p>'
     '<div class="smore"><p>Public vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost, from our weekly search of the sources listed at the end of this page.</p>'
-    '<ol class="slist"><li>Buyer, vehicle, deadline and the criterion as published</li><li>A link to the official notice for every entry</li><li>A short note on how to use it</li></ol>'
+    '<ol class="slist"><li>Buyer, vehicle, deadline and the criterion as published</li><li>A source link for each entry; the official notice is binding</li><li>A short note on how to use it</li></ol>'
     '<p class="small muted">No completeness guarantee. The official notice is binding.</p></div></div>'
     '<details class="sdrop"><summary><span class="s-closed">Sign up</span><span class="s-open">Close</span></summary>'
     '<span class="sanchor" id="alerts"></span>'
@@ -86,6 +86,7 @@ ALERTBOX = (
     '</fieldset>'
     '<input type="hidden" name="CONSENTV" value="' + CONSENT_VERSION + '">'
     '<div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="' + MC_HONEYPOT + '" tabindex="-1" value="" autocomplete="off"></label></div>'
+    '<p class="oc fline">By signing up you agree that our confirmation email tracks opens and clicks. <a href="../datenschutz/index.html#mailchimp">Privacy policy</a></p>'
     '<div class="srow"><button class="btn" type="submit">Sign up</button>'
     '<p class="small muted">We send one confirmation email. Nothing happens until you click the link in it.</p></div>'
     '</form></details></section>')
