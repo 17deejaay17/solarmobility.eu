@@ -49,10 +49,11 @@ BANNED = ("NOT FOUND", "unknown", "[open")  # case insensitive, asserted on ever
 
 # Tender alert sign up, plain HTML POST to Mailchimp (CTO-188, CTO-R63, LEGAL-R54, CCO-R185 v0.4): no script, no badge, nothing loaded from
 # Mailchimp on page open; the POST is the only request and only on submit. Consent sentences A and B exactly as LEGAL-R54 (1) / LEGAL-F113.
-MC_ACTION = "https://solarmobility.us17.list-manage.com/subscribe/post?u=cb5909cc243aa5446466ce511&amp;id=6902724299&amp;f_id=001d18e1f0"
-MC_HONEYPOT = "b_cb5909cc243aa5446466ce511_6902724299"
-MC_CONSENT_FIELD = "CONSENTV"  # must equal the merge tag shown next to "Consent version" in Mailchimp (Audience, Settings, Audience fields and *|MERGE|* tags); set to the tag Denis reads
 CONSENT_VERSION = "v0.6-2026-12-09"  # hidden audience field CONSENTV; bump with every change of A or B (LEGAL-R54 (2))
+MC_CONSENT_FIELD = "CONSENTV"  # tag confirmed CONSENTV [Denis, 09.12.2026]; must equal the merge tag shown next to "Consent version" in Mailchimp (Audience, Settings, Audience fields and *|MERGE|* tags)
+# Consent version goes twice from these two constants: hidden input and query parameter of the action URL (Mailchimp help determine-webpage-signup-location, LEGAL-R80 (3) ii)
+MC_ACTION = "https://solarmobility.us17.list-manage.com/subscribe/post?u=cb5909cc243aa5446466ce511&amp;id=6902724299&amp;f_id=001d18e1f0&amp;" + MC_CONSENT_FIELD + "=" + CONSENT_VERSION
+MC_HONEYPOT = "b_cb5909cc243aa5446466ce511_6902724299"
 CONSENT_A = ("Yes, send me the free Solar Mobility quarterly tender update by email, with short news about our own tender alerts and advisory. "
              "Sender: Denis Azhar Unternehmensberatung. You can withdraw any time via the link in every email or at info@dja-advisory.com. ")
 CONSENT_B = ("Put me on the waitlist for paid ad hoc alerts; we email you once if and when they start. "
