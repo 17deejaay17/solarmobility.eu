@@ -1,0 +1,55 @@
+{
+ "checked": "03.12.2026",
+ "note": "Openings confirmed on the employer's own career page (CTO-R14). Aggregators are never a source.",
+ "openings": [
+  {
+   "player_id": "lightyear",
+   "title": "Automotive Project Manager, Customer Programs and OEM Development",
+   "url": "https://careers.lightyear.one/projectmanager-customer-projects-solar-technology",
+   "location": "Venray or remote, Netherlands",
+   "retrieved": "03.12.2026"
+  },
+  {
+   "player_id": "lightyear",
+   "title": "Junior Electronics Engineer",
+   "url": "https://careers.lightyear.one/junior-electronics-engineer",
+   "location": "Venray or remote, Netherlands",
+   "retrieved": "03.12.2026"
+  },
+  {
+   "player_id": "lightyear",
+   "title": "Power Electronics Engineer",
+   "url": "https://careers.lightyear.one/power-electronics-engineer-2",
+   "location": "Venray or remote, Netherlands",
+   "retrieved": "03.12.2026"
+  },
+  {
+   "player_id": "lightyear",
+   "title": "Application Engineer",
+   "url": "https://careers.lightyear.one/application-engineer",
+   "location": "Venray or remote, Netherlands",
+   "retrieved": "03.12.2026"
+  },
+  {
+   "player_id": "squad-mobility",
+   "title": "(Lead) Electrical Engineer",
+   "url": "https://www.squadmobility.com/jobs/detail/lead-electrical-engineer-6",
+   "location": "Breda, Netherlands",
+   "retrieved": "03.12.2026"
+  },
+  {
+   "player_id": "squad-mobility",
+   "title": "Open application (Lead) Engineer",
+   "url": "https://www.squadmobility.com/jobs/detail/open-application-lead-engineer-9",
+   "location": "Breda, Netherlands",
+   "retrieved": "03.12.2026"
+  },
+  {
+   "player_id": "squad-mobility",
+   "title": "Internships (2 positions)",
+   "url": "https://www.squadmobility.com/jobs/detail/internships-15",
+   "location": "Breda, Netherlands",
+   "retrieved": "03.12.2026"
+  }
+ ]
+}
