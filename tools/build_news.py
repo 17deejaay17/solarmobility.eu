@@ -33,52 +33,6 @@ def pdate(s):
         return None
 
 
-def icon_kind(text):
-    t = " " + text.lower() + " "
-    if "drone" in t:
-        return "drone"
-    if re.search(r"\bbus(es)?\b|coach", t):
-        return "bus"
-    if re.search(r"reefer|trailer|truck|lorry|\bvan(s)?\b|haulier|freight", t):
-        return "truck"
-    if re.search(r"\bcars?\b|\bevs?\b|bonnet|roof|passenger", t):
-        return "car"
-    return "sun"
-
-
-# Own graphic, Solar Mobility palette (site.css tokens), no photo, no logo, no external reference.
-ICONS = {
-    "car": '<path d="M96 84h128a8 8 0 0 0 8-8V70a10 10 0 0 0-8-10l-14-3-14-15a10 10 0 0 0-7-3h-44a10 10 0 0 0-8 4l-12 14-14 4a10 10 0 0 0-8 10v5a8 8 0 0 0 8 8z"/><circle cx="124" cy="86" r="11"/><circle cx="196" cy="86" r="11"/>',
-    "truck": '<path d="M70 38h112v46H70z"/><path d="M190 52h28l14 18v14h-42z"/><circle cx="96" cy="88" r="10"/><circle cx="144" cy="88" r="10"/><circle cx="212" cy="88" r="10"/>',
-    "bus": '<rect x="74" y="36" width="172" height="48" rx="10"/><circle cx="110" cy="88" r="10"/><circle cx="210" cy="88" r="10"/>',
-    "drone": '<rect x="140" y="52" width="40" height="18" rx="8"/><path d="M118 46h84M126 46v-8M194 46v-8M120 78h80" stroke="#46366B" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M110 38h32M178 38h32" stroke="#46366B" stroke-width="5" stroke-linecap="round" fill="none"/>',
-    "sun": '<rect x="108" y="58" width="104" height="26" rx="4"/>',
-}
-WINDOWS = {
-    "car": '<path fill="#D9D1EE" d="M118 60l8-10h30v10zM164 50h20l10 10h-30z"/>',
-    "truck": '',
-    "bus": '<g fill="#D9D1EE"><rect x="86" y="46" width="28" height="18" rx="3"/><rect x="122" y="46" width="28" height="18" rx="3"/><rect x="158" y="46" width="28" height="18" rx="3"/><rect x="194" y="46" width="40" height="18" rx="3"/></g>',
-    "drone": '',
-    "sun": '',
-}
-SOLAR_STRIP = {  # gold solar strip on the roof or body, the topic of the site
-    "car": '<rect x="118" y="57" width="82" height="4" rx="2" fill="#D9A82B"/>',
-    "truck": '<rect x="74" y="42" width="104" height="6" rx="2" fill="#D9A82B"/>',
-    "bus": '<rect x="82" y="38" width="156" height="5" rx="2" fill="#D9A82B"/>',
-    "drone": '<rect x="148" y="54" width="24" height="5" rx="2" fill="#D9A82B"/>',
-    "sun": '<rect x="112" y="62" width="96" height="6" rx="2" fill="#D9A82B"/>',
-}
-
-
-def art(kind):
-    return ('<svg class="news-art" viewBox="0 0 320 112" aria-hidden="true" focusable="false">'
-            '<rect width="320" height="112" fill="#D9D1EE"/>'
-            '<circle cx="262" cy="30" r="14" fill="#D9A82B"/>'
-            '<path d="M262 6v6M262 48v6M238 30h6M280 30h6M245 13l4 4M275 43l4 4M279 13l-4 4M249 43l-4 4" stroke="#D9A82B" stroke-width="3" stroke-linecap="round"/>'
-            '<rect y="100" width="320" height="12" fill="#46366B"/>'
-            '<g fill="#2B1F45">%s</g>%s%s</svg>' % (ICONS[kind], WINDOWS[kind], SOLAR_STRIP[kind]))
-
-
 def qualify(rows, build):
     limit = build - datetime.timedelta(days=MAX_AGE_DAYS)
     out, skipped = [], {"not_yes": 0, "no_headline": 0, "no_date": 0, "too_old": 0, "bad_link": 0, "no_source": 0}
@@ -113,12 +67,11 @@ def tile(i, n, d, r):
     pub = r["Source"].strip()
     if fact and (not fact.endswith(".") or re.search(r"[.!?]\s+\S", fact)):
         sys.exit("fact is not one sentence ending with a full stop: %s" % r["ID"])
-    kind = icon_kind(head + " " + fact)
     cur = ' cur' if i == 0 else ''
-    return ('<article class="news-tile%s" role="group" aria-roledescription="slide" aria-label="%d of %d">%s'
+    return ('<article class="news-tile%s" role="group" aria-roledescription="slide" aria-label="%d of %d">'
             '<h3>%s</h3>%s<p class="src">Source: %s, %s</p>'
             '<a class="more" href="%s" rel="noopener noreferrer">Read at %s</a></article>') % (
-        cur, i + 1, n, art(kind), e(head), ('<p class="fact">%s</p>' % e(fact)) if fact else "",
+        cur, i + 1, n, e(head), ('<p class="fact">%s</p>' % e(fact)) if fact else "",
         e(pub), d.strftime("%d.%m.%Y"), e(r["Link"].strip()), e(pub))
 
 
