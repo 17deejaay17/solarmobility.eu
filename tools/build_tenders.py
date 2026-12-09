@@ -56,29 +56,39 @@ CONSENT_A = ("Yes, send me the free Solar Mobility quarterly tender update by em
              "Sender: Denis Azhar Unternehmensberatung. You can withdraw any time via the link in every email or at info@dja-advisory.com. ")
 CONSENT_B = ("Put me on the waitlist for paid ad hoc alerts; we email you once if and when they start. "
              "Sender: Denis Azhar Unternehmensberatung. You can withdraw any time at info@dja-advisory.com or via the unsubscribe link in any email from us. ")
+OD_A = "The tender list in one email at the start of every quarter. First issue in early January 2027."
+OD_B = "We plan paid ad hoc tender alerts from 2027, for businesses. Join the free waitlist and we email you once if and when they start."
+# Closed tile intro exactly as cleared in LEGAL-R72 / LEGAL-N67 (only 'plan' for the paid alerts)
+SHORT_INTRO = "Free quarterly tender update by email. We also plan paid ad hoc tender alerts from 2027; join the free waitlist and we email you once if and when they start."
+# Collapsible tile (09.12.2026, Denis: "the tile is too big, can you make it extendable with dropdown?"): native details and summary, no script.
+# Closed by default; the anchor span #alerts sits inside the details content, so a link to /tenders/#alerts opens it (browser fragment navigation)
+# and scroll-margin-top from [id] keeps the tile below the sticky header. Consent A and B stay complete inside the form whenever the form is visible.
 ALERTBOX = (
-    '<section class="alertbox signup" id="alerts" aria-labelledby="alerts-h">'
+    '<section class="alertbox signup" aria-labelledby="alerts-h">'
     '<div class="sintro"><p class="eyebrow">Tender alerts</p><h2 id="alerts-h">Get solar vehicle tenders by email</h2>'
-    '<p>Public vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost, from our weekly search of the sources listed at the end of this page.</p>'
+    '<p class="sshort">' + SHORT_INTRO + '</p>'
+    '<div class="smore"><p>Public vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost, from our weekly search of the sources listed at the end of this page.</p>'
     '<ol class="slist"><li>Buyer, vehicle, deadline and the criterion as published</li><li>A link to the official notice for every entry</li><li>A short note on how to use it</li></ol>'
-    '<p class="small muted">No completeness guarantee. The official notice is binding.</p></div>'
+    '<p class="small muted">No completeness guarantee. The official notice is binding.</p></div></div>'
+    '<details class="sdrop"><summary><span class="s-closed">Sign up</span><span class="s-open">Close</span></summary>'
+    '<span class="sanchor" id="alerts"></span>'
     '<form class="sform" action="' + MC_ACTION + '" method="post" autocomplete="on">'
     '<div class="fld"><label for="mc-email">Work email</label><input type="email" id="mc-email" name="EMAIL" required autocomplete="email" placeholder="name@company.com"></div>'
     '<fieldset><legend>Choose one or both</legend>'
     '<div class="opt"><input type="checkbox" id="mc-a" name="group[10182][1]" value="1"><label for="mc-a">'
     '<span class="oh"><span class="ot">Quarterly update</span><span class="tag">Free</span></span>'
-    '<span class="od">The tender list in one email at the start of every quarter. First issue in early January 2027.</span>'
+    '<span class="od">' + OD_A + '</span>'
     '<span class="oc">' + CONSENT_A + '<a href="../datenschutz/index.html#tender-update">Privacy policy</a></span></label></div>'
     '<div class="opt"><input type="checkbox" id="mc-b" name="group[10182][2]" value="2"><label for="mc-b">'
     '<span class="oh"><span class="ot">Ad hoc alerts</span><span class="tag">Waitlist</span></span>'
-    '<span class="od">We plan paid ad hoc tender alerts from 2027, for businesses. Join the free waitlist and we email you once if and when they start.</span>'
+    '<span class="od">' + OD_B + '</span>'
     '<span class="oc">' + CONSENT_B + '<a href="../datenschutz/index.html#warteliste">Privacy policy</a></span></label></div>'
     '</fieldset>'
     '<input type="hidden" name="CONSENTV" value="' + CONSENT_VERSION + '">'
     '<div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="' + MC_HONEYPOT + '" tabindex="-1" value="" autocomplete="off"></label></div>'
     '<div class="srow"><button class="btn" type="submit">Sign up</button>'
     '<p class="small muted">We send one confirmation email. Nothing happens until you click the link in it.</p></div>'
-    '</form></section>')
+    '</form></details></section>')
 
 COUNTRIES = {"PL": "Poland", "DE": "Germany", "CZ": "Czechia", "RO": "Romania", "ES": "Spain", "FR": "France",
              "IT": "Italy", "BG": "Bulgaria", "CH": "Switzerland", "NL": "Netherlands", "AT": "Austria",

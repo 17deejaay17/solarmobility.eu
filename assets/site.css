@@ -336,6 +336,27 @@ a.nobr{white-space:nowrap}
 .sform:not(:has(.opt input:checked)) .srow .btn{opacity:.45;pointer-events:none}
 .sform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:860px){.alertbox.signup{grid-template-columns:minmax(0,1fr);padding:24px var(--bx)}}
+/* collapsible sign up tile (09.12.2026): native details and summary, no script. Closed: heading, two short lines, one toggle. Open: the whole form as before. */
+.alertbox.signup{position:relative}
+.alertbox.signup .sdrop{min-width:0}
+.alertbox.signup .sanchor{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
+.sdrop summary{list-style:none;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--dusk-900);color:#fff;font-weight:500;cursor:pointer;margin:0 0 18px;user-select:none}
+.sdrop summary::-webkit-details-marker{display:none}
+.sdrop summary:hover{background:var(--dusk-700)}
+.sdrop summary:focus-visible{outline:3px solid var(--dusk-700);outline-offset:3px}
+.sdrop summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);flex:0 0 auto}
+.sdrop[open] summary{background:transparent;color:var(--dusk-900);border:1px solid var(--dusk-700)}
+.sdrop[open] summary:hover{background:var(--dusk-100)}
+.sdrop[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.sdrop .s-open,.sdrop[open] .s-closed{display:none}.sdrop[open] .s-open{display:inline}
+.alertbox.signup .sshort{margin:0;font-size:15px;line-height:22px}
+.alertbox.signup:has(.sdrop[open]) .sshort{display:none}
+.alertbox.signup:not(:has(.sdrop[open])) .smore{display:none}
+/* closed: compact tile, text left, toggle right, no extra bottom space */
+.alertbox.signup:not(:has(.sdrop[open])){grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:24px var(--bx);gap:16px 40px}
+.alertbox.signup:not(:has(.sdrop[open])) h2{font-size:22px;line-height:30px;margin:0 0 10px}
+.alertbox.signup:not(:has(.sdrop[open])) .sdrop summary{margin:0}
+@media (max-width:860px){.alertbox.signup:not(:has(.sdrop[open])){grid-template-columns:minmax(0,1fr)}.alertbox.signup:not(:has(.sdrop[open])) .sdrop summary{display:flex;justify-content:space-between;width:100%}}
 /* home Tenders card text link to the sign up (LEGAL-R63 (5)) */
 .hcard .fig a.tl{font-weight:500;font-size:15px;line-height:22px}
 /* neutral sign up pages /tenders/check-inbox/, /confirmed/, /unsubscribed/ (CTO-188, noindex) */
