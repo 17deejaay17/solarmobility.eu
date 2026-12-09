@@ -279,13 +279,7 @@ def main():
     # line (a), then T1 once (LEGAL-R46), then the Open now boxes
     parts.append('<p class="tsrc">%s</p>\n' % (S["tsrc"] if keep_method else S["tsrc_a1"]))
     # T1 moved to the end block above Sources (LEGAL-R69 (1), [Denis, 09.12.2026]); pointer sentence sits in line (a)
-    for i, r in enumerate(opens[:3]):
-        t = texts(r)
-        orig = ""
-        if t["title_orig"] and LANGS.get(t["lang"]):
-            orig = '<span class="orig">Original (%s): %s</span>' % (LANGS[t["lang"]], e(t["title_orig"]))
-        parts.append('<div class="opennow"%s><span class="tagg">Open now</span><p><b>%s:</b> %s. Deadline %s. %s</p><a href="#t-%s">Go to this tender</a></div>' % (
-            ' style="margin-bottom:12px"' if i < min(3, len(opens)) - 1 else "", e(r["buyer"]), e(t["title"].rstrip(".")), e(nf(r["deadline_or_opening"]) or "not stated"), orig, e(r["tender_id"].lower())))
+    # Open now preview block removed ([Denis, 09.12.2026: "this but keep the three in the big list"]); the open tenders stay in the list below, marked Open
     if keep_method:
         parts.append('<div class="method" id="method"><p>%s</p></div>\n' % S["method"])
         parts.append('<div class="method" id="b2"><p>%s</p></div>\n' % e(S["b2"]))
@@ -321,6 +315,8 @@ def main():
     hits = {b: len(re.findall(re.escape(b), out, re.I)) for b in BANNED}
     if any(hits.values()):
         sys.exit("banned strings in tenders page: %s" % hits)
+    if 'class="opennow"' in out:
+        sys.exit("Open now preview block must be gone")
     # CTO-192 asserts: held back buyer names must not appear (unless the same buyer has a shown row), stack holds n cards, no text in cards
     shown_buyers = {r["buyer"].lower() for r in shown}
     for r in rows:
