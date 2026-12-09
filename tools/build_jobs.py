@@ -135,7 +135,7 @@ TEMPLATE = """<!DOCTYPE html>
 })();
 </script>
 <div class="notes">
-<p>Hiring in solar mobility and not listed? Write to <a href="mailto:info@dja-advisory.com?subject=Jobs%20listing">info@dja-advisory.com</a>.</p>
+<p>Hiring in solar mobility and not listed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Jobs%20listing">info@dja-advisory.com</a>.</p>
 <p>Last update: {CHECKED}. We are not a recruitment agency; applications go directly to the employer.</p>
 </div>
 </div>

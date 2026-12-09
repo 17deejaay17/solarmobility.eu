@@ -274,7 +274,7 @@ def main():
     total = len(shown)
     parts = [
         '<div class="page-head"><p class="eyebrow">Tenders</p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n' % (e(S["h1"]), e(S["lead"])),
-        '<div class="actions"><a class="btn" href="%s">Join the alert waitlist</a><a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Solar%%20Mobility">Talk to us</a></div>\n</div>\n' % WAITLIST_MAILTO,
+        '<div class="actions"><a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Solar%%20Mobility">Talk to us</a></div>\n</div>\n',
     ]
     # line (a), then T1 once (LEGAL-R46), then the Open now boxes
     parts.append('<p class="tsrc">%s</p>\n' % (S["tsrc"] if keep_method else S["tsrc_a1"]))
@@ -305,7 +305,7 @@ def main():
         parts.append("".join(article(r, build, 2) for r in s2) + "</div>")
     parts.append("</div>\n")
     src_p = (S["sources"] if keep_method else S["sources_s1"]).format(build=build_s)
-    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p id="translations">%s</p>\n<p%s>%s</p>\n<p>Know a tender we missed? Write to <a href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % (e(S["t1"]), "" if keep_method else ' id="sources"', e(src_p)))
+    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p id="translations">%s</p>\n<p%s>%s</p>\n<p>Know a tender we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % (e(S["t1"]), "" if keep_method else ' id="sources"', e(src_p)))
     out = head + "".join(parts) + script
     # fail closed: no held back tender id may appear
     for r in rows:
