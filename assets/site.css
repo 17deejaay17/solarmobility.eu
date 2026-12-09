@@ -15,6 +15,8 @@ header.top .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decor
 header.top nav{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap;justify-content:flex-end}
 header.top nav a{color:#E6E0F3;text-decoration:none;font-weight:500;font-size:15px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:2px 0 0;border-bottom:2px solid transparent}
 header.top nav a:hover{color:#fff}header.top nav a[aria-current=page]{color:#fff;border-bottom-color:var(--gold-400)}header.top a:focus-visible{outline-color:#C9BEEB}
+/* nav labels in capitals by CSS, source text unchanged ([Denis, 09.12.2026: "make these capital letters"]); Talk to us button (a.cta) stays as is */
+header.top nav a:not(.cta){text-transform:uppercase;letter-spacing:.06em;font-size:13px}
 header.top nav a.cta{color:#fff;border:1px solid var(--dusk-500);border-radius:8px;padding:0 14px}header.top nav a.cta:hover{background:var(--dusk-900)}
 /* type */
 .eyebrow{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dusk-700);margin:0 0 14px}
@@ -178,7 +180,7 @@ footer p{margin:0}
 .about-grid{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}.about-grid .portrait{flex:0 0 240px;width:240px;height:280px;object-fit:cover;object-position:50% 20%;border-radius:12px;background:var(--dusk-100)}.about-grid .about-text{flex:1 1 420px;min-width:0}
 
 .about{padding-bottom:64px}@media (min-width:757px){.about-text h2{margin-top:-5px}}@media (max-width:640px){.about{padding-bottom:52px}}
-@media (max-width:640px){header.top .brand img{width:96px;height:67px}header.top nav{gap:0 14px;flex-wrap:nowrap;justify-content:space-between;overflow-x:auto}header.top nav a{font-size:14px;white-space:nowrap}header.top nav a.cta{padding:0 10px}header.top .wrap{gap:0}}
+@media (max-width:640px){header.top .brand img{width:96px;height:67px}header.top nav{gap:0 14px;flex-wrap:nowrap;justify-content:space-between;overflow-x:auto}header.top nav a{font-size:14px;white-space:nowrap}header.top nav a:not(.cta){font-size:12px}header.top nav a.cta{padding:0 10px}header.top .wrap{gap:0}}
 .band,.contact{padding:52px 0}
 @media (min-width:761px){.band .wrap,.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center}.band .wrap>*,.contact .wrap>*{grid-column:1}.band .wrap>.btn{grid-column:2;grid-row:1/4}.contact .wrap>.btn{grid-column:2;grid-row:1/3}.band .wrap>p:last-of-type,.contact .wrap>p:last-of-type{margin-bottom:0}.band h2{margin-bottom:12px}}
 .band .eyebrow{margin:0 0 12px}.band h2,.contact h2{margin-bottom:10px}.band p:not(.eyebrow),.contact p{margin-bottom:26px}
@@ -238,7 +240,11 @@ sup a{font-size:inherit;line-height:inherit}
 :root{--bx:24px;--fx:11px}
 .card,.hcard,.tender,.player,.job,.ecard,.mpanel,.plist,.olist,.heldback{padding-left:calc(var(--bx) - 1px);padding-right:calc(var(--bx) - 1px)}
 .method,.boxnote,.opennow,.alertbox{padding-left:var(--bx);padding-right:var(--bx)}
-.card.long{border-left:1px solid var(--gold-400);box-shadow:inset 6px 0 0 var(--night)}
+/* long home tile, look A Night band (CCO-R207, [Denis, 09.12.2026: "A"]): dusk-900 fill, title #F4F1FA 13.6:1, text #BDB4D6 7.7:1, gold only as a small sun dot and a thin path line (decorative, CSS only, inside the bottom padding so the tile size stays), no left bar, card corner radius */
+.card.long{position:relative;background:var(--dusk-900);border:1px solid var(--dusk-900);border-left:1px solid var(--dusk-900);box-shadow:none}
+.card.long h2{color:#F4F1FA}.card.long p{color:#BDB4D6}
+.card.long::before{content:"";position:absolute;left:calc(var(--bx) - 1px);bottom:11px;width:64px;height:2px;border-radius:1px;background:var(--gold-400)}
+.card.long::after{content:"";position:absolute;left:calc(var(--bx) + 63px);bottom:8px;width:8px;height:8px;border-radius:50%;background:var(--gold-400)}
 .plist .player{padding-left:0;padding-right:0}
 .plist .player.hl{margin-left:-12px;padding-left:12px}
 .filters label{padding-left:var(--fx)}
