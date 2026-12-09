@@ -15,7 +15,7 @@ OUT = ROOT / "tenders" / "index.html"
 
 CONFIG = {
     "cutoff": "2026-11-30",          # CCO-F171
-    "release": "2027-01-01",         # LEGAL-R39 (b)
+    "release": "2026-12-28",         # next release Mo 28.12.2026 (LEGAL-R43, LEGAL-R55 (4)); one value for the unblur date and the stack line
 }
 
 # Strings. Cleared: LEGAL-R44, LEGAL-R46, LEGAL-R47, LEGAL-N40 (06.12.2026).
@@ -34,8 +34,7 @@ S = {
     "sec1": "Solar on the vehicle in the tender or the delivered vehicles",  # LEGAL-R44 (6), CCO-N109 (2)
     "sec1_desc": "Tenders where PV on the bus or truck is required, scored or in the delivered spec.",
     "sec2": "Energy use in the award criteria: where solar can add benefit",  # LEGAL-R62 (2e)
-    "held_n": "{n} newer notices, published since 1 December 2026, will be listed here in full from 1 January 2027.",  # LEGAL-R39 (b)
-    "held_0": "Notices published since 1 December 2026 will be listed here in full from 1 January 2027.",  # LEGAL-R39 (b)
+    "held_n": "{n} new tenders found since {since}. They show here in full on {release}.",  # LEGAL-R55 (2) long form, cleared; Denis's short form '{n} newer notices ...' is not cleared. {since} = day after the cutoff, {release} = CONFIG release, both from CONFIG, never typed
     "use_open": "OPEN. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the deadline and the documents.",  # LEGAL-R44 (8)
     "use_awarded": "Awarded. The buyer scored energy, fuel, CO2 or lifecycle cost in this award; useful as a reference if it tenders again.",  # LEGAL-R44 (8), only where an award notice confirms the award
     "use_other": "Closed or status not confirmed. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the status.",  # LEGAL-R44 (8)
@@ -290,7 +289,15 @@ def main():
     if keep_method:
         parts.append('<div class="method" id="method"><p>%s</p></div>\n' % S["method"])
         parts.append('<div class="method" id="b2"><p>%s</p></div>\n' % e(S["b2"]))
-    parts.append('<div class="heldback"><p>%s</p></div>\n' % e(S["held_n"].format(n=n_held) if n_held > 0 else S["held_0"]))
+    # Stack of blurred placeholder cards, one per held back tender (CTO-192, [Denis, 09.12.2026: "a"], LEGAL-R55 (1), (2), (4)).
+    # Only the count and two generated dates reach the page; hidden at 0. Cards are aria-hidden bars, the text line is the accessible content.
+    if n_held > 0:
+        since = (datetime.date.fromisoformat(CONFIG["cutoff"]) + datetime.timedelta(days=1)).strftime("%d.%m.%Y")
+        rel = datetime.date.fromisoformat(CONFIG["release"]).strftime("%d.%m.%Y")
+        bars = '<i class="w1"></i><i class="w2"></i><i class="w3"></i>'
+        parts.append('<div class="heldstack" style="--n:%d"><p class="heldline">%s</p><div class="hcards" aria-hidden="true">%s</div></div>\n' % (
+            n_held, e(S["held_n"].format(n=n_held, since=since, release=rel)),
+            "".join('<div class="hc" style="--i:%d">%s</div>' % (i, bars) for i in range(n_held))))
     parts.append(ALERTBOX + "\n")
     parts.append('<div class="fnote"><p id="fnote-text" aria-live="polite">Showing %d listed tenders, open and closed.</p><button type="button" class="btn ghost" id="ftoggle" hidden></button></div>\n' % total)
     parts.append('<div id="tlist">')
@@ -314,6 +321,21 @@ def main():
     hits = {b: len(re.findall(re.escape(b), out, re.I)) for b in BANNED}
     if any(hits.values()):
         sys.exit("banned strings in tenders page: %s" % hits)
+    # CTO-192 asserts: held back buyer names must not appear (unless the same buyer has a shown row), stack holds n cards, no text in cards
+    shown_buyers = {r["buyer"].lower() for r in shown}
+    for r in rows:
+        if passes(r, build.isoformat()) == "held" and r["buyer"].lower() not in shown_buyers and r["buyer"].lower() in out.lower():
+            sys.exit("held back buyer leaked: abort")
+    m_st = re.search(r'<div class="heldstack".*?</div></div>\n', out, re.S)
+    if n_held > 0:
+        cards = re.findall(r'<div class="hc" style="--i:\d+">(.*?)</div>', m_st.group(0), re.S) if m_st else []
+        if not m_st or len(cards) != n_held or any(re.sub(r"<i class=\"w\d\"></i>", "", c) for c in cards) or 'aria-hidden="true"' not in m_st.group(0):
+            sys.exit("stack must hold exactly n empty aria-hidden cards")
+        exp = "%d new tenders found since 01.12.2026. They show here in full on 28.12.2026." % n_held
+        if "<p class=\"heldline\">%s</p>" % exp not in out or "newer notices" in out or "1 January 2027" in out:
+            sys.exit("stack line must be the long form with one release date")
+    elif m_st or "heldstack" in out.split("<script>")[0].split("</style>")[-1]:
+        sys.exit("stack must be hidden at 0")
     # LEGAL-R69 asserts: the note once (text and id), anchor resolves, pointer links to it, no other copy
     if out.count('id="translations"') != 1 or out.count(e(S["t1"])) != 1 or "translation-note" in out:
         sys.exit("translation note must appear exactly once as id translations")

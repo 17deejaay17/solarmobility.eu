@@ -201,7 +201,15 @@ footer p{margin:0}
 [hidden]{display:none!important}
 .heldback{max-width:780px;margin:0;padding:14px 20px;border:1px solid var(--dusk-100);border-radius:8px;font-size:15px;line-height:24px}
 .heldback p{margin:0}
-.heldback+.alertbox{margin-top:12px;margin-bottom:28px}
+.heldback+.alertbox,.heldstack+.alertbox{margin-top:12px;margin-bottom:28px}
+/* held back stack (CTO-192, LEGAL-R55): one empty card per held back tender, overlapping 8 px down and right; only the grey bars are blurred, no text in the cards */
+.heldstack{max-width:780px;margin:0 0 20px;--off:8px}
+.heldline{margin:0 0 14px;padding:14px 20px;padding-left:var(--bx);padding-right:var(--bx);border:1px solid var(--dusk-100);border-radius:8px;font-size:15px;line-height:24px}
+.hcards{position:relative;height:calc(104px + (var(--n) - 1) * var(--off));pointer-events:none;user-select:none}
+.hc{position:absolute;top:calc(var(--i) * var(--off));left:calc(var(--i) * var(--off));width:calc(100% - (var(--n) - 1) * var(--off));height:104px;z-index:calc(var(--n) - var(--i));background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:20px calc(var(--bx) - 1px);overflow:hidden;box-shadow:0 1px 0 rgba(26,19,48,.04)}
+.hc i{display:block;height:12px;border-radius:6px;background:var(--dusk-200);filter:blur(3px);margin:0 0 12px}
+.hc i.w1{width:62%;height:16px}.hc i.w2{width:38%}.hc i.w3{width:80%;margin-bottom:0}
+@media (max-width:640px){.heldstack{--off:6px}.hc{padding-top:16px}}
 .orig{display:block;margin:2px 0 6px;font-size:13px;line-height:20px;font-weight:400;opacity:.8}
 .opennow .orig{display:block;margin-top:2px}
 
@@ -250,3 +258,14 @@ sup a{font-size:inherit;line-height:inherit}
 .filters label{padding-left:var(--fx)}
 .filters select{margin-left:calc(-1 * var(--fx))}
 @media (max-width:640px){.filters select{width:calc(100% + var(--fx))}}
+
+/* Map frame and view toggle ([Denis, 09.12.2026: "have the europe map same size as world"], ["put the europe world selector into the middle and same size a the other boxes"]).
+   One frame for Europe and World: fixed aspect of the World view, the Europe window is widened to that aspect in the markup, so switching never changes the frame. */
+.mapbox svg{aspect-ratio:1940.5/700;height:auto;max-height:none}
+.filters select{width:164px;min-width:0}
+.viewbar{display:flex;justify-content:center;margin:0 0 12px}
+.seg{display:flex;width:328px;max-width:100%;height:38px;border:1px solid var(--hairline);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{flex:1 1 50%;min-width:0;height:100%;padding:0 10px;font-size:15px;line-height:20px;text-align:left;border:0;border-radius:0}
+.seg button+button{border-left:1px solid var(--hairline)}
+.seg button:focus-visible{outline-offset:-3px}
+@media (max-width:640px){.filters select{width:calc(100% + var(--fx))}.viewbar{display:block}.seg{width:100%}}
