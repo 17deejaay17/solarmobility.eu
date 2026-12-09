@@ -221,3 +221,8 @@ footer p{margin:0}
 .news-ctl button:hover{background:var(--dusk-200)}
 .news-pos{font-size:14px;line-height:22px;color:var(--ink-muted)}
 @media (prefers-reduced-motion:no-preference){.js .news[data-mode=slider] .news-tile.cur{animation:newsin .25s ease-out}@keyframes newsin{from{opacity:.4}to{opacity:1}}}
+
+/* footnote markers: proper superscript, 0.65em, raised, no line height growth (map note) */
+sup{font-size:.65em;line-height:0;vertical-align:baseline;position:relative;top:-.55em;font-weight:500}
+sup a{font-size:inherit;line-height:inherit}
+.fn sup{margin-right:.2em}
