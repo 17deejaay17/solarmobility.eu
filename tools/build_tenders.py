@@ -294,7 +294,7 @@ def main():
     if n_held > 0:
         since = (datetime.date.fromisoformat(CONFIG["cutoff"]) + datetime.timedelta(days=1)).strftime("%d.%m.%Y")
         rel = datetime.date.fromisoformat(CONFIG["release"]).strftime("%d.%m.%Y")
-        bars = '<i class="w1"></i><i class="w2"></i><i class="w3"></i>'
+        bars = "".join('<i class="%s"></i>' % c for c in ("tg", "l1", "l2", "l3", "l4", "l5", "bt"))
         parts.append('<div class="heldstack" style="--n:%d"><p class="heldline">%s</p><div class="hcards" aria-hidden="true">%s</div></div>\n' % (
             n_held, e(S["held_n"].format(n=n_held, since=since, release=rel)),
             "".join('<div class="hc" style="--i:%d">%s</div>' % (i, bars) for i in range(n_held))))
@@ -329,7 +329,7 @@ def main():
     m_st = re.search(r'<div class="heldstack".*?</div></div>\n', out, re.S)
     if n_held > 0:
         cards = re.findall(r'<div class="hc" style="--i:\d+">(.*?)</div>', m_st.group(0), re.S) if m_st else []
-        if not m_st or len(cards) != n_held or any(re.sub(r"<i class=\"w\d\"></i>", "", c) for c in cards) or 'aria-hidden="true"' not in m_st.group(0):
+        if not m_st or len(cards) != n_held or any(re.sub(r"<i class=\"[a-z0-9]+\"></i>", "", c) for c in cards) or 'aria-hidden="true"' not in m_st.group(0):
             sys.exit("stack must hold exactly n empty aria-hidden cards")
         exp = "%d new tenders found since 01.12.2026. They show here in full on 28.12.2026." % n_held
         if "<p class=\"heldline\">%s</p>" % exp not in out or "newer notices" in out or "1 January 2027" in out:
