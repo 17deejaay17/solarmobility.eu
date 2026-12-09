@@ -205,11 +205,14 @@ footer p{margin:0}
 
 /* home row of three boxes, equal height, button at the bottom (CTO-142) */
 .cards.hrow .hcard{display:flex;flex-direction:column}.cards.hrow .hcard .fig{flex:1}.cards.hrow .hcard .fig p{flex:1}
-/* home news slider (CTO-193, CCO-R205): same soft card as the three home boxes, text only, no graphic or image file */
+/* home news slider (CTO-193, CCO-R205): same soft card as the three home boxes; one decorative inline icon per tile (CCO-117), no image file */
 .hcard.news .news-track{display:flex;flex-direction:column;gap:22px}
-.news-tile{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.news-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
 .news-tile::before{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--gold-400);margin:0 0 14px}
 .news-tile h3{margin:0 0 6px;font-size:18px;line-height:24px;font-weight:500;color:var(--ink)}
+/* icon sits top right beside the gold bar, inside the tile height; the float keeps the first headline line clear of it, the box height does not change */
+.news-ico{position:absolute;top:0;right:0;width:32px;height:32px;flex:none;pointer-events:none}
+.news-tile h3::before{content:"";float:right;width:40px;height:15px}
 .news-tile .fact{margin:0 0 8px;font-size:15px;line-height:22px;color:var(--dusk-700)}
 .news-tile .src{margin:0 0 10px;font-size:14px;line-height:22px;color:var(--ink-muted)}
 .news-tile .more{font-weight:500;font-size:15px;line-height:22px;overflow-wrap:anywhere}

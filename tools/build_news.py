@@ -5,7 +5,7 @@ Usage: python3 tools/build_news.py ROWS.json BUILD_DATE(dd.mm.yyyy)
 
 ROWS.json is a list of row objects with the News header, columns A to T (S 'Tile headline (CCO)',
 T 'Tile fact (CCO)'). It is read from outside the repo and never committed. Only the columns
-ID, Published, Source, Link, Publish (CCO), S and T are used; no other cell reaches the output.
+ID, Published, Source, Link, Publish (CCO), S, T and the optional 'Tile icon (CCO)' are used; no other cell reaches the output.
 Output goes between <!--home-news--> and <!--/home-news--> in index.html. Python 3 standard library only.
 """
 import html, json, re, sys, datetime, pathlib
@@ -19,6 +19,14 @@ MAX_AGE_DAYS = 90      # CCO-R188, CCO-R205
 H_SLIDER = "Latest news from solar on vehicles"   # CCO-R205 (2), Legal check pending (CCO-R205 3a)
 H_THIN = "Latest from solar mobility"            # CCO-R205 (3a), Legal check pending
 COL_S, COL_T = "Tile headline (CCO)", "Tile fact (CCO)"
+# Tile icon (CTO-193, CCO-117 icon set v0.1, CCO-F196): the news data picks the icon, never the headline text.
+# Column 'Tile icon (CCO)' holds a vehicle class slug or a type slug; empty = default. Unknown value stops the build.
+COL_ICON = "Tile icon (CCO)"
+ICON_DEFAULT = "insights"
+ICON_VARIANT = "light"      # dark strokes on the soft card (dusk-100); inlined, no file request
+ICONS = ("passenger-car", "light-vehicle-l6-l7", "van", "bus", "truck", "trailer", "refrigerated", "rail",   # vehicle classes
+         "event", "insights")                                                                                 # types
+ICON_DIR = ROOT / "tools" / "icons" / ICON_VARIANT
 
 e = lambda s: html.escape(s, quote=True)
 
@@ -61,6 +69,16 @@ def qualify(rows, build):
     return out, skipped, limit
 
 
+def icon_svg(r):
+    slug = (r.get(COL_ICON) or "").strip().lower() or ICON_DEFAULT
+    if slug not in ICONS:
+        sys.exit("unknown tile icon %r in row %s" % (slug, r.get("ID")))
+    svg = (ICON_DIR / ("sm-icon-%s-%s.svg" % (slug, ICON_VARIANT))).read_text(encoding="utf-8").strip()
+    svg = re.sub(r'\s+width="48"\s+height="48"', "", svg, count=1)
+    svg = svg.replace("<svg ", '<svg class="news-ico" data-icon="%s" aria-hidden="true" focusable="false" ' % slug, 1)
+    return re.sub(r"\n\s*", "", svg)
+
+
 def tile(i, n, d, r):
     head = r[COL_S].strip()
     fact = (r.get(COL_T) or "").strip()
@@ -69,9 +87,9 @@ def tile(i, n, d, r):
         sys.exit("fact is not one sentence ending with a full stop: %s" % r["ID"])
     cur = ' cur' if i == 0 else ''
     return ('<article class="news-tile%s" role="group" aria-roledescription="slide" aria-label="%d of %d">'
-            '<h3>%s</h3>%s<p class="src">Source: %s, %s</p>'
+            '%s<h3>%s</h3>%s<p class="src">Source: %s, %s</p>'
             '<a class="more" href="%s" rel="noopener noreferrer">Read at %s</a></article>') % (
-        cur, i + 1, n, e(head), ('<p class="fact">%s</p>' % e(fact)) if fact else "",
+        cur, i + 1, n, icon_svg(r), e(head), ('<p class="fact">%s</p>' % e(fact)) if fact else "",
         e(pub), d.strftime("%d.%m.%Y"), e(r["Link"].strip()), e(pub))
 
 
@@ -101,9 +119,11 @@ def main():
                '      <div class="news-track">%s</div>\n'
                '    </section><!--/home-news-->') % (e(H_THIN), tiles)
     # asserts: no image, no external resource, only https links of the qualifying rows
-    if re.search(r"<img|url\(|src=|<iframe|<script|og:image|srcset|<link", box, re.I):
+    if re.search(r"<img|url\(|src=|<iframe|<script|og:image|srcset|<link|<image|<use|xlink|<style", box, re.I):
         sys.exit("news box carries an image or resource reference")
-    hrefs = re.findall(r'href="([^"]+)"', box)
+    if box.count("<svg") != n or box.count('aria-hidden="true"') != n or re.search(r"<svg[^>]*\s(href|role|aria-label)=|<title|<desc", box):
+        sys.exit("news icons: one decorative inline svg per tile expected")
+    hrefs = re.findall(r'<a [^>]*href="([^"]+)"', box)
     allowed = {e(r["Link"].strip()) for _, r in shown}
     if set(hrefs) != allowed or any(not h.startswith("https://") for h in hrefs):
         sys.exit("news box links differ from the qualifying rows")
