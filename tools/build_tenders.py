@@ -51,6 +51,7 @@ BANNED = ("NOT FOUND", "unknown", "[open")  # case insensitive, asserted on ever
 # Mailchimp on page open; the POST is the only request and only on submit. Consent sentences A and B exactly as LEGAL-R54 (1) / LEGAL-F113.
 MC_ACTION = "https://solarmobility.us17.list-manage.com/subscribe/post?u=cb5909cc243aa5446466ce511&amp;id=6902724299&amp;f_id=001d18e1f0"
 MC_HONEYPOT = "b_cb5909cc243aa5446466ce511_6902724299"
+MC_CONSENT_FIELD = "CONSENTV"  # must equal the merge tag shown next to "Consent version" in Mailchimp (Audience, Settings, Audience fields and *|MERGE|* tags); set to the tag Denis reads
 CONSENT_VERSION = "v0.6-2026-12-09"  # hidden audience field CONSENTV; bump with every change of A or B (LEGAL-R54 (2))
 CONSENT_A = ("Yes, send me the free Solar Mobility quarterly tender update by email, with short news about our own tender alerts and advisory. "
              "Sender: Denis Azhar Unternehmensberatung. You can withdraw any time via the link in every email or at info@dja-advisory.com. ")
@@ -84,7 +85,7 @@ ALERTBOX = (
     '<span class="od">' + OD_B + '</span>'
     '<span class="oc">' + CONSENT_B + '<a href="../datenschutz/index.html#warteliste">Privacy policy</a></span></label></div>'
     '</fieldset>'
-    '<input type="hidden" name="CONSENTV" value="' + CONSENT_VERSION + '">'
+    '<input type="hidden" name="' + MC_CONSENT_FIELD + '" value="' + CONSENT_VERSION + '">'
     '<div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="' + MC_HONEYPOT + '" tabindex="-1" value="" autocomplete="off"></label></div>'
     '<p class="oc fline">By signing up you agree that our confirmation email tracks opens and clicks. <a href="../datenschutz/index.html#mailchimp">Privacy policy</a></p>'
     '<div class="srow"><button class="btn" type="submit">Sign up</button>'
