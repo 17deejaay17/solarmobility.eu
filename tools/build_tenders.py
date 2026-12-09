@@ -47,10 +47,38 @@ LANGS = {"pl": "Polish", "de": "German", "ro": "Romanian", "cs": "Czech", "fr": 
 # T3 'Our summary: ' follows the V/F rule in texts(), no fixed list (CCO-N112).
 BANNED = ("NOT FOUND", "unknown", "[open")  # case insensitive, asserted on every built file
 
-WAITLIST_MAILTO = ("mailto:info@dja-advisory.com?subject=Tender%20alert%20waitlist&amp;body=Please%20put%20me%20on%20the%20waitlist%20for%20the%20planned%20paid%20ad%20hoc%20tender%20alerts.%20I%20agree%20that%20Denis%20Azhar%20Unternehmensberatung%20emails%20me%20once%20at%20this%20address%20if%20and%20when%20they%20start.%20I%20can%20withdraw%20this%20at%20any%20time%20by%20email%20to%20info%40dja-advisory.com.%20Privacy%3A%20https%3A%2F%2Fsolarmobility.eu%2Fdatenschutz%2F")
-ALERTBOX = ('<div class="alertbox" id="alerts"><p><b>Want email alerts for new tenders as we find them?</b> We plan paid ad hoc tender alerts from 2027. Join the free waitlist and we email you once if and when they start.</p>'  # LEGAL-R39 (d)
-            '<div class="act"><a class="btn" href="' + WAITLIST_MAILTO + '">Join the alert waitlist</a>'
-            '<span class="small muted">Opens your email app. We use your address only for that one email; you can withdraw at any time. <a href="../datenschutz/index.html#warteliste">Privacy policy</a></span></div></div>')  # LEGAL-R38 (4), (5)
+# Tender alert sign up, plain HTML POST to Mailchimp (CTO-188, CTO-R63, LEGAL-R54, CCO-R185 v0.4): no script, no badge, nothing loaded from
+# Mailchimp on page open; the POST is the only request and only on submit. Consent sentences A and B exactly as LEGAL-R54 (1) / LEGAL-F113.
+MC_ACTION = "https://solarmobility.us17.list-manage.com/subscribe/post?u=cb5909cc243aa5446466ce511&amp;id=6902724299&amp;f_id=001d18e1f0"
+MC_HONEYPOT = "b_cb5909cc243aa5446466ce511_6902724299"
+CONSENT_VERSION = "v0.5-2026-12-09"  # hidden audience field CONSENTV; bump with every change of A or B (LEGAL-R54 (2))
+CONSENT_A = ("Yes, send me the free Solar Mobility quarterly tender update by email, with short news about our own tender alerts and advisory. "
+             "Sender: Denis Azhar Unternehmensberatung. You can withdraw any time via the link in every email or at info@dja-advisory.com. ")
+CONSENT_B = ("Put me on the waitlist for paid ad hoc alerts; we email you once if and when they start. "
+             "Sender: Denis Azhar Unternehmensberatung. You can withdraw any time at info@dja-advisory.com or via the unsubscribe link in any email from us. ")
+ALERTBOX = (
+    '<section class="alertbox signup" id="alerts" aria-labelledby="alerts-h">'
+    '<div class="sintro"><p class="eyebrow">Tender alerts</p><h2 id="alerts-h">Get solar vehicle tenders by email</h2>'
+    '<p>Public vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost, from our weekly search of the sources listed at the end of this page.</p>'
+    '<ol class="slist"><li>Buyer, vehicle, deadline and the criterion as published</li><li>A link to the official notice for every entry</li><li>A short note on how to use it</li></ol>'
+    '<p class="small muted">No completeness guarantee. The official notice is binding.</p></div>'
+    '<form class="sform" action="' + MC_ACTION + '" method="post" autocomplete="on">'
+    '<div class="fld"><label for="mc-email">Work email</label><input type="email" id="mc-email" name="EMAIL" required autocomplete="email" placeholder="name@company.com"></div>'
+    '<fieldset><legend>Choose one or both</legend>'
+    '<div class="opt"><input type="checkbox" id="mc-a" name="group[10182][1]" value="1"><label for="mc-a">'
+    '<span class="oh"><span class="ot">Quarterly update</span><span class="tag">Free</span></span>'
+    '<span class="od">The tender list in one email at the start of every quarter. First issue in early January 2027.</span>'
+    '<span class="oc">' + CONSENT_A + '<a href="../datenschutz/index.html#tender-update">Privacy policy</a></span></label></div>'
+    '<div class="opt"><input type="checkbox" id="mc-b" name="group[10182][2]" value="2"><label for="mc-b">'
+    '<span class="oh"><span class="ot">Ad hoc alerts</span><span class="tag">Waitlist</span></span>'
+    '<span class="od">We plan paid ad hoc tender alerts from 2027, for businesses. Join the free waitlist and we email you once if and when they start.</span>'
+    '<span class="oc">' + CONSENT_B + '<a href="../datenschutz/index.html#warteliste">Privacy policy</a></span></label></div>'
+    '</fieldset>'
+    '<input type="hidden" name="CONSENTV" value="' + CONSENT_VERSION + '">'
+    '<div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="' + MC_HONEYPOT + '" tabindex="-1" value="" autocomplete="off"></label></div>'
+    '<div class="srow"><button class="btn" type="submit">Sign up</button>'
+    '<p class="small muted">We send one confirmation email. Nothing happens until you click the link in it.</p></div>'
+    '</form></section>')
 
 COUNTRIES = {"PL": "Poland", "DE": "Germany", "CZ": "Czechia", "RO": "Romania", "ES": "Spain", "FR": "France",
              "IT": "Italy", "BG": "Bulgaria", "CH": "Switzerland", "NL": "Netherlands", "AT": "Austria",
