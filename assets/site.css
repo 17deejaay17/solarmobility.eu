@@ -200,3 +200,6 @@ footer p{margin:0}
 .heldback+.alertbox{margin-top:12px;margin-bottom:28px}
 .orig{display:block;margin:2px 0 6px;font-size:13px;line-height:20px;font-weight:400;opacity:.8}
 .opennow .orig{display:block;margin-top:2px}
+
+/* home row of three boxes, equal height, button at the bottom (CTO-142) */
+.cards.hrow .hcard{display:flex;flex-direction:column}.cards.hrow .hcard .fig{flex:1}.cards.hrow .hcard .fig p{flex:1}
