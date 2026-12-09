@@ -20,7 +20,7 @@ CONFIG = {
 
 # Strings. Cleared: LEGAL-R44, LEGAL-R46, LEGAL-R47, LEGAL-N40 (06.12.2026).
 S = {
-    "h1": "Public vehicle tenders: solar on the vehicle and energy scoring",  # LEGAL-R44
+    "h1": "Public vehicle tenders: solar and energy scoring",  # LEGAL-R63 (1), cleared as written (was LEGAL-R44)
     "lead": "EU tender watch: public vehicle tenders that ask for solar or score energy use, each with its source.",  # LEGAL-R62 (2a)
     "meta": "EU tender watch for vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost. Each links to its source. No completeness guarantee.",  # LEGAL-R44 (2), (3)
     "tsrc": "Notices published up to 30 November 2026, from our weekly search of the sources listed in our <a href=\"#method\">method</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R39 (a), method variant
@@ -187,7 +187,7 @@ def article(r, build, sec):
     tid = "t-" + re.sub(r"[^a-z0-9-]", "-", r["tender_id"].lower())
     detail = (S["t3"] if t["summary"] else "") + t["detail"]
     if sec == 1:
-        kind = {"required": "Required", "scored": "Scored", "in delivered spec": "In the delivered spec"}.get(r["solar_in_spec"].strip().lower(), r["solar_in_spec"])
+        kind = {"required": "Required", "scored": "Scored", "in delivered spec": "In the delivered spec", "in spec": "In the delivered spec"}.get(r["solar_in_spec"].strip().lower(), r["solar_in_spec"])
         spec = ("Solar in the spec", "%s: %s" % (kind, detail))
         use = r.get("how_to_use", "")
         use = re.sub(r"^(Closed|Awarded|Open[^.]*)\.\s*", "", use) if use else use
@@ -223,6 +223,57 @@ def sort_key(r, build):
     dl = first_date(r.get("deadline_or_opening")) or datetime.date(1900, 1, 1)
     nd = r.get("notice_date") or ""
     return (0 if key == "open" else 1, dl.toordinal() if key == "open" else -int(nd.replace("-", "") or 0))
+
+
+HOME_NOTE = "English texts are our machine translations or short descriptions; originals and sources on the Tenders page. The official notice is binding."  # LEGAL-R63 (2), once, small
+
+
+def home_samples(shown, held_ids, build, out_tenders):
+    """Home Tenders box, LEGAL-R63 (2) / LEGAL-N58: build output only, never typed.
+    Rule (fixed): published and verified rows that show on /tenders/ (passes), notice_date on or before the cutoff,
+    status open with a confirmed deadline on or after the build date, nearest deadline first, tender_id as tie break.
+    No held back row, no label such as best or top, no savings figure."""
+    cand = [r for r in shown
+            if state(r, build)[0] == "open" and first_date(r.get("deadline_or_opening"))
+            and re.fullmatch(r"\d{4}-\d{2}-\d{2}", (r.get("notice_date") or "").strip())
+            and r["notice_date"].strip() <= CONFIG["cutoff"]]
+    cand.sort(key=lambda r: (first_date(r["deadline_or_opening"]), r["tender_id"]))
+    pick = cand[:3]
+    rows_html = []
+    for r in pick:
+        t = texts(r)
+        tid = "t-" + re.sub(r"[^a-z0-9-]", "-", r["tender_id"].lower())
+        detail = (S["t3"] if t["summary"] else "") + t["detail"]
+        if r["section"] == "vehicle":
+            kind = {"required": "Required", "scored": "Scored", "in delivered spec": "In the delivered spec", "in spec": "In the delivered spec"}.get(r["solar_in_spec"].strip().lower(), r["solar_in_spec"])
+            crit = "%s: %s" % (kind, detail)
+        else:
+            crit = "Scored: " + detail
+        country = COUNTRIES.get(r["country"].strip(), r["country"].strip())
+        dl = nf(r.get("deadline_or_opening")) or "not stated"
+        rows_html.append('<div class="row"><h3><a href="./tenders/index.html#%s">%s</a></h3><p>%s · %s · Deadline %s</p><p>%s</p></div>' % (
+            tid, e(t["title"]), e(r["buyer"]), e(country), e(dl), e(crit)))
+        # asserts: same strings as the row on /tenders/, published set only, not held back, dates
+        if r["tender_id"] in held_ids:
+            sys.exit("home sample is a held back row: " + r["tender_id"])
+        if r["notice_date"].strip() > CONFIG["cutoff"] or first_date(r["deadline_or_opening"]) < build:
+            sys.exit("home sample date rule failed: " + r["tender_id"])
+        if ('<h3>%s</h3>' % e(t["title"])) not in out_tenders or e(crit) not in out_tenders:
+            sys.exit("home sample strings differ from /tenders/ row: " + r["tender_id"])
+    body = "".join(rows_html)
+    if pick:
+        body += '<div class="row"><p class="small">%s</p></div>' % e(HOME_NOTE)
+    body += '<div class="row"><p><a href="./tenders/index.html">See the tenders</a></p></div>'
+    box = '<!--home-tenders--><div class="hcard">\n      <p class="eyebrow">Tenders</p>\n      %s\n    </div><!--/home-tenders-->' % body
+    if "Original (" in box:
+        sys.exit("home box carries an Original line")
+    idx = ROOT / "index.html"
+    h = idx.read_text(encoding="utf-8")
+    h2, n = re.subn(r"<!--home-tenders-->.*?<!--/home-tenders-->", lambda m: box, h, flags=re.S)
+    if n != 1:
+        sys.exit("home markers not found")
+    idx.write_text(h2, encoding="utf-8")
+    return [r["tender_id"] for r in pick]
 
 
 def main():
@@ -332,6 +383,14 @@ def main():
     if re.search(r"Deadline \d{2}\.\d{2}\.\d{4}\.<span", out) or re.search(r"Deadline \d{2}\.\d{2}\.\d{4}\.Original", out):
         sys.exit("Deadline and Original run together")
     OUT.write_text(out, encoding="utf-8")
+    held_ids = {r["tender_id"] for r in rows if passes(r, build.isoformat()) == "held"}
+    picked = home_samples(shown, held_ids, build, out)
+    for f in list(ROOT.glob("*.html")) + list(ROOT.glob("*/index.html")) + [ROOT / "players.json"]:
+        txt = f.read_text(encoding="utf-8").lower()
+        for hid in held_ids:
+            if hid.lower() in txt:
+                sys.exit("held back id %s in %s" % (hid, f))
+    print("home samples", picked)
     print("variant %s; shown %d (vehicle %d, energy %d), open %d, held back N=%d; non-en rows %d, with T2 %d, T3 summary rows %d; banned hits %s" % (
         "method kept" if keep_method else "no method block", total, len(s1), len(s2), len(opens), n_held, n_nonen, n_t2, n_t3, hits))
 

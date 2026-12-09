@@ -81,14 +81,14 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Careers in solar mobility: roles around vehicle solar companies</title>
-<meta content="Open roles at the companies on the solar mobility company map, linked straight to each company's own career page." name="description"/>
+<meta content="Open roles at many of the companies on the solar mobility company map, linked straight to each company's own career page." name="description"/>
 <link href="https://solarmobility.eu/jobs/" rel="canonical"/>
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../assets/site.css" rel="stylesheet"/>
 <meta content="website" property="og:type"/>
 <meta content="Solar Mobility" property="og:site_name"/>
 <meta content="Careers in solar mobility: roles around vehicle solar companies" property="og:title"/>
-<meta content="Open roles at the companies on the solar mobility company map, linked straight to each company's own career page." property="og:description"/>
+<meta content="Open roles at many of the companies on the solar mobility company map, linked straight to each company's own career page." property="og:description"/>
 <meta content="https://solarmobility.eu/jobs/" property="og:url"/>
 <meta content="https://solarmobility.eu/assets/og.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
