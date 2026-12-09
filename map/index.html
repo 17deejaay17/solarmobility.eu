@@ -31,7 +31,7 @@
 <div class="page-head">
   <p class="eyebrow">Company map</p>
   <h1>Solar mobility company map</h1>
-  <p class="lead">Who works on solar for vehicles, and where. Each entry links to the public source it is based on and shows the date we checked it.</p>
+  <p class="lead">Who works on solar for vehicles, and where.<sup><a href="#map-note" aria-label="Note 1, at the bottom of the page">1</a></sup></p>
 </div>
 <div class="filters" role="group" aria-label="Filter the companies">
   <label>Vehicle class<select id="f-seg"><option value="">All vehicle classes</option><option value="bus">Bus</option><option value="truck">Truck</option><option value="trailer">Trailer</option><option value="van">Van</option><option value="passenger car">Passenger car</option><option value="other">Other vehicles</option></select></label>
@@ -39,6 +39,7 @@
   <label>Type<select id="f-type"><option value="">All types</option><option value="supplier">Supplier</option><option value="oem">OEM</option><option value="startup">Startup</option><option value="research">Research</option><option value="association">Association</option></select></label>
   <div class="seg" role="group" aria-label="Map view"><button type="button" data-view="europe" aria-pressed="true">Europe</button><button type="button" data-view="world" aria-pressed="false">World</button></div>
   <p class="count" id="count" aria-live="polite">Filter by vehicle class, country or type.</p>
+  <button type="button" class="btn ghost sm" id="reset" hidden>Show all companies</button>
 </div>
 <div class="mapwrap"><div class="mapbox">
 <svg id="map" viewBox="1130.8 225.0 321.2 310.0" data-europe="1130.8 225.0 321.2 310.0" data-world="301.1 140.0 1940.5 700.0" role="img" aria-label="Map of the companies; the list below holds the same entries">
@@ -46,14 +47,6 @@
 <g id="pins"><g class="pin" data-g="g0" data-x="1242.3" data-y="325.2" tabindex="0" role="button" aria-label="Helmond and Eindhoven: ASOM (Alliance for Solar Mobility), Lightyear, IM Efficiency, Eindhoven University of Technology"><title>Helmond and Eindhoven: ASOM (Alliance for Solar Mobility), Lightyear, IM Efficiency, Eindhoven University of Technology</title><circle cx="1242.3" cy="325.2" r="3.92" data-n="4"/><text x="1242.3" y="325.2" font-size="3.33">4</text></g><g class="pin" data-g="g1" data-x="1287.0" data-y="327.8" tabindex="0" role="button" aria-label="Zwenkau: OPES Solutions / OPES Solar Mobility"><title>Zwenkau: OPES Solutions / OPES Solar Mobility</title><circle cx="1287.0" cy="327.8" r="2.90" data-n="1"/></g><g class="pin" data-g="g2" data-x="1233.2" data-y="319.3" tabindex="0" role="button" aria-label="The Hague: TNO"><title>The Hague: TNO</title><circle cx="1233.2" cy="319.3" r="2.90" data-n="1"/></g><g class="pin" data-g="g3" data-x="1250.6" data-y="317.8" tabindex="0" role="button" aria-label="Enschede: University of Twente"><title>Enschede: University of Twente</title><circle cx="1250.6" cy="317.8" r="2.90" data-n="1"/></g><g class="pin" data-g="g4" data-x="1256.9" data-y="360.0" tabindex="0" role="button" aria-label="Freiburg: Fraunhofer ISE"><title>Freiburg: Fraunhofer ISE</title><circle cx="1256.9" cy="360.0" r="2.90" data-n="1"/></g><g class="pin" data-g="g5" data-x="691.6" data-y="445.0" tabindex="0" role="button" aria-label="Hunt Valley: Nivalis"><title>Hunt Valley: Nivalis</title><circle cx="691.6" cy="445.0" r="2.90" data-n="1"/></g><g class="pin" data-g="g6" data-x="1268.2" data-y="282.9" tabindex="0" role="button" aria-label="Vejle: Green Energy"><title>Vejle: Green Energy</title><circle cx="1268.2" cy="282.9" r="2.90" data-n="1"/></g><g class="pin" data-g="g7" data-x="1295.7" data-y="316.8" tabindex="0" role="button" aria-label="Wildau: Movolta"><title>Wildau: Movolta</title><circle cx="1295.7" cy="316.8" r="2.90" data-n="1"/></g><g class="pin" data-g="g8" data-x="388.9" data-y="466.6" tabindex="0" role="button" aria-label="San Jose: Merlin Solar"><title>San Jose: Merlin Solar</title><circle cx="388.9" cy="466.6" r="2.90" data-n="1"/></g><g class="pin" data-g="g9" data-x="1300.9" data-y="359.1" tabindex="0" role="button" aria-label="Dietach: SolarWing"><title>Dietach: SolarWing</title><circle cx="1300.9" cy="359.1" r="2.90" data-n="1"/></g><g class="pin" data-g="g10" data-x="1253.9" data-y="389.2" tabindex="0" role="button" aria-label="Avigliana: Solbian"><title>Avigliana: Solbian</title><circle cx="1253.9" cy="389.2" r="2.90" data-n="1"/></g><g class="pin" data-g="g11" data-x="1236.3" data-y="324.3" tabindex="0" role="button" aria-label="Breda: Squad Mobility"><title>Breda: Squad Mobility</title><circle cx="1236.3" cy="324.3" r="2.90" data-n="1"/></g><g class="pin" data-g="g12" data-x="1235.3" data-y="333.3" tabindex="0" role="button" aria-label="Louvain-la-Neuve and Brussels: AGC Automotive Europe, Toyota Motor Europe"><title>Louvain-la-Neuve and Brussels: AGC Automotive Europe, Toyota Motor Europe</title><circle cx="1235.3" cy="333.3" r="3.92" data-n="2"/><text x="1235.3" y="333.3" font-size="3.33">2</text></g><g class="pin" data-g="g13" data-x="1267.9" data-y="363.5" tabindex="0" role="button" aria-label="Friedrichshafen: ZF"><title>Friedrichshafen: ZF</title><circle cx="1267.9" cy="363.5" r="2.90" data-n="1"/></g><g class="pin" data-g="g14" data-x="1439.3" data-y="513.5" tabindex="0" role="button" aria-label="Yokneam Illit: Apollo Power"><title>Yokneam Illit: Apollo Power</title><circle cx="1439.3" cy="513.5" r="2.90" data-n="1"/></g><g class="pin" data-g="g15" data-x="2138.8" data-y="485.6" tabindex="0" role="button" aria-label="Yokohama: Nissan"><title>Yokohama: Nissan</title><circle cx="2138.8" cy="485.6" r="2.90" data-n="1"/></g><g class="pin" data-g="g16" data-x="1276.6" data-y="315.8" tabindex="0" role="button" aria-label="Wolfsburg: Volkswagen"><title>Wolfsburg: Volkswagen</title><circle cx="1276.6" cy="315.8" r="2.90" data-n="1"/></g></g>
 </svg>
 </div>
-<aside class="mpanel" aria-live="polite">
-<p class="eyebrow" id="mp-eye">How to read the map</p>
-<h2 id="mp-title">Solar mobility companies</h2>
-<div id="mp-sel" hidden><div id="mp-list"></div><button type="button" class="btn ghost sm" id="reset">Show all companies</button></div>
-<div id="mp-help"><p>Select a pin to see who is there. The list below follows your selection and the filters.</p>
-<ul class="legend"><li><span class="dot"></span>One company</li><li><span class="dot">4</span>Several companies in one place</li><li><span class="dot gold"></span>Your selection</li></ul>
-<p class="small muted">3 companies are outside Europe (Japan, United States): switch to World to see them.</p></div>
-</aside>
 </div>
 
 <div class="players plist" id="list">
@@ -186,6 +179,7 @@
 </article>
 </div>
 <div class="notes">
+  <p class="fn" id="map-note"><sup>1</sup> Each entry links to the public source it is based on and shows the date we checked it.</p>
   <p>Independent overview based on public sources. A listing does not mean a partnership, endorsement or customer relationship.</p>
   <p>Corrections or removal: <a href="mailto:info@dja-advisory.com?subject=Company%20map%20correction">info@dja-advisory.com</a>. We review every request within 5 working days and hide the entry at once if the listed organisation asks.</p>
   <p>Working on solar for vehicles and not listed? Write to <a href="mailto:info@dja-advisory.com?subject=Company%20map%20listing">info@dja-advisory.com</a>.</p>
@@ -204,9 +198,9 @@ function match(c){var s=fs.value,k=fc.value,t=ft.value;
 return (!s||c.getAttribute('data-seg').split('|').indexOf(s)>-1)&&(!k||c.getAttribute('data-country')===k)&&(!t||c.getAttribute('data-type')===t);}
 function apply(){var live={},shown=0;
 cards.forEach(function(c){var ok=match(c);if(ok)live[c.getAttribute('data-g')]=1;var vis=ok&&(!sel||c.getAttribute('data-g')===sel);c.hidden=!vis;c.classList.toggle('hl',!!sel&&vis);if(vis)shown++;});
+rst.hidden=!sel;
 pins.forEach(function(p){var g=p.getAttribute('data-g');p.classList.toggle('off',!live[g]);p.classList.toggle('sel',g===sel);});
-var n=0;cards.forEach(function(c){if(match(c))n++;});cnt.textContent=(fs.value||fc.value||ft.value)?(n+(n===1?' company matches':' companies match')+' your filters'):'Filter by vehicle class, country or type.';panel();}
-function panel(){var e=document.getElementById('mp-eye'),t=document.getElementById('mp-title'),ps=document.getElementById('mp-sel'),hp=document.getElementById('mp-help'),l=document.getElementById('mp-list');if(!sel){e.textContent='How to read the map';t.textContent='Solar mobility companies';ps.hidden=true;hp.hidden=false;return;}var pin=document.querySelector('.pin[data-g="'+sel+'"]'),lab=(pin&&pin.getAttribute('aria-label')||'').split(':')[0];e.textContent='Selected';t.textContent=lab;l.textContent='';cards.forEach(function(c){if(c.hidden)return;var d=document.createElement('div');d.className='mp-p';var a=document.createElement('a');a.href='#'+c.id;a.textContent=c.querySelector('h3').textContent;var m=document.createElement('p');m.textContent=c.querySelector('.meta').textContent;d.appendChild(a);d.appendChild(m);l.appendChild(d);});ps.hidden=false;hp.hidden=true;}
+var n=0;cards.forEach(function(c){if(match(c))n++;});cnt.textContent=(fs.value||fc.value||ft.value)?(n+(n===1?' company matches':' companies match')+' your filters'):'Filter by vehicle class, country or type.';rst.hidden=!sel;}
 function pick(g){sel=(sel===g)?null:g;apply();if(sel){var f=document.querySelector('.player[data-g="'+g+'"]:not([hidden])');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'});}}
 pins.forEach(function(p){p.addEventListener('click',function(){pick(p.getAttribute('data-g'));});
 p.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(p.getAttribute('data-g'));}});});

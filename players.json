@@ -1,5 +1,5 @@
 {
- "updated": "03.12.2026",
+ "updated": "09.12.2026",
  "players": [
   {
    "player_id": "asom",
@@ -15,7 +15,9 @@
    "asom_member": "unknown",
    "source_url": "https://asom.solar/beleidsplan/",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://imefficiency.com/article/participation-asom-european-solar-mobility-platform"
+   "second_source_url": "https://imefficiency.com/article/participation-asom-european-solar-mobility-platform",
+   "careers_url": "",
+   "jobs_scope": "none"
   },
   {
    "player_id": "lightyear",
@@ -31,7 +33,9 @@
    "asom_member": "yes",
    "source_url": "https://lightyear.one/company",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://bits-chips.com/?p=111311"
+   "second_source_url": "https://bits-chips.com/?p=111311",
+   "careers_url": "https://lightyear.one/careers",
+   "jobs_scope": "all"
   },
   {
    "player_id": "im-efficiency",
@@ -47,7 +51,9 @@
    "asom_member": "unknown",
    "source_url": "https://imefficiency.com/article/participation-asom-european-solar-mobility-platform",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://www.tno.nl/en/newsroom/2025/09/vehicle-integrated-solar-panels/"
+   "second_source_url": "https://www.tno.nl/en/newsroom/2025/09/vehicle-integrated-solar-panels/",
+   "careers_url": "https://imefficiency.com/career",
+   "jobs_scope": "all"
   },
   {
    "player_id": "opes-solutions",
@@ -63,7 +69,9 @@
    "asom_member": "unknown",
    "source_url": "https://www.automotiveworld.com/news-releases/opes-solar-mobility-factory-for-automotive-solar-technology-to-be-built-in-germany/",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://www.pv-magazine.com/2025/10/24/opes-solar-mobility-starts-vipv-module-production/"
+   "second_source_url": "https://www.pv-magazine.com/2025/10/24/opes-solar-mobility-starts-vipv-module-production/",
+   "careers_url": "",
+   "jobs_scope": "none"
   },
   {
    "player_id": "tno",
@@ -79,7 +87,9 @@
    "asom_member": "yes",
    "source_url": "https://tno.nl/en/focus-areas/energy-transition/roadmaps/renewable-electricity/solar-energy/solar-car/solar-powered-transportation",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "https://www.tno.nl/en/careers/",
+   "jobs_scope": "filtered"
   },
   {
    "player_id": "university-of-twente",
@@ -95,7 +105,9 @@
    "asom_member": "unknown",
    "source_url": "https://research.utwente.nl/en/publications/designing-innovative-solutions-for-solar-powered-electric-mobilit/",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "https://www.utwente.nl/en/organisation/careers/",
+   "jobs_scope": "filtered"
   },
   {
    "player_id": "tu-eindhoven",
@@ -111,7 +123,9 @@
    "asom_member": "unknown",
    "source_url": "https://www.tue.nl/en/research/institutes/eindhoven-institute-for-renewable-energy-systems/research/solar-technology",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://www.tue.nl/en/news-and-events/news-overview/22-10-2025-solar-photovoltaics-on-the-move"
+   "second_source_url": "https://www.tue.nl/en/news-and-events/news-overview/22-10-2025-solar-photovoltaics-on-the-move",
+   "careers_url": "https://www.tue.nl/en/working-at-tue/vacancy-overview",
+   "jobs_scope": "filtered"
   },
   {
    "player_id": "fraunhofer-ise",
@@ -127,7 +141,9 @@
    "asom_member": "unknown",
    "source_url": "https://www.ise.fraunhofer.de/content/dam/ise/de/documents/publications/conference-paper/38th-eupvsec-2021/Kutter_6DO82.pdf",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://www.ise.fraunhofer.de/en/press-media/press-releases/2023/solar-cells-integrated-into-car-hoods.html"
+   "second_source_url": "https://www.ise.fraunhofer.de/en/press-media/press-releases/2023/solar-cells-integrated-into-car-hoods.html",
+   "careers_url": "https://www.ise.fraunhofer.de/en/study-jobs-and-career.html",
+   "jobs_scope": "filtered"
   },
   {
    "player_id": "nivalis",
@@ -143,7 +159,9 @@
    "asom_member": "unknown",
    "source_url": "https://nivalisenergy.com/",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://electrek.co/2026/05/04/nivalis-buys-solaredge-paving-the-way-for-solar-powered-reefer-trailers-in-the-us/"
+   "second_source_url": "https://electrek.co/2026/05/04/nivalis-buys-solaredge-paving-the-way-for-solar-powered-reefer-trailers-in-the-us/",
+   "careers_url": "",
+   "jobs_scope": "none"
   },
   {
    "player_id": "green-energy",
@@ -159,7 +177,9 @@
    "asom_member": "unknown",
    "source_url": "https://mipv.pro/products/",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://www.innovationnewsnetwork.com/harnessing-the-power-of-solar-energy-in-the-transport-sector/27002/"
+   "second_source_url": "https://www.innovationnewsnetwork.com/harnessing-the-power-of-solar-energy-in-the-transport-sector/27002/",
+   "careers_url": "",
+   "jobs_scope": "none"
   },
   {
    "player_id": "movolta",
@@ -175,7 +195,9 @@
    "asom_member": "unknown",
    "source_url": "https://movolta.de/impressum",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://www.startbase.de/organization/movolta/"
+   "second_source_url": "https://www.startbase.de/organization/movolta/",
+   "careers_url": "",
+   "jobs_scope": "none"
   },
   {
    "player_id": "merlin-solar",
@@ -191,7 +213,9 @@
    "asom_member": "unknown",
    "source_url": "https://www.merlinsolar.com/transportation",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "https://www.merlinsolar.com/careers/",
+   "jobs_scope": "all"
   },
   {
    "player_id": "solarwing",
@@ -207,7 +231,9 @@
    "asom_member": "yes",
    "source_url": "https://solarwing.io/en",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://projekte.ffg.at/partner/55854"
+   "second_source_url": "https://projekte.ffg.at/partner/55854",
+   "careers_url": "",
+   "jobs_scope": "none"
   },
   {
    "player_id": "solbian",
@@ -223,7 +249,9 @@
    "asom_member": "yes",
    "source_url": "https://solbian.eu/industries/automotive/",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "https://solbian.eu/who-we-are/careers/",
+   "jobs_scope": "all"
   },
   {
    "player_id": "squad-mobility",
@@ -239,7 +267,9 @@
    "asom_member": "yes",
    "source_url": "https://www.squadmobility.com/",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "https://www.squadmobility.com/jobs",
+   "jobs_scope": "all"
   },
   {
    "player_id": "agc-automotive-europe",
@@ -255,7 +285,9 @@
    "asom_member": "yes",
    "source_url": "https://www.agc-automotive.com/products-and-solutions/pv-cells-roof",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://www.pv-magazine.com/2025/08/21/agc-automotives-solar-roof-for-passenger-cars-is-ready-for-mass-production/"
+   "second_source_url": "https://www.pv-magazine.com/2025/08/21/agc-automotives-solar-roof-for-passenger-cars-is-ready-for-mass-production/",
+   "careers_url": "https://www.agc-automotive.com/careers/europe",
+   "jobs_scope": "filtered"
   },
   {
    "player_id": "zf",
@@ -271,7 +303,9 @@
    "asom_member": "unknown",
    "source_url": "https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products-and-spare-parts/zf-solarboost/",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "https://jobs.zf.com/",
+   "jobs_scope": "filtered"
   },
   {
    "player_id": "apollo",
@@ -287,7 +321,9 @@
    "asom_member": "yes",
    "source_url": "https://apollo-power.com/automotive/",
    "retrieved": "01.12.2026",
-   "second_source_url": "https://taiyangnews.info/technology/award-winning-solar-solutions-for-heavy-duty-vehicles-by-apollo-power"
+   "second_source_url": "https://taiyangnews.info/technology/award-winning-solar-solutions-for-heavy-duty-vehicles-by-apollo-power",
+   "careers_url": "https://apollo-power.com/careers/",
+   "jobs_scope": "all"
   },
   {
    "player_id": "nissan",
@@ -303,7 +339,9 @@
    "asom_member": "unknown",
    "source_url": "https://global.nissannews.com/en/releases/ao-solar-extender-for-nissan-sakura",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "",
+   "jobs_scope": "none"
   },
   {
    "player_id": "toyota-europe",
@@ -319,7 +357,9 @@
    "asom_member": "yes",
    "source_url": "https://newsroom.toyota.eu/the-new-toyota-bz4x-more-power-more-efficiency-and-more-comfort/",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "https://careers.toyota-europe.com/",
+   "jobs_scope": "filtered"
   },
   {
    "player_id": "volkswagen",
@@ -335,7 +375,9 @@
    "asom_member": "yes",
    "source_url": "https://www.volkswagen-newsroom.com/en/press-releases/mission-efficiency-volkswagen-presents-the-worlds-most-efficient-near-production-electric-car-20691",
    "retrieved": "01.12.2026",
-   "second_source_url": ""
+   "second_source_url": "",
+   "careers_url": "https://jobs.volkswagen-group.com/Volkswagen-Group",
+   "jobs_scope": "filtered"
   }
  ]
 }

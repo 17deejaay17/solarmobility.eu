@@ -21,12 +21,11 @@ CONFIG = {
 # Strings. Cleared: LEGAL-R44, LEGAL-R46, LEGAL-R47, LEGAL-N40 (06.12.2026).
 S = {
     "h1": "Public vehicle tenders: solar on the vehicle and energy scoring",  # LEGAL-R44
-    "lead": "EU tender watch: public vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost, each with its source. No completeness guarantee.",  # LEGAL-R44 (1)
+    "lead": "EU tender watch: public vehicle tenders that ask for solar or score energy use, each with its source.",  # LEGAL-R62 (2a)
     "meta": "EU tender watch for vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost. Each links to its source. No completeness guarantee.",  # LEGAL-R44 (2), (3)
-    "use_hint": "The shaded note under each tender says how suppliers can use it.",
     "tsrc": "Notices published up to 30 November 2026, from our weekly search of the sources listed in our <a href=\"#method\">method</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R39 (a), method variant
-    "tsrc_a1": "Notices published up to 30 November 2026, from our weekly search of the <a href=\"#sources\">sources listed at the end of this page</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R47 (A1)
-    "t1": "English award criteria are our translations, made with machine translation, with the original wording shown beneath. Titles are shown in English: where the original title is shown beneath, the English title is our translation; where it is not, it is the notice's English title or our short description of what is bought. Rows marked \"Our summary\" show our English summary of the notice instead. Translations, descriptions and summaries may contain errors; the official notice in its original language is binding.",  # LEGAL-R48 (T1, replaces LEGAL-R46 T1)
+    "tsrc_a1": "Notices published up to 30 November 2026. No completeness guarantee; the official notice is binding.",  # LEGAL-R62 (2d), needs the Sources paragraph on the page
+    "t1": "English titles and award criteria are our machine translations, with the original beneath; a title without an original is the notice's English title or our short description. Errors are possible; the official notice is binding.",  # LEGAL-R62 (2c)
     "t3": "Our summary: ",  # LEGAL-R46 (T3)
     "b2": "Our view: solar on the vehicle can lower energy and fuel use. Whether it earns points depends on how each tender measures the criterion, for example a standard test cycle or the bidder's own figures; check the tender documents.",  # LEGAL-R44 (B2)
     "method": "<b>Method:</b> every week we search TED, the EU's official journal for public tenders above the EU thresholds from all member states, and these national portals: BOAMP (France), Find a Tender (UK), oeffentlichevergabe.de (Germany) and Polish procurement portals; we also search the web, including trade press. "
@@ -34,14 +33,14 @@ S = {
               "Notices below the EU thresholds therefore come mainly from those portals and from press reports. Each tender links to the source we read. Where that source is a press report, a company release or a tender aggregator rather than the official notice or the buyer's own page, the details are as reported there and may differ from the official notice, which is binding.",  # LEGAL-R41 (A)
     "sec1": "Solar on the vehicle in the tender or the delivered vehicles",  # LEGAL-R44 (6), CCO-N109 (2)
     "sec1_desc": "Tenders where PV on the bus or truck is required, scored or in the delivered spec.",
-    "sec2": "Energy, fuel, CO2 or lifecycle cost in the award criteria",  # LEGAL-R44 (6)
+    "sec2": "Energy use in the award criteria: where solar can add benefit",  # LEGAL-R62 (2e)
     "held_n": "{n} newer notices, published since 1 December 2026, will be listed here in full from 1 January 2027.",  # LEGAL-R39 (b)
     "held_0": "Notices published since 1 December 2026 will be listed here in full from 1 January 2027.",  # LEGAL-R39 (b)
     "use_open": "OPEN. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the deadline and the documents.",  # LEGAL-R44 (8)
     "use_awarded": "Awarded. The buyer scored energy, fuel, CO2 or lifecycle cost in this award; useful as a reference if it tenders again.",  # LEGAL-R44 (8), only where an award notice confirms the award
     "use_other": "Closed or status not confirmed. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the status.",  # LEGAL-R44 (8)
     "sources": "Sources: TED (Tenders Electronic Daily), national procurement portals, buyers' own pages, tender aggregators, press reports and company press releases. Contacts are the buyers' procurement offices or platforms. Last updated: {build}.",  # LEGAL-R41 (B), method variant
-    "sources_s1": "Sources: every week we search TED (Tenders Electronic Daily), the EU's official journal for tenders above the EU thresholds, and national procurement portals in France, the UK, Germany and Poland, so tenders below the EU thresholds come mainly from those countries and from press reports. We also use buyers' own pages, tender aggregators and company press releases. Where a row's source is not the official notice or the buyer's page, the details are as reported there and may differ from the official notice, which is binding. Contacts are the buyers' procurement offices or platforms. Last updated: {build}.",  # LEGAL-R47 (S1)
+    "sources_s1": "Sources: TED, the EU's official journal for tenders above the EU thresholds, selected national procurement portals and other public sources such as buyers' pages and press reports. Tenders below the EU thresholds therefore come mainly from a few countries and from press reports. Where a row's source is not the official notice or the buyer's page, its details are as reported there and may differ from the official notice, which is binding. Last updated: {build}.",  # LEGAL-R62 (1) cut version
 }
 
 LANGS = {"pl": "Polish", "de": "German", "ro": "Romanian", "cs": "Czech", "fr": "French", "es": "Spanish",
@@ -50,7 +49,7 @@ LANGS = {"pl": "Polish", "de": "German", "ro": "Romanian", "cs": "Czech", "fr": 
 BANNED = ("NOT FOUND", "unknown", "[open")  # case insensitive, asserted on every built file
 
 WAITLIST_MAILTO = ("mailto:info@dja-advisory.com?subject=Tender%20alert%20waitlist&amp;body=Please%20put%20me%20on%20the%20waitlist%20for%20the%20planned%20paid%20ad%20hoc%20tender%20alerts.%20I%20agree%20that%20Denis%20Azhar%20Unternehmensberatung%20emails%20me%20once%20at%20this%20address%20if%20and%20when%20they%20start.%20I%20can%20withdraw%20this%20at%20any%20time%20by%20email%20to%20info%40dja-advisory.com.%20Privacy%3A%20https%3A%2F%2Fsolarmobility.eu%2Fdatenschutz%2F")
-ALERTBOX = ('<div class="alertbox"><p><b>Want email alerts for new tenders as we find them?</b> We plan paid ad hoc tender alerts from 2027. Join the free waitlist and we email you once if and when they start.</p>'  # LEGAL-R39 (d)
+ALERTBOX = ('<div class="alertbox" id="alerts"><p><b>Want email alerts for new tenders as we find them?</b> We plan paid ad hoc tender alerts from 2027. Join the free waitlist and we email you once if and when they start.</p>'  # LEGAL-R39 (d)
             '<div class="act"><a class="btn" href="' + WAITLIST_MAILTO + '">Join the alert waitlist</a>'
             '<span class="small muted">Opens your email app. We use your address only for that one email; you can withdraw at any time. <a href="../datenschutz/index.html#warteliste">Privacy policy</a></span></div></div>')  # LEGAL-R38 (4), (5)
 
@@ -275,7 +274,7 @@ def main():
     script = re.sub(r"BUILD='[0-9.]+'", "BUILD='%s'" % build_s, script)
     total = len(shown)
     parts = [
-        '<div class="page-head"><p class="eyebrow">Tenders</p>\n<h1>%s</h1>\n<p class="lead">%s</p><p class="muted">%s</p>\n' % (e(S["h1"]), e(S["lead"]), e(S["use_hint"])),
+        '<div class="page-head"><p class="eyebrow">Tenders</p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n' % (e(S["h1"]), e(S["lead"])),
         '<div class="actions"><a class="btn" href="%s">Join the alert waitlist</a><a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Solar%%20Mobility">Talk to us</a></div>\n</div>\n' % WAITLIST_MAILTO,
     ]
     # line (a), then T1 once (LEGAL-R46), then the Open now boxes
