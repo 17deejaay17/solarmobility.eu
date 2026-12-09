@@ -226,3 +226,18 @@ footer p{margin:0}
 sup{font-size:.65em;line-height:0;vertical-align:baseline;position:relative;top:-.55em;font-weight:500}
 sup a{font-size:inherit;line-height:inherit}
 .fn sup{margin-right:.2em}
+
+
+/* alignment rule (CTO-142, Denis 09.12.2026 "title and the boxes feel misaligned"):
+   1. Titles, eyebrows, filter boxes and every box start at the container left edge.
+   2. Text inside every box starts the same distance in: --bx (24 px from the box edge, border included), so card titles, card text and buttons share one left line.
+   3. A filter label starts where the text inside its box starts: --fx (select border 1 px + padding 10 px). */
+:root{--bx:24px;--fx:11px}
+.card,.hcard,.tender,.player,.job,.ecard,.mpanel,.plist,.olist,.heldback{padding-left:calc(var(--bx) - 1px);padding-right:calc(var(--bx) - 1px)}
+.method,.boxnote,.opennow,.alertbox{padding-left:var(--bx);padding-right:var(--bx)}
+.card.long{border-left:1px solid var(--gold-400);box-shadow:inset 6px 0 0 var(--night)}
+.plist .player{padding-left:0;padding-right:0}
+.plist .player.hl{margin-left:-12px;padding-left:12px}
+.filters label{padding-left:var(--fx)}
+.filters select{margin-left:calc(-1 * var(--fx))}
+@media (max-width:640px){.filters select{width:calc(100% + var(--fx))}}

@@ -24,7 +24,7 @@ S = {
     "lead": "EU tender watch: public vehicle tenders that ask for solar or score energy use, each with its source.",  # LEGAL-R62 (2a)
     "meta": "EU tender watch for vehicle tenders that ask for solar on the vehicle or score energy use, fuel, CO2 or lifecycle cost. Each links to its source. No completeness guarantee.",  # LEGAL-R44 (2), (3)
     "tsrc": "Notices published up to 30 November 2026, from our weekly search of the sources listed in our <a href=\"#method\">method</a>. No completeness guarantee; the official notice is binding.",  # LEGAL-R39 (a), method variant
-    "tsrc_a1": "Notices published up to 30 November 2026. No completeness guarantee; the official notice is binding.",  # LEGAL-R62 (2d), needs the Sources paragraph on the page
+    "tsrc_a1": "A selection of notices published up to 30 November 2026. No completeness guarantee; the official notice is binding.",  # LEGAL-R67 (alternative via intro), Denis 09.12.2026
     "t1": "English titles and award criteria are our machine translations, with the original beneath; a title without an original is the notice's English title or our short description. Errors are possible; the official notice is binding.",  # LEGAL-R62 (2c)
     "t3": "Our summary: ",  # LEGAL-R46 (T3)
     "b2": "Our view: solar on the vehicle can lower energy and fuel use. Whether it earns points depends on how each tender measures the criterion, for example a standard test cycle or the bidder's own figures; check the tender documents.",  # LEGAL-R44 (B2)
@@ -40,7 +40,7 @@ S = {
     "use_awarded": "Awarded. The buyer scored energy, fuel, CO2 or lifecycle cost in this award; useful as a reference if it tenders again.",  # LEGAL-R44 (8), only where an award notice confirms the award
     "use_other": "Closed or status not confirmed. The award criteria score energy, fuel, CO2 or lifecycle cost; check the official notice for the status.",  # LEGAL-R44 (8)
     "sources": "Sources: TED (Tenders Electronic Daily), national procurement portals, buyers' own pages, tender aggregators, press reports and company press releases. Contacts are the buyers' procurement offices or platforms. Last updated: {build}.",  # LEGAL-R41 (B), method variant
-    "sources_s1": "Sources: TED, the EU's official journal for tenders above the EU thresholds, selected national procurement portals and other public sources such as buyers' pages and press reports. Tenders below the EU thresholds therefore come mainly from a few countries and from press reports. Where a row's source is not the official notice or the buyer's page, its details are as reported there and may differ from the official notice, which is binding. Last updated: {build}.",  # LEGAL-R62 (1) cut version
+    "sources_s1": "A selection from official notices and other public sources; the official notice is binding. Last updated: {build}.",  # LEGAL-R67 S3, Denis 09.12.2026
 }
 
 LANGS = {"pl": "Polish", "de": "German", "ro": "Romanian", "cs": "Czech", "fr": "French", "es": "Spanish",
