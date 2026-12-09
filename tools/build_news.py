@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the home news slider from tab News rows of the ViPV News Ledger (CTO-193, spec CCO-R205, CCO-R188).
+"""Build the home news slider from the static tile data tools/news_static.json (CTO-193, CCO-R210, LEGAL-R71, LEGAL-N66).
 
-Usage: python3 tools/build_news.py ROWS.json BUILD_DATE(dd.mm.yyyy)
+Usage: python3 tools/build_news.py BUILD_DATE(dd.mm.yyyy)
 
-ROWS.json is a list of row objects with the News header, columns A to T (S 'Tile headline (CCO)',
-T 'Tile fact (CCO)'). It is read from outside the repo and never committed. Only the columns
-ID, Published, Source, Link, Publish (CCO), S, T and the optional 'Tile icon (CCO)' are used; no other cell reaches the output.
+Launch variant: the five strings of each tile are baked from tools/news_static.json (id, icon, headline, fact,
+publisher, published or empty, link, expires). A tile is dropped when BUILD_DATE is after its expiry date (LEGAL-R71 (8)).
+Fewer than 3 tiles left: the cleared thin week box (title 'Latest from solar mobility', LEGAL-R66 (1a)) with the tiles left;
+no tile left: the box is left out. 'Source: {publisher}, {dd.mm.yyyy}' only where published is filled, else 'Source: {publisher}'.
 Output goes between <!--home-news--> and <!--/home-news--> in index.html. Python 3 standard library only.
 """
 import html, json, re, sys, datetime, pathlib
@@ -41,38 +42,29 @@ def pdate(s):
         return None
 
 
-def qualify(rows, build):
-    limit = build - datetime.timedelta(days=MAX_AGE_DAYS)
-    out, skipped = [], {"not_yes": 0, "no_headline": 0, "no_date": 0, "too_old": 0, "bad_link": 0, "no_source": 0}
-    for r in rows:
-        if (r.get("Publish (CCO)") or "").strip().lower() != "yes":
-            skipped["not_yes"] += 1
+def load_static(build):
+    data = json.load(open(ROOT / "tools" / "news_static.json", encoding="utf-8"))
+    out, dropped = [], []
+    for t in data:
+        exp = pdate(t.get("expires"))
+        if exp is None:
+            sys.exit("tile %s has no valid expiry date" % t.get("id"))
+        if build > exp:
+            dropped.append(t["id"])
             continue
-        if not (r.get(COL_S) or "").strip():
-            skipped["no_headline"] += 1
-            continue
-        d = pdate(r.get("Published"))
-        if d is None or d > build:
-            skipped["no_date"] += 1
-            continue
-        if d < limit:
-            skipped["too_old"] += 1
-            continue
-        if not re.fullmatch(r"https://[^\s\"'<>]+", (r.get("Link") or "").strip()):
-            skipped["bad_link"] += 1
-            continue
-        if not (r.get("Source") or "").strip():
-            skipped["no_source"] += 1
-            continue
-        out.append((d, r))
-    out.sort(key=lambda x: (-x[0].toordinal(), x[1]["ID"]))   # newest first, ID as tie break
-    return out, skipped, limit
+        if not re.fullmatch(r"https://[^\s\"'<>]+", t["link"].strip()) or not t["publisher"].strip() or not t["headline"].strip():
+            sys.exit("tile %s incomplete" % t["id"])
+        pub = pdate(t.get("published")) if t.get("published") else None
+        if t.get("published") and pub is None:
+            sys.exit("tile %s has an invalid published date" % t["id"])
+        out.append((pub, t))
+    return out, dropped
 
 
 def icon_svg(r):
-    slug = (r.get(COL_ICON) or "").strip().lower() or ICON_DEFAULT
+    slug = (r.get("icon") or "").strip().lower() or ICON_DEFAULT
     if slug not in ICONS:
-        sys.exit("unknown tile icon %r in row %s" % (slug, r.get("ID")))
+        sys.exit("unknown tile icon %r in tile %s" % (slug, r.get("id")))
     svg = (ICON_DIR / ("sm-icon-%s-%s.svg" % (slug, ICON_VARIANT))).read_text(encoding="utf-8").strip()
     svg = re.sub(r'\s+width="48"\s+height="48"', "", svg, count=1)
     svg = svg.replace("<svg ", '<svg class="news-ico" data-icon="%s" aria-hidden="true" focusable="false" ' % slug, 1)
@@ -80,28 +72,28 @@ def icon_svg(r):
 
 
 def tile(i, n, d, r):
-    head = r[COL_S].strip()
-    fact = (r.get(COL_T) or "").strip()
-    pub = r["Source"].strip()
+    head = r["headline"].strip()
+    fact = (r.get("fact") or "").strip()
+    pub = r["publisher"].strip()
     if fact and (not fact.endswith(".") or re.search(r"[.!?]\s+\S", fact)):
-        sys.exit("fact is not one sentence ending with a full stop: %s" % r["ID"])
+        sys.exit("fact is not one sentence ending with a full stop: %s" % r["id"])
     cur = ' cur' if i == 0 else ''
+    src = "Source: %s%s" % (e(pub), (", " + d.strftime("%d.%m.%Y")) if d else "")
     return ('<article class="news-tile%s" role="group" aria-roledescription="slide" aria-label="%d of %d">'
-            '%s<h3>%s</h3>%s<p class="src">Source: %s, %s</p>'
+            '%s<h3>%s</h3>%s<p class="src">%s</p>'
             '<a class="more" href="%s" rel="noopener noreferrer">Read at %s</a></article>') % (
         cur, i + 1, n, icon_svg(r), e(head), ('<p class="fact">%s</p>' % e(fact)) if fact else "",
-        e(pub), d.strftime("%d.%m.%Y"), e(r["Link"].strip()), e(pub))
+        src, e(r["link"].strip()), e(pub))
 
 
 def main():
-    rows = json.load(open(sys.argv[1]))
-    build = datetime.datetime.strptime(sys.argv[2], "%d.%m.%Y").date()
-    q, skipped, limit = qualify(rows, build)
-    ids = [r["ID"] for _, r in q]
+    build = datetime.datetime.strptime(sys.argv[1], "%d.%m.%Y").date()
+    shown, dropped = load_static(build)
+    ids = [r["id"] for _, r in shown]
     if len(ids) != len(set(ids)):
-        sys.exit("duplicate news ID, abort")
-    shown = q[:MAX_TILES]
-    slider = len(q) >= MIN_TILES      # CCO-R188: fewer than 3 qualifying rows shows the box instead
+        sys.exit("duplicate tile id, abort")
+    shown = shown[:MAX_TILES]
+    slider = len(shown) >= MIN_TILES      # fewer than 3 left: thin week box (LEGAL-R66 (1a))
     n = len(shown)
     tiles = "".join(tile(i, n, d, r) for i, (d, r) in enumerate(shown))
     if slider:
@@ -113,6 +105,8 @@ def main():
                '<span class="news-pos" aria-live="polite">1 / %d</span>'
                '<button type="button" class="news-next" aria-label="Next news">&#8250;</button></div>\n'
                '    </section><!--/home-news-->') % (e(H_SLIDER), tiles, n)
+    elif n == 0:
+        box = '<!--home-news--><!--/home-news-->'
     else:
         box = ('<!--home-news--><section class="hcard soft news" id="news" data-mode="box" aria-labelledby="news-h">\n'
                '      <h2 class="eyebrow" id="news-h">%s</h2>\n'
@@ -124,7 +118,7 @@ def main():
     if box.count("<svg") != n or box.count('aria-hidden="true"') != n or re.search(r"<svg[^>]*\s(href|role|aria-label)=|<title|<desc", box):
         sys.exit("news icons: one decorative inline svg per tile expected")
     hrefs = re.findall(r'<a [^>]*href="([^"]+)"', box)
-    allowed = {e(r["Link"].strip()) for _, r in shown}
+    allowed = {e(r["link"].strip()) for _, r in shown}
     if set(hrefs) != allowed or any(not h.startswith("https://") for h in hrefs):
         sys.exit("news box links differ from the qualifying rows")
     if box.count("<article") != n or n > MAX_TILES:
@@ -134,8 +128,8 @@ def main():
     if k != 1:
         sys.exit("home news markers not found")
     IDX.write_text(h2, encoding="utf-8")
-    print("news build %s: rows %d, qualify %d (limit %s), shown %d %s, mode %s, skipped %s" % (
-        sys.argv[2], len(rows), len(q), limit.strftime("%d.%m.%Y"), n, ids[:MAX_TILES], "slider" if slider else "box", skipped))
+    print("news build %s: shown %d %s, dropped expired %s, mode %s" % (
+        sys.argv[1], n, ids, dropped, "slider" if slider else ("box" if n else "none")))
 
 
 if __name__ == "__main__":

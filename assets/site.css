@@ -305,7 +305,7 @@ a.nobr{white-space:nowrap}
 @media (max-width:640px){.legal h1{font-size:28px;line-height:34px}}
 /* 2: one taller shared map frame on phones, about 342 x 240 at 390 px; the viewBox of each view is set in the markup (data-europe-m, data-world-m) */
 @media (max-width:640px){.mapbox svg{aspect-ratio:342/240}}
-/* home news slider held back until Denis approves the tile texts (CTO-142): no tiles in the push, hero text uses the full width */
+/* home news: when no tile is left after expiry (tools/build_news.py) the box is left out and the hero text uses the full width */
 .hero-cards:empty{display:none}
 .hero .grid:has(>.hero-cards:empty){grid-template-columns:1fr}
 .hero .grid:has(>.hero-cards:empty)>div:first-child{max-width:820px}
