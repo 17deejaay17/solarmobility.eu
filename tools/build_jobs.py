@@ -58,14 +58,14 @@ def build():
     with_open = {o["player_id"] for o in openings}
     options = "".join(f'<option value="{e(p["player_id"])}">{e(p["name"])}</option>' for p in by_name)
     lis = "".join(
-        f'<li class="opening" data-player="{e(o["player_id"])}"><div class="o-main"><h3><a href="{e(o["url"])}" rel="noopener">{e(o["title"])}</a></h3>'
+        f'<li class="opening" data-player="{e(o["player_id"])}"><div class="o-main"><h3><a href="{e(o["url"])}" target="_blank" rel="noopener">{e(o["title"])}</a></h3>'
         f'<p class="muted">{e(listed[o["player_id"]]["name"])} · {e(o["location"])}</p></div>'
         f'<p class="o-src small muted">Source: {e(listed[o["player_id"]]["name"])} career page, retrieved {e(o["retrieved"])}</p></li>'
         for o in openings)
     cards = "".join(
         f'<li class="ecard" data-player="{e(p["player_id"])}"><h3>{e(p["name"])}</h3>'
         f'<p>{e(p["city"])}, {e(COUNTRIES.get(p["country"], p["country"]))}</p>'
-        f'<a href="{e(p["careers_url"])}" rel="noopener">Check their career page</a></li>'
+        f'<a href="{e(p["careers_url"])}" target="_blank" rel="noopener">Check their career page</a></li>'
         for p in by_name if p["player_id"] not in with_open)
     page = TEMPLATE.replace("{OPTIONS}", options).replace("{OPENINGS}", lis).replace("{CARDS}", cards).replace("{CHECKED}", e(checked))
     OUT.write_text(page, encoding="utf-8")

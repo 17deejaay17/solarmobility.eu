@@ -81,7 +81,7 @@ def tile(i, n, d, r):
     src = "Source: %s%s" % (e(pub), (", " + d.strftime("%d.%m.%Y")) if d else "")
     return ('<article class="news-tile%s" role="group" aria-roledescription="slide" aria-label="%d of %d">'
             '%s<h3>%s</h3>%s<p class="src">%s</p>'
-            '<a class="more" href="%s" rel="noopener noreferrer">Read at %s</a></article>') % (
+            '<a class="more" href="%s" target="_blank" rel="noopener noreferrer">Read at %s</a></article>') % (
         cur, i + 1, n, icon_svg(r), e(head), ('<p class="fact">%s</p>' % e(fact)) if fact else "",
         src, e(r["link"].strip()), e(pub))
 

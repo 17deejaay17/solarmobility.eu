@@ -161,7 +161,7 @@ def contact_html(r):
             if m:
                 parts.append('<a href="mailto:%s">%s</a>%s' % (e(m.group(1)), e(m.group(1)), e(m.group(2) or "")))
             elif u:
-                parts.append('<a href="%s" rel="noopener">%s</a>%s' % (e(u.group(1)), e(re.sub(r"^https?://(www\.)?", "", u.group(1)).rstrip("/")), e(u.group(2) or "")))
+                parts.append('<a href="%s" target="_blank" rel="noopener">%s</a>%s' % (e(u.group(1)), e(re.sub(r"^https?://(www\.)?", "", u.group(1)).rstrip("/")), e(u.group(2) or "")))
             else:
                 parts.append(e(p))
         out = "; ".join(parts)
@@ -242,7 +242,7 @@ def article(r, build, sec):
     sd = status_txt if dl.lower() == status_txt.lower() else "%s · %s" % (status_txt, dl)
     notice = nf(r.get("official_notice"))
     src = r.get("source_url", "")
-    src_html = '<p><a href="%s" rel="noopener">%s</a>, retrieved %s</p>' % (e(src), e(domain(src)), e(r.get("retrieved", "")))
+    src_html = '<p><a href="%s" target="_blank" rel="noopener">%s</a>, retrieved %s</p>' % (e(src), e(domain(src)), e(r.get("retrieved", "")))
     if notice:
         src_html += '<p class="n">Notice: %s</p>' % e(notice)
     country = COUNTRIES.get(r["country"].strip(), r["country"].strip())
