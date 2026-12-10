@@ -223,7 +223,8 @@ footer p{margin:0}
 /* home news slider (CTO-193, CCO-R205): same soft card as the three home boxes; one decorative inline icon per tile (CCO-117), no image file */
 .hcard.news .news-track{position:relative;display:flex;flex-direction:column;gap:22px}
 .news-tile{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
-.news-tile::before{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--gold-400);margin:0 0 14px}
+/* gold path line with sun dot, same as the long home tile (Denis 10.12.2026): 64 x 2 px line, 8 px dot at its end; 8 px + 9 px margin = the old 3 px + 14 px, so the box size stays */
+.news-tile::before{content:"";display:block;width:72px;height:8px;margin:0 0 9px;background:radial-gradient(circle at 68px 4px,var(--gold-400) 3.6px,transparent 4.2px),linear-gradient(var(--gold-400),var(--gold-400)) 0 3px/64px 2px no-repeat}
 .news-tile h3{margin:0 0 6px;font-size:18px;line-height:24px;font-weight:500;color:var(--ink)}
 /* icon sits bottom right of the text area, directly above the next button, on the content right edge (24 px inset like the other boxes); it is anchored to the track, whose height is the tallest tile, so the box size does not change (Denis 09.12.2026: icons bottom right, slightly bigger: 32 px to 40 px; 10.12.2026: as big as possible at the same box size: 80 px, 72 px on narrow screens, largest sizes that clear the text of all four tiles) */
 .news-ico{position:absolute;bottom:0;right:0;width:80px;height:80px;flex:none;pointer-events:none}
