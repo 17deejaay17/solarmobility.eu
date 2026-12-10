@@ -2,6 +2,13 @@
 """Build funding/index.html from verified rows of tab Funding of the ViPV Ledger (CTO-203, CCO-121).
 
 Usage: python3 tools/build_funding.py ROWS.json BUILD_DATE(dd.mm.yyyy) [--signup-action URL --signup-honeypot NAME]
+       python3 tools/build_funding.py ROWS.json BUILD_DATE --preview --out PATH   (preview only, never live)
+
+LIVE build (default, writes funding/index.html) refuses unless LEGAL-R89 holds: every card has its own single
+check date dd.mm.yyyy within 30 days (no date range as fallback) and the How we check block lists exactly the
+countries of the search scope. PREVIEW build (--preview, needs --out elsewhere than funding/index.html) fills a
+missing single date with the last day of the range, marks it, adds a PREVIEW ONLY banner and shows an unconnected
+sign up box; it can never be mistaken for the live page (banner, noindex, refuses the live path).
 
 ROWS.json (kept outside the repo, never committed) lists the entries of the current funding alert issue
 (CCO-R224): one object per card with the card texts word for word. Page and mail carry the same set.
@@ -12,6 +19,7 @@ together with the LEGAL-R88 Datenschutz changes (LEGAL-R87 (e), LEGAL-N82). Pyth
 No script and no external request on the page.
 """
 import html, json, re, sys, datetime, pathlib
+SCOPE = ["Germany", "Netherlands", "Poland", "United Kingdom", "Italy", "France", "Spain", "Austria"]  # search scope per scope note; How we check must list exactly these (LEGAL-R89 (i))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "funding" / "index.html"
@@ -20,17 +28,19 @@ e = lambda s: html.escape(s or "", quote=True)
 
 # Strings. Source: DRAFT copy 1zeidrYrNNZGY1T2L9K9qAjbsQhlLepW_V1a2bzG6jGU as amended per LEGAL-R87 (1) to (7).
 S = {
-    "title": "Funding for solar on vehicles and zero emission fleets in Europe",  # cleared as written; LEGAL-R87 recommends (Denis's call) H1 'Public funding for zero emission fleets and vehicle research'
+    "title": "Public funding around solar on vehicles | Solar Mobility",  # [Denis, 10.12.2026], cleared LEGAL-R89
     "desc": "Open public funding calls for zero emission buses, trucks and vans and for vehicle research with a solar link. Checked on official pages, updated every two weeks.",
     "eyebrow": "Funding",
-    "h1": "Public funding: zero emission fleets and solar on vehicles",
-    "lead": "Open and upcoming funding calls for buses, coaches, trucks and vans, and for vehicle research where solar can play a role. We search EU level and eight countries; every call listed here was checked on its official page.",  # LEGAL-R87 (3)
+    "h1": "Public funding around solar on vehicles",  # [Denis, 10.12.2026], cleared LEGAL-R89
+    "lead": "Open and upcoming funding calls for buses, coaches, trucks and vans, and for vehicle research where solar on the vehicle may fit. Whether solar parts count as eligible cost is for each call's rules to say. We search EU level and eight countries; every call listed here was checked on its official page.",  # LEGAL-R87 (3), first sentence per LEGAL-R89
     "muted": "The shaded note under each call says who can use it and how.",
     "sec1": "Open calls", "sec1_intro": "Grants and research calls with an application route, sorted by deadline. Who can apply is shown on each card as published.",  # (1)
     "sec2": "Funding through public authorities", "sec2_intro": "Money that reaches buyers through regions and local authorities. The recipients are the authorities named on each card; the money can lead to bus or vehicle tenders later.",  # (2)
     "watch_h": "Coming up",
-    "watch": "Announced but not yet published, so no card yet: a new Polish programme for zero emission public transport (announced by NFOŚiGW in its call schedule, planned for the turn of the year) and two Austrian Klima-Sozialfonds lines for zero emission buses and commercial vehicles (reported in the press, planned for the first half of 2027). We plan to add a card once the official call text is out.",  # (6), names who announced
-    "notes1": "Information only. A selection from our fortnightly search of the sources in our method, not a complete list; we give no guarantee of completeness or accuracy. The official call text is binding; check deadlines and conditions there. Texts are our English summaries of the official pages. This page does not assess whether you or your organisation are eligible and is not advice.",  # (7) verbatim
+    "watch": "Announced but not yet published, so no card yet: a new Polish programme for zero emission public transport (announced by NFOŚiGW in its call schedule, planned for the turn of the year). We plan to add a card once the official call text is out.",  # (6), names who announced; Austria line dropped per CCO-N186
+    "notes1": "Information only. A selection from our fortnightly search of the sources named under How we check, not a complete list; we give no guarantee of completeness or accuracy. The official call text is binding; check deadlines and conditions there. Texts are our English summaries of the official pages. This page does not assess whether you or your organisation are eligible and is not advice.",  # (7) verbatim
+    "how_h": "How we check",
+    "how": "Every two weeks we search EU level and eight countries (" + ", ".join(SCOPE) + ") for public funding with a vehicle, fleet or PV link. We list a call only after reading it on the programme owner's page or an official national page; press reports and aggregators are leads only, never a source. Every listed call was checked there within the last 30 days, and each card shows when. Charging infrastructure and private consumer schemes are not covered. Texts are our English summaries; the official call text is binding.",  # word for word LEGAL-R89 / copy doc end
     "notes2": "Sources: programme owners' pages and official national pages. Charging infrastructure is not covered. Last update: {build}.",
 }
 BADGE = {"Open": "Open", "Upcoming": "Upcoming", "Rolling": "Rolling", "Allocated": "Allocated"}
@@ -81,7 +91,12 @@ def contact_html(c):
     return e(c)
 
 
-def card(r, build, gold):
+PV_STYLE = ("<style>.pvbar{position:sticky;top:0;z-index:99;background:#b00020;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}"
+            "mark.pv{background:#ffe08a;color:#2b1f45;padding:0 4px;border-radius:3px}.pvtag{display:inline-block;background:#ffe08a;color:#2b1f45;font:600 12px system-ui,sans-serif;padding:2px 6px;border-radius:3px;margin-left:6px}</style>")
+SINGLE = re.compile(r"^\d{2}\.\d{2}\.\d{4}$")
+
+
+def card(r, build, gold, preview=False):
     sec1 = r["section"] == 1
     b = BADGE[r["badge"]]
     if r["badge"] == "Upcoming":
@@ -94,7 +109,9 @@ def card(r, build, gold):
         period = (r["period_label"], r["period"])
         who = "Recipients (as published)"
     use = r["use"][:1].upper() + r["use"][1:]
-    chk = r["checked"]
+    chk = e(r["checked"])
+    if preview and not SINGLE.match(r["checked"]):  # preview only: last day of the range as illustrative single date
+        chk = '<mark class="pv">%s</mark><span class="pvtag">PREVIEW ONLY: date does not exist yet, was %s</span>' % (e(max(re.findall(r"\d{2}\.\d{2}\.\d{4}", r["checked"]), key=d)), e(r["checked"]))
     btn = ""
     if sec1 and r["badge"] in ("Open", "Upcoming", "Rolling"):
         btn = '\n<a class="btn ghost sm" href="mailto:info@dja-advisory.com?subject=%s">Need help with a bid? Talk to us</a>' % e("Funding: " + r["name"]).replace(" ", "%20").replace("&#x27;", "%27")
@@ -105,25 +122,34 @@ def card(r, build, gold):
             '<div><p class="k">Contact</p><p>%s</p></div>\n</div>\n<p class="use">%s</p>%s\n</article>') % (
         " open" if gold else "", cid, e(r["name"]), e(r["owner"]), e(r["country"]), e(b),
         e(r["funds"]), who, e(r["who"]), period[0], e(period[1]), e(r["budget"]),
-        e(r["source"]), e(domain(r["source"])), e(chk), contact_html(r.get("contact")), e(use), btn)
+        e(r["source"]), e(domain(r["source"])), chk, contact_html(r.get("contact")), e(use), btn)
 
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opt = {}
+    preview = "--preview" in sys.argv
     for i, a in enumerate(sys.argv):
-        if a in ("--signup-action", "--signup-honeypot"):
+        if a in ("--signup-action", "--signup-honeypot", "--out"):
             opt[a] = sys.argv[i + 1]
             args = [x for x in args if x != sys.argv[i + 1]]
     rows = json.load(open(args[0], encoding="utf-8"))
     build_s = args[1]
     build = datetime.datetime.strptime(build_s, "%d.%m.%Y").date()
+    out_path = pathlib.Path(opt["--out"]) if "--out" in opt else OUT
+    if preview and out_path.resolve() == OUT.resolve():
+        sys.exit("preview must not write the live path funding/index.html")
+    if not preview and "--out" in opt:
+        sys.exit("--out only with --preview")
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):
         sys.exit("duplicate id")
+    undated = []
     for r in rows:  # LEGAL-R87 (a): verified, checked within 30 days, no deadline before build date
         if r.get("review") != "verified":
             sys.exit("not verified: " + r["id"])
+        if not preview and not SINGLE.match(r["checked"]):  # LEGAL-R89 (ii): own single check date, no range fallback
+            undated.append(r["id"])
         last = max(d(x) for x in re.findall(r"\d{2}\.\d{2}\.\d{4}", r["checked"]))
         if (build - last).days > 30 or last > build:
             sys.exit("checked date outside 30 days: " + r["id"])
@@ -131,11 +157,18 @@ def main():
             sys.exit("deadline passed: " + r["id"])
         if r["badge"] == "Open" and r["section"] == 1 and (d(r["opens"]) or build) > build:
             sys.exit("badge Open before opening date: " + r["id"])
+    if undated:
+        sys.exit("LIVE REFUSED (LEGAL-R89): %d of %d cards lack their own single check date, no date range as fallback: %s" % (len(undated), len(rows), ", ".join(undated)))
     s1 = sorted([r for r in rows if r["section"] == 1], key=lambda r: r["deadline_iso"] or "9999")
     s2 = [r for r in rows if r["section"] == 2]
     opens = [r for r in s1 if r["badge"] == "Open" and r["deadline_iso"]]
     nearest = min(opens, key=lambda r: r["deadline_iso"]) if opens else None
-    box = signup_box(opt.get("--signup-action"), opt.get("--signup-honeypot"))
+    if preview:  # unconnected sign up box, shown so Denis sees the final page; never posts anywhere
+        box = signup_box("#preview-only-not-connected", "preview_hp").replace('<form class="sform"', '<p class="pvtag" style="margin:8px 0">PREVIEW ONLY: sign up box not connected to Mailchimp, goes live only after group and test sign up</p><form class="sform" onsubmit="return false"', 1)
+    else:
+        box = signup_box(opt.get("--signup-action"), opt.get("--signup-honeypot"))
+    assert len(SCOPE) == 8 and "eight countries" in S["lead"] and "eight countries" in S["how"]
+    assert all(c in S["how"] for c in SCOPE) and S["how"].count(",") >= 7 and "Austria" not in S["watch"]
 
     tpl = TPL.read_text(encoding="utf-8")
     head = tpl[:tpl.index('<div class="page-head">')]
@@ -157,20 +190,29 @@ def main():
             e(nearest["name"]), e(nearest["country"]), e(nearest["oneline"]), e(nearest["deadline"]), re.sub(r"[^a-z0-9-]", "-", nearest["id"].lower())))
     parts.append('<div id="flist">')
     parts.append('<div class="tsection"><h2 class="h2s">%s <span class="muted cnt" style="font-size:18px">(%d)</span></h2><p class="muted">%s</p>' % (e(S["sec1"]), len(s1), e(S["sec1_intro"])))
-    parts.append("".join(card(r, build, r is nearest) for r in s1) + "</div>\n")
+    parts.append("".join(card(r, build, r is nearest, preview) for r in s1) + "</div>\n")
     parts.append('<div class="tsection"><h2 class="h2s">%s <span class="muted cnt" style="font-size:18px">(%d)</span></h2><p class="muted">%s</p>' % (e(S["sec2"]), len(s2), e(S["sec2_intro"])))
-    parts.append("".join(card(r, build, False) for r in s2) + "</div>\n")
+    parts.append("".join(card(r, build, False, preview) for r in s2) + "</div>\n")
     parts.append('<div class="tsection"><h2 class="h2s">%s</h2><p class="muted">%s</p></div>\n</div>\n' % (e(S["watch_h"]), e(S["watch"])))
     parts.append(box + "\n")
+    parts.append('<div class="tsection" id="how"><h2 class="h2s">%s</h2><p class="muted">%s</p></div>\n' % (e(S["how_h"]), e(S["how"])))  # directly above the Notes (LEGAL-R89)
     parts.append('<div class="notes">\n<p>%s</p>\n<p>%s</p>\n<p>Know a call we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Funding%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % (
         e(S["notes1"]), e(S["notes2"].format(build=build_s))))
     out = head + "".join(parts) + foot
+    out = out.replace("</head>", "<style>.tender .badge{white-space:normal;max-width:100%}</style></head>", 1)  # long Upcoming badges wrap at 390 px
+    if preview:
+        out = out.replace("</head>", '<meta name="robots" content="noindex"/>' + PV_STYLE + "</head>", 1)
+        out = out.replace("<body>", '<body><div class="pvbar">PREVIEW ONLY, NOT LIVE: yellow marks are illustrative (check dates that do not exist yet, sign up box not connected)</div>', 1)
     # asserts: no script, no external request, no mailchimp unless the box is live, counts, charging out, no eligibility verdict words
     body = out[out.index("<main"):]
     if "<script" in body:
         sys.exit("script in body")
     if re.search(r'\bsrc="https?://|url\(https?://|<link[^>]+href="https?://(?!solarmobility\.eu)', out):
         sys.exit("external request on page load")
+    if not re.search(r'id="how">.*?</div>\n<div class="notes">', body, re.S) or body.count('id="how"') != 1:
+        sys.exit("How we check must sit directly above the Notes")
+    if not preview and re.search(r"PREVIEW|class=\"pv|noindex", out):
+        sys.exit("preview marker in live build")
     if not box and re.search(r"mailchimp|list-manage|signup|id=\"alerts\"", body, re.I):
         sys.exit("sign up box must be hidden")
     if body.count('class="tender') != len(rows) or body.count("<article") != len(rows):
@@ -181,9 +223,9 @@ def main():
         sys.exit("eligibility or certainty wording")
     if re.search(r"NOT FOUND|\[open", body):
         sys.exit("working note on page")
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(out, encoding="utf-8")
-    print("funding page: %d cards (calls %d, authorities %d), nearest %s, signup box %s" % (len(rows), len(s1), len(s2), nearest and nearest["id"], "LIVE" if box else "hidden"))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(out, encoding="utf-8")
+    print("funding page: %d cards (calls %d, authorities %d), nearest %s, signup box %s" % (len(rows), len(s1), len(s2), nearest and nearest["id"], ("preview, unconnected" if preview else "LIVE") if box else "hidden"))
 
 
 if __name__ == "__main__":
