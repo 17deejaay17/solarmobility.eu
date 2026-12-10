@@ -225,9 +225,10 @@ footer p{margin:0}
 .news-tile{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
 .news-tile::before{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--gold-400);margin:0 0 14px}
 .news-tile h3{margin:0 0 6px;font-size:18px;line-height:24px;font-weight:500;color:var(--ink)}
-/* icon sits bottom right of the text area, directly above the next button, on the content right edge (24 px inset like the other boxes); it is anchored to the track, whose height is the tallest tile, so the box size does not change (Denis 09.12.2026: icons bottom right, slightly bigger: 32 px to 40 px) */
-.news-ico{position:absolute;bottom:0;right:0;width:40px;height:40px;flex:none;pointer-events:none}
-@media (max-width:640px){.news-ico{bottom:-14px}}  /* narrow: a long source link wraps under the icon, so it sits 14 px lower, in the gap above the buttons */
+/* icon sits bottom right of the text area, directly above the next button, on the content right edge (24 px inset like the other boxes); it is anchored to the track, whose height is the tallest tile, so the box size does not change (Denis 09.12.2026: icons bottom right, slightly bigger: 32 px to 40 px; 10.12.2026: as big as possible at the same box size: 80 px, 72 px on narrow screens, largest sizes that clear the text of all four tiles) */
+.news-ico{position:absolute;bottom:0;right:0;width:80px;height:80px;flex:none;pointer-events:none}
+@media (max-width:640px){.news-ico{bottom:-14px;width:72px;height:72px}}
+@media (max-width:359px){.news-ico{width:48px;height:48px}}  /* very small phones: the source line reaches the right edge, so the icon stays smaller */  /* narrow: a long source link wraps under the icon, so it sits 14 px lower, in the gap above the buttons */
 .news-tile .fact{margin:0 0 8px;font-size:15px;line-height:22px;color:var(--dusk-700)}
 .news-tile .src{margin:0 0 10px;font-size:14px;line-height:22px;color:var(--ink-muted)}
 .news-tile .more{font-weight:500;font-size:15px;line-height:22px;overflow-wrap:anywhere}
