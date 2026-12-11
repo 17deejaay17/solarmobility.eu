@@ -148,6 +148,11 @@ def main():
         sys.exit("preview must not write the live path funding/index.html")
     if not preview and "--out" in opt:
         sys.exit("--out only with --preview")
+    for r in rows:  # date driven badge (CTO-203, LEGAL-N82): an Upcoming call with a single opening date on or before the build date builds as Open; wording of the card unchanged
+        if r["section"] == 1 and r["badge"] == "Upcoming" and SINGLE.match(r.get("opens") or "") and d(r["opens"]) <= build:
+            r["badge"] = "Open"
+            r.pop("badge_note", None)
+            print("badge Upcoming -> Open (opening date %s reached): %s" % (r["opens"], r["id"]))
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):
         sys.exit("duplicate id")
