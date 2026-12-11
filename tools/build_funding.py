@@ -182,8 +182,11 @@ def main():
     foot = tpl[tpl.index("</main>"):]
     parts = ['<div class="page-head"><p class="eyebrow">%s</p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n<p class="muted">%s</p>\n' % (
         e(S["eyebrow"]), e(S["h1"]), e(S["lead"]), e(S["muted"]))]
-    parts.append('<div class="actions">%s<a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Funding">Talk to us</a></div>\n</div>\n' % (
-        '<a class="btn" href="#alerts">Get the free funding alert</a> ' if box else ""))
+    # hero: only the sign up button, no Talk to us [Denis, 11.12.2026: "remove 'talk to us' button"]; no box, no button, no empty actions row
+    if box:
+        pvnote = ' <span class="pvtag">PREVIEW ONLY: not live until the sign up box is connected</span>' if preview else ""
+        parts.append('<div class="actions"><a class="btn" href="#alerts">Get the free funding alert</a>%s</div>\n' % pvnote)
+    parts.append('</div>\n')
     if nearest:
         parts.append('<div class="opennow"><span class="tagg">Closing next</span><p><b>%s</b> (%s): %s. Deadline %s. <a href="#f-%s">Go to this call</a></p></div>\n' % (
             e(nearest["name"]), e(nearest["country"]), e(nearest["oneline"]), e(nearest["deadline"]), re.sub(r"[^a-z0-9-]", "-", nearest["id"].lower())))
