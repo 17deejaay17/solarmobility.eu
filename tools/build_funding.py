@@ -72,7 +72,7 @@ def signup_box(action, honeypot, tracking="off"):
             '<div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="' + e(honeypot) + '" tabindex="-1" value="" autocomplete="off"></label></div>' +
             (('<p class="oc fline">' + FORMLINE + '<a href="../datenschutz/index.html#mailchimp">Privacy policy</a></p>') if tracking == "on" else '') +
             '<div class="srow"><button class="btn" type="submit">Get the free funding alert</button>'
-            '<p class="small muted">We send one confirmation email. Nothing happens until you click the link in it.</p></div></form></details></section>')
+            '<p class="small muted">We send one confirmation email. You get no funding alert until you click the link in it.</p></div></form></details></section>')
 
 
 def d(s):
@@ -97,6 +97,7 @@ def contact_html(c):
 
 PV_STYLE = ("<style>.pvbar{position:sticky;top:0;z-index:99;background:#b00020;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}"
             "mark.pv{background:#ffe08a;color:#2b1f45;padding:0 4px;border-radius:3px}.pvtag{display:inline-block;background:#ffe08a;color:#2b1f45;font:600 12px system-ui,sans-serif;padding:2px 6px;border-radius:3px;margin-left:6px}</style>")
+DLDATE = re.compile(r"\d{2}\.\d{2}\.\d{4}(?:, \d{2}:\d{2} [A-Za-z]+ time)?")
 SINGLE = re.compile(r"^\d{2}\.\d{2}\.\d{4}$")
 
 
@@ -107,25 +108,27 @@ def card(r, build, gold, preview=False):
         b += " (%s)" % (r.get("badge_note") or "opens " + r["opens"])
     cid = "f-" + re.sub(r"[^a-z0-9-]", "-", r["id"].lower())
     if sec1:
-        period = ("Opens and deadline", "%s · %s" % (r["opens"], r["deadline"]))
+        period = ("Opens and deadline", None)
         who = "Who can apply (as published)"
     else:
         period = (r["period_label"], r["period"])
         who = "Recipients (as published)"
     use = r["use"][:1].upper() + r["use"][1:]
+    # style pass 1 (CCO-N206): only the deadline date (with its time and zone) after the '·' is bold, rest of the line stays regular
+    period_html = (e(r["opens"]) + " · " + DLDATE.sub(lambda m: "<b>%s</b>" % m.group(0), e(r["deadline"]))) if sec1 else e(period[1])
     chk = e(r["checked"])
     if preview and not SINGLE.match(r["checked"]):  # preview only: last day of the range as illustrative single date
         chk = '<mark class="pv">%s</mark><span class="pvtag">PREVIEW ONLY: date does not exist yet, was %s</span>' % (e(max(re.findall(r"\d{2}\.\d{2}\.\d{4}", r["checked"]), key=d)), e(r["checked"]))
     btn = ""
     if sec1 and r["badge"] in ("Open", "Upcoming", "Rolling"):
-        btn = '\n<a class="btn ghost sm" href="mailto:info@dja-advisory.com?subject=%s">Need help with application? Talk to us</a>' % e("Funding: " + r["name"]).replace(" ", "%20").replace("&#x27;", "%27")
-    return ('<article class="tender%s" id="%s"><div class="top"><div><h3>%s</h3><p class="buyer">%s · %s</p></div><span class="badge">%s</span></div>\n'
+        btn = '\n<a class="btn ghost sm" href="mailto:info@dja-advisory.com?subject=%s">Need help with an application? Talk to us</a>' % e("Funding: " + r["name"]).replace(" ", "%20").replace("&#x27;", "%27")
+    return ('<article class="tender%s" id="%s"><div class="top"><div><h3>%s</h3><p class="buyer">%s · %s</p></div><span class="badge b-%s">%s</span></div>\n'
             '<div class="facts">\n<div><p class="k">What it funds</p><p>%s</p></div>\n<div><p class="k">%s</p><p>%s</p></div>\n'
             '<div><p class="k">%s</p><p>%s</p></div>\n<div><p class="k">Budget (as published)</p><p>%s</p></div>\n'
             '<div><p class="k">Source</p><p><a href="%s" target="_blank" rel="noopener">%s</a>, checked %s</p></div>\n'
             '<div><p class="k">Contact</p><p>%s</p></div>\n</div>\n<p class="use">%s</p>%s\n</article>') % (
-        " open" if gold else "", cid, e(r["name"]), e(r["owner"]), e(r["country"]), e(b),
-        e(r["funds"]), who, e(r["who"]), period[0], e(period[1]), e(r["budget"]),
+        " open" if gold else "", cid, e(r["name"]), e(r["owner"]), e(r["country"]), r["badge"].lower(), e(b),
+        e(r["funds"]), who, e(r["who"]), period[0], period_html, e(r["budget"]),
         e(r["source"]), e(domain(r["source"])), chk, contact_html(r.get("contact")), e(use), btn)
 
 
@@ -204,7 +207,10 @@ def main():
         e(S["notes0"]), e(S["notes1"]), e(S["notes2"].format(build=build_s))))
     parts.append('<div class="notes" id="how"><p><b>%s.</b> %s</p></div>\n</div>\n' % (e(S["how_h"]), e(S["how"])))  # page footer block, below the Notes (LEGAL-R94)
     out = head + "".join(parts) + foot
-    out = out.replace("</head>", "<style>.tender .badge{white-space:normal;max-width:100%}</style></head>", 1)  # long Upcoming badges wrap at 390 px
+    out = out.replace("</head>", "<style>.tender .badge{white-space:normal;max-width:100%}"
+                      ".tender .facts p b{font-weight:700;color:#1A1530}"  # style pass 1 (CCO-N206): deadline weight
+                      ".tender .badge.b-open{background:#2B1F45;color:#FAF8F5}.tender .badge.b-upcoming{background:#D9A82B;color:#2B1F45}"  # style pass 2 (CCO-N206, palette CCO-R43): one colour per status
+                      ".tender .badge.b-rolling{background:#D9D1EE;color:#2B1F45}.tender .badge.b-allocated{background:transparent;color:#46366B;border:1px solid #46366B;padding:2px 9px}</style></head>", 1)  # long Upcoming badges wrap at 390 px
     if preview:
         out = out.replace("</head>", '<meta name="robots" content="noindex"/>' + PV_STYLE + "</head>", 1)
         out = out.replace("<body>", '<body><div class="pvbar">PREVIEW ONLY, NOT LIVE: sign up box not connected, page not published</div>', 1)
