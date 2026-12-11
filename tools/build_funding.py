@@ -32,7 +32,6 @@ S = {
     "eyebrow": "Funding",
     "h1": "Public funding around solar on vehicles",  # [Denis, 10.12.2026], cleared LEGAL-R89
     "lead": "Open and upcoming funding calls for buses, coaches, trucks and vans, and for vehicle research where solar on the vehicle may fit; each call's rules decide what is eligible.",  # final copy doc 1LKaR7TaWg8wgWpwcYAtSdBWG51Sndyli7DT-Ri8kcTA (LEGAL-R94, [Denis, 11.12.2026] "yes")
-    "muted": "The shaded note under each call says who can use it and how.",
     "sec1": "Open calls", "sec1_intro": "Grants and research calls, sorted by deadline.",  # final copy section 4 intro
     "sec2": "Funding through public authorities", "sec2_intro": "Money that reaches buyers through regions and local authorities. The recipients are the authorities named on each card; the money can lead to bus or vehicle tenders later.",  # (2)
     "watch_h": "Coming soon",
@@ -189,8 +188,8 @@ def main():
     head = head.replace('<a aria-current="page" href="../tenders/index.html">Tenders</a>', '<a href="../tenders/index.html">Tenders</a>')
     head = head.replace('<a href="../funding/index.html">Funding</a>', '<a aria-current="page" href="../funding/index.html">Funding</a>')
     foot = tpl[tpl.index("</main>"):]
-    parts = ['<div class="page-head"><p class="eyebrow">%s</p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n<p class="muted">%s</p>\n' % (
-        e(S["eyebrow"]), e(S["h1"]), e(S["lead"]), e(S["muted"]))]
+    parts = ['<div class="page-head"><p class="eyebrow">%s</p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n' % (
+        e(S["eyebrow"]), e(S["h1"]), e(S["lead"]))]
     # hero: lead only; the sign up button row is removed [Denis, 11.12.2026: "remove this"]; the reader reaches the sign up through the box below the head
     parts.append('</div>\n')
     parts.append(box + "\n")  # same position as /tenders/: directly below the page head, above the lists
