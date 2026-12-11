@@ -188,10 +188,7 @@ def main():
     foot = tpl[tpl.index("</main>"):]
     parts = ['<div class="page-head"><p class="eyebrow">%s</p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n<p class="muted">%s</p>\n' % (
         e(S["eyebrow"]), e(S["h1"]), e(S["lead"]), e(S["muted"]))]
-    # hero: only the sign up button, no Talk to us [Denis, 11.12.2026: "remove 'talk to us' button"]; no box, no button, no empty actions row
-    if box:
-        pvnote = ' <span class="pvtag">PREVIEW ONLY: not live until the sign up box is connected</span>' if preview else ""
-        parts.append('<div class="actions"><a class="btn" href="#alerts">Get the free funding alert</a>%s</div>\n' % pvnote)
+    # hero: lead only; the sign up button row is removed [Denis, 11.12.2026: "remove this"]; the reader reaches the sign up through the box below the head
     parts.append('</div>\n')
     parts.append(box + "\n")  # same position as /tenders/: directly below the page head, above the lists
     if nearest:
@@ -225,6 +222,8 @@ def main():
         sys.exit("preview marker in live build")
     if not box and re.search(r"mailchimp|list-manage|signup|id=\"alerts\"", body, re.I):
         sys.exit("sign up box must be hidden")
+    if 'href="#alerts"' in body or 'class="actions"' in body.split('<div id="flist">')[0]:
+        sys.exit("hero button row removed [Denis, 11.12.2026]")
     if body.count('class="tender') != len(rows) or body.count("<article") != len(rows):
         sys.exit("card count mismatch")
     if body.count("tender open") != (1 if nearest else 0):
