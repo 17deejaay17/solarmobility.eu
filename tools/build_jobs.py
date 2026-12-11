@@ -101,7 +101,7 @@ TEMPLATE = """<!DOCTYPE html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/logo-dark.svg" alt="Solar Mobility, home" width="104" height="73"/></a>
-<nav aria-label="Main"><a href="../map/index.html">Company map</a><a href="../tenders/index.html">Tenders</a><a href="../funding/index.html">Funding</a><a aria-current="page" href="../jobs/index.html">Careers</a><a class="cta" href="mailto:info@dja-advisory.com?subject=Solar%20Mobility">Talk to us</a></nav>
+<nav aria-label="Main"><a href="../map/index.html">Company map</a><a href="../tenders/index.html">Tenders</a><a href="../funding/index.html">Funding</a><a aria-current="page" href="../jobs/index.html">Careers</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap">
