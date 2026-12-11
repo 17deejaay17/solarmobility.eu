@@ -208,7 +208,7 @@ def main():
     parts.append('<div class="notes" id="how"><p><b>%s.</b> %s</p></div>\n</div>\n' % (e(S["how_h"]), e(S["how"])))  # page footer block, below the Notes (LEGAL-R94)
     out = head + "".join(parts) + foot
     out = out.replace("</head>", "<style>.tender .badge{white-space:normal;max-width:100%}"
-                      ".alertbox.signup{margin-bottom:28px}"  # same bottom gap as the tile on /tenders/ (heldback+alertbox rule), so Closing next does not touch the tile
+                      ".alertbox.signup{margin-bottom:28px}.sform .opt label{row-gap:0}"  # same bottom gap as the tile on /tenders/ (heldback+alertbox rule), so Closing next does not touch the tile
                       ".tender .facts p b{font-weight:700;color:#1A1530}"  # style pass 1 (CCO-N206): deadline weight
                       ".tender .badge.b-open{background:#2B1F45;color:#FAF8F5}.tender .badge.b-upcoming{background:#D9A82B;color:#2B1F45}"  # style pass 2 (CCO-N206, palette CCO-R43): one colour per status
                       ".tender .badge.b-rolling{background:#D9D1EE;color:#2B1F45}.tender .badge.b-allocated{background:transparent;color:#46366B;border:1px solid #46366B;padding:2px 9px}</style></head>", 1)  # long Upcoming badges wrap at 390 px
