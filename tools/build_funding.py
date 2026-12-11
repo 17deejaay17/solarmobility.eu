@@ -5,8 +5,8 @@ Usage: python3 tools/build_funding.py ROWS.json BUILD_DATE(dd.mm.yyyy) [--signup
        python3 tools/build_funding.py ROWS.json BUILD_DATE --preview --out PATH   (preview only, never live)
 
 LIVE build (default, writes funding/index.html) refuses unless LEGAL-R89 holds: every card has its own single
-check date dd.mm.yyyy within 30 days (no date range as fallback) and the How we check block lists exactly the
-countries of the search scope. PREVIEW build (--preview, needs --out elsewhere than funding/index.html) fills a
+check date dd.mm.yyyy within 30 days (no date range as fallback, no placeholder). The 30 day rule is a build rule
+only (LEGAL-N90), it is not page text; the country list assert fell away with LEGAL-R94. PREVIEW build (--preview, needs --out elsewhere than funding/index.html) fills a
 missing single date with the last day of the range, marks it, adds a PREVIEW ONLY banner and shows an unconnected
 sign up box; it can never be mistaken for the live page (banner, noindex, refuses the live path).
 
@@ -19,7 +19,6 @@ together with the LEGAL-R88 Datenschutz changes (LEGAL-R87 (e), LEGAL-N82). Pyth
 No script and no external request on the page.
 """
 import html, json, re, sys, datetime, pathlib
-SCOPE = ["Germany", "Netherlands", "Poland", "United Kingdom", "Italy", "France", "Spain", "Austria"]  # search scope per scope note; How we check must list exactly these (LEGAL-R89 (i))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "funding" / "index.html"
@@ -29,18 +28,19 @@ e = lambda s: html.escape(s or "", quote=True)
 # Strings. Source: DRAFT copy 1zeidrYrNNZGY1T2L9K9qAjbsQhlLepW_V1a2bzG6jGU as amended per LEGAL-R87 (1) to (7).
 S = {
     "title": "Public funding around solar on vehicles | Solar Mobility",  # [Denis, 10.12.2026], cleared LEGAL-R89
-    "desc": "Open public funding calls for zero emission buses, trucks and vans and for vehicle research with a solar link. Checked on official pages, updated every two weeks.",
+    "desc": "Open public funding calls for buses, trucks and vans and for vehicle research with a potential solar link. Checked on official pages, updated every two weeks.",
     "eyebrow": "Funding",
     "h1": "Public funding around solar on vehicles",  # [Denis, 10.12.2026], cleared LEGAL-R89
-    "lead": "Open and upcoming funding calls for buses, coaches, trucks and vans, and for vehicle research where solar on the vehicle may fit. Whether solar parts count as eligible cost is for each call's rules to say. We search EU level and eight countries; every call listed here was checked on its official page.",  # LEGAL-R87 (3), first sentence per LEGAL-R89
+    "lead": "Open and upcoming funding calls for buses, coaches, trucks and vans, and for vehicle research where solar on the vehicle may fit; each call's rules decide what is eligible.",  # final copy doc 1LKaR7TaWg8wgWpwcYAtSdBWG51Sndyli7DT-Ri8kcTA (LEGAL-R94, [Denis, 11.12.2026] "yes")
     "muted": "The shaded note under each call says who can use it and how.",
-    "sec1": "Open calls", "sec1_intro": "Grants and research calls with an application route, sorted by deadline. Who can apply is shown on each card as published.",  # (1)
+    "sec1": "Open calls", "sec1_intro": "Grants and research calls, sorted by deadline.",  # final copy section 4 intro
     "sec2": "Funding through public authorities", "sec2_intro": "Money that reaches buyers through regions and local authorities. The recipients are the authorities named on each card; the money can lead to bus or vehicle tenders later.",  # (2)
-    "watch_h": "Coming up",
-    "watch": "Announced but not yet published, so no card yet: a new Polish programme for zero emission public transport (announced by NFOŚiGW in its call schedule, planned for the turn of the year). We plan to add a card once the official call text is out.",  # (6), names who announced; Austria line dropped per CCO-N186
+    "watch_h": "Coming soon",
+    "watch": "Announced but not yet published: a new Polish programme for zero emission public transport (NFOŚiGW, planned for the turn of the year). Once the official call text is out, we plan to post a card.",  # final copy section 6
+    "notes0": "Every call listed here was checked on its official page.",  # final copy section 8
     "notes1": "Information only. A selection from our fortnightly search of the sources named under How we check, not a complete list; we give no guarantee of completeness or accuracy. The official call text is binding; check deadlines and conditions there. Texts are our English summaries of the official pages. This page does not assess whether you or your organisation are eligible and is not advice.",  # (7) verbatim
     "how_h": "How we check",
-    "how": "Every two weeks we search EU level and eight countries (" + ", ".join(SCOPE) + ") for public funding with a vehicle, fleet or PV link. We list a call only after reading it on the programme owner's page or an official national page; press reports and aggregators are leads only, never a source. Every listed call was checked there within the last 30 days, and each card shows when. Charging infrastructure and private consumer schemes are not covered. Texts are our English summaries; the official call text is binding.",  # word for word LEGAL-R89 / copy doc end
+    "how": "We list a call only after reading it on the programme owner's page or an official national page; each card shows the date of that check.",  # final copy section 7, page footer below Notes [Denis, 11.12.2026]
     "notes2": "Sources: programme owners' pages and official national pages. Charging infrastructure is not covered. Last update: {build}.",
 }
 BADGE = {"Open": "Open", "Upcoming": "Upcoming", "Rolling": "Rolling", "Allocated": "Allocated"}
@@ -167,8 +167,7 @@ def main():
         box = signup_box("#preview-only-not-connected", "preview_hp").replace('<form class="sform"', '<p class="pvtag" style="margin:8px 0">PREVIEW ONLY: sign up box not connected to Mailchimp, goes live only after group and test sign up</p><form class="sform" onsubmit="return false"', 1)
     else:
         box = signup_box(opt.get("--signup-action"), opt.get("--signup-honeypot"))
-    assert len(SCOPE) == 8 and "eight countries" in S["lead"] and "eight countries" in S["how"]
-    assert all(c in S["how"] for c in SCOPE) and S["how"].count(",") >= 7 and "Austria" not in S["watch"]
+    assert "Austria" not in S["watch"]
 
     tpl = TPL.read_text(encoding="utf-8")
     head = tpl[:tpl.index('<div class="page-head">')]
@@ -195,9 +194,9 @@ def main():
     parts.append("".join(card(r, build, False, preview) for r in s2) + "</div>\n")
     parts.append('<div class="tsection"><h2 class="h2s">%s</h2><p class="muted">%s</p></div>\n</div>\n' % (e(S["watch_h"]), e(S["watch"])))
     parts.append(box + "\n")
-    parts.append('<div class="tsection" id="how"><h2 class="h2s">%s</h2><p class="muted">%s</p></div>\n' % (e(S["how_h"]), e(S["how"])))  # directly above the Notes (LEGAL-R89)
-    parts.append('<div class="notes">\n<p>%s</p>\n<p>%s</p>\n<p>Know a call we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Funding%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % (
-        e(S["notes1"]), e(S["notes2"].format(build=build_s))))
+    parts.append('<div class="notes">\n<p>%s</p>\n<p>%s</p>\n<p>%s</p>\n<p>Know a call we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Funding%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n' % (
+        e(S["notes0"]), e(S["notes1"]), e(S["notes2"].format(build=build_s))))
+    parts.append('<div class="notes" id="how"><p><b>%s.</b> %s</p></div>\n</div>\n' % (e(S["how_h"]), e(S["how"])))  # page footer block, below the Notes (LEGAL-R94)
     out = head + "".join(parts) + foot
     out = out.replace("</head>", "<style>.tender .badge{white-space:normal;max-width:100%}</style></head>", 1)  # long Upcoming badges wrap at 390 px
     if preview:
@@ -209,8 +208,10 @@ def main():
         sys.exit("script in body")
     if re.search(r'\bsrc="https?://|url\(https?://|<link[^>]+href="https?://(?!solarmobility\.eu)', out):
         sys.exit("external request on page load")
-    if not re.search(r'id="how">.*?</div>\n<div class="notes">', body, re.S) or body.count('id="how"') != 1:
-        sys.exit("How we check must sit directly above the Notes")
+    if not re.search(r'<div class="notes">(?:(?!</div>).)*Know a call we missed.*?</div>\n<div class="notes" id="how">', body, re.S) or body.count('id="how"') != 1:
+        sys.exit("How we check footer block must sit directly below the Notes")
+    if re.search(r"eight countries|sources named under How we check\b.*countries", body, re.I) or re.search(r"within 30 days", re.sub(r'<section class="alertbox signup".*?</section>', "", body, flags=re.S), re.I):
+        sys.exit("country list or 30 day wording on page text (LEGAL-N90, LEGAL-R94)")
     if not preview and re.search(r"PREVIEW|class=\"pv|noindex", out):
         sys.exit("preview marker in live build")
     if not box and re.search(r"mailchimp|list-manage|signup|id=\"alerts\"", body, re.I):
