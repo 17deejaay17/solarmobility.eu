@@ -46,6 +46,7 @@ BADGE = {"Open": "Open", "Upcoming": "Upcoming", "Rolling": "Rolling", "Allocate
 
 # Sign up box, LEGAL-R88 (1), (2); hidden consent version stored per contact.
 CONSENT_VERSION = "f1.0-2026-12-10"
+# f1.0-2026-12-10 = consent text (LEGAL-R88 (1)) plus form line (LEGAL-R88 (2), state "on"); any change of either text gets a new version (LEGAL-R99 (4)).
 MC_CONSENT_FIELD = "CONSENTV"
 CONSENT = ("Yes, send me the free Solar Mobility funding alert by email every two weeks, with short news about our own tender alerts and advisory. "
            "Sender: Denis Azhar Unternehmensberatung. You can withdraw any time via the link in every email or at info@dja-advisory.com. ")
@@ -170,7 +171,7 @@ def main():
     opens = [r for r in s1 if r["badge"] == "Open" and r["deadline_iso"]]
     nearest = min(opens, key=lambda r: r["deadline_iso"]) if opens else None
     if preview:  # unconnected sign up box, shown so Denis sees the final page; never posts anywhere
-        box = signup_box("#preview-only-not-connected", "preview_hp").replace('</div><details class="sdrop">', '<p class="pvtag" style="margin:8px 0 0">PREVIEW ONLY: sign up box not connected to Mailchimp, goes live only after group and test sign up</p></div><details class="sdrop">', 1).replace('<form class="sform"', '<form class="sform" onsubmit="return false"', 1)
+        box = signup_box("#preview-only-not-connected", "preview_hp", opt.get("--confirm-tracking", "off")).replace('</div><details class="sdrop">', '<p class="pvtag" style="margin:8px 0 0">PREVIEW ONLY: sign up box not connected to Mailchimp, goes live only after group and test sign up</p></div><details class="sdrop">', 1).replace('<form class="sform"', '<form class="sform" onsubmit="return false"', 1)
     else:
         if opt.get("--signup-action") and opt.get("--confirm-tracking") not in ("on", "off"):
             sys.exit("go live switch needs --confirm-tracking on|off (state of open and click tracking in the funding confirmation mail, LEGAL-R95 (7)); exactly one state")
