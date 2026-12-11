@@ -118,7 +118,7 @@ def card(r, build, gold, preview=False):
         chk = '<mark class="pv">%s</mark><span class="pvtag">PREVIEW ONLY: date does not exist yet, was %s</span>' % (e(max(re.findall(r"\d{2}\.\d{2}\.\d{4}", r["checked"]), key=d)), e(r["checked"]))
     btn = ""
     if sec1 and r["badge"] in ("Open", "Upcoming", "Rolling"):
-        btn = '\n<a class="btn ghost sm" href="mailto:info@dja-advisory.com?subject=%s">Need help with a bid? Talk to us</a>' % e("Funding: " + r["name"]).replace(" ", "%20").replace("&#x27;", "%27")
+        btn = '\n<a class="btn ghost sm" href="mailto:info@dja-advisory.com?subject=%s">Need help with application? Talk to us</a>' % e("Funding: " + r["name"]).replace(" ", "%20").replace("&#x27;", "%27")
     return ('<article class="tender%s" id="%s"><div class="top"><div><h3>%s</h3><p class="buyer">%s · %s</p></div><span class="badge">%s</span></div>\n'
             '<div class="facts">\n<div><p class="k">What it funds</p><p>%s</p></div>\n<div><p class="k">%s</p><p>%s</p></div>\n'
             '<div><p class="k">%s</p><p>%s</p></div>\n<div><p class="k">Budget (as published)</p><p>%s</p></div>\n'
