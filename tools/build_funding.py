@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build funding/index.html from verified rows of tab Funding of the ViPV Ledger (CTO-203, CCO-121).
 
-Usage: python3 tools/build_funding.py ROWS.json BUILD_DATE(dd.mm.yyyy) [--signup-action URL --signup-honeypot NAME]
+Usage: python3 tools/build_funding.py ROWS.json BUILD_DATE(dd.mm.yyyy) [--signup-action URL --signup-honeypot NAME --confirm-tracking on|off]
        python3 tools/build_funding.py ROWS.json BUILD_DATE --preview --out PATH   (preview only, never live)
 
 LIVE build (default, writes funding/index.html) refuses unless LEGAL-R89 holds: every card has its own single
@@ -53,20 +53,23 @@ CONSENT = ("Yes, send me the free Solar Mobility funding alert by email every tw
 FORMLINE = "By signing up you agree that our confirmation email tracks opens and clicks. "
 
 
-def signup_box(action, honeypot):
+def signup_box(action, honeypot, tracking="off"):
+    # tracking: state of open and click tracking in the confirmation mail of audience CTO-F40 (LEGAL-R95 (7)).
+    # "on": LEGAL-R88 (2) form line stands and Datenschutz must name the funding confirmation mail; "off": no form line. Exactly one state is live.
     if not (action and honeypot):
         return ""
+    assert tracking in ("on", "off")
     act = e(action) + ("&amp;" if "?" in action else "?") + MC_CONSENT_FIELD + "=" + CONSENT_VERSION
     return ('<section class="alertbox signup" aria-labelledby="alerts-h"><div class="sintro"><p class="eyebrow">Funding alert</p>'
-            '<h2 id="alerts-h">Get new calls by email</h2><p class="sshort">Free, every two weeks: new and changed calls, and the ones closing within 30 days.</p></div>'
+            '<h2 id="alerts-h">Get new calls by email</h2><p class="sshort">Free, every two weeks: new and changed calls and upcoming deadlines.</p></div>'
             '<span class="sanchor" id="alerts"></span>'
             '<form class="sform" action="' + act + '" method="post" autocomplete="on">'
             '<div class="fld"><label for="mc-email">Work email</label><input type="email" id="mc-email" name="EMAIL" required autocomplete="email" placeholder="name@company.com"></div>'
             '<div class="opt"><input type="checkbox" id="mc-f" name="CONSENT" value="1" required><label for="mc-f"><span class="oc">' + CONSENT +
             '<a href="../datenschutz/index.html#funding-alert">Privacy policy</a></span></label></div>'
             '<input type="hidden" name="' + MC_CONSENT_FIELD + '" value="' + CONSENT_VERSION + '">'
-            '<div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="' + e(honeypot) + '" tabindex="-1" value="" autocomplete="off"></label></div>'
-            '<p class="oc fline">' + FORMLINE + '<a href="../datenschutz/index.html#mailchimp">Privacy policy</a></p>'
+            '<div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="' + e(honeypot) + '" tabindex="-1" value="" autocomplete="off"></label></div>' +
+            (('<p class="oc fline">' + FORMLINE + '<a href="../datenschutz/index.html#mailchimp">Privacy policy</a></p>') if tracking == "on" else '') +
             '<div class="srow"><button class="btn" type="submit">Get the free funding alert</button>'
             '<p class="small muted">We send one confirmation email. Nothing happens until you click the link in it.</p></div></form></section>')
 
@@ -130,7 +133,7 @@ def main():
     opt = {}
     preview = "--preview" in sys.argv
     for i, a in enumerate(sys.argv):
-        if a in ("--signup-action", "--signup-honeypot", "--out"):
+        if a in ("--signup-action", "--signup-honeypot", "--out", "--confirm-tracking"):
             opt[a] = sys.argv[i + 1]
             args = [x for x in args if x != sys.argv[i + 1]]
     rows = json.load(open(args[0], encoding="utf-8"))
@@ -166,7 +169,9 @@ def main():
     if preview:  # unconnected sign up box, shown so Denis sees the final page; never posts anywhere
         box = signup_box("#preview-only-not-connected", "preview_hp").replace('<form class="sform"', '<p class="pvtag" style="margin:8px 0">PREVIEW ONLY: sign up box not connected to Mailchimp, goes live only after group and test sign up</p><form class="sform" onsubmit="return false"', 1)
     else:
-        box = signup_box(opt.get("--signup-action"), opt.get("--signup-honeypot"))
+        if opt.get("--signup-action") and opt.get("--confirm-tracking") not in ("on", "off"):
+            sys.exit("go live switch needs --confirm-tracking on|off (state of open and click tracking in the funding confirmation mail, LEGAL-R95 (7)); exactly one state")
+        box = signup_box(opt.get("--signup-action"), opt.get("--signup-honeypot"), opt.get("--confirm-tracking", "off"))
     assert "Austria" not in S["watch"]
 
     tpl = TPL.read_text(encoding="utf-8")
@@ -204,7 +209,7 @@ def main():
     out = out.replace("</head>", "<style>.tender .badge{white-space:normal;max-width:100%}</style></head>", 1)  # long Upcoming badges wrap at 390 px
     if preview:
         out = out.replace("</head>", '<meta name="robots" content="noindex"/>' + PV_STYLE + "</head>", 1)
-        out = out.replace("<body>", '<body><div class="pvbar">PREVIEW ONLY, NOT LIVE: yellow marks are illustrative (check dates that do not exist yet, sign up box not connected)</div>', 1)
+        out = out.replace("<body>", '<body><div class="pvbar">PREVIEW ONLY, NOT LIVE: sign up box not connected, page not published</div>', 1)
     # asserts: no script, no external request, no mailchimp unless the box is live, counts, charging out, no eligibility verdict words
     body = out[out.index("<main"):]
     if "<script" in body:
