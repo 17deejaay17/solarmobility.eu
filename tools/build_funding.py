@@ -62,6 +62,7 @@ def signup_box(action, honeypot, tracking="off"):
     act = e(action) + ("&amp;" if "?" in action else "?") + MC_CONSENT_FIELD + "=" + CONSENT_VERSION
     return ('<section class="alertbox signup" aria-labelledby="alerts-h"><div class="sintro"><p class="eyebrow">Funding alert</p>'
             '<h2 id="alerts-h">Get new calls by email</h2><p class="sshort">Free, every two weeks: new and changed calls and upcoming deadlines.</p></div>'
+            '<details class="sdrop"><summary><span class="s-closed">Sign up</span><span class="s-open">Close</span></summary>'
             '<span class="sanchor" id="alerts"></span>'
             '<form class="sform" action="' + act + '" method="post" autocomplete="on">'
             '<div class="fld"><label for="mc-email">Work email</label><input type="email" id="mc-email" name="EMAIL" required autocomplete="email" placeholder="name@company.com"></div>'
@@ -71,7 +72,7 @@ def signup_box(action, honeypot, tracking="off"):
             '<div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="' + e(honeypot) + '" tabindex="-1" value="" autocomplete="off"></label></div>' +
             (('<p class="oc fline">' + FORMLINE + '<a href="../datenschutz/index.html#mailchimp">Privacy policy</a></p>') if tracking == "on" else '') +
             '<div class="srow"><button class="btn" type="submit">Get the free funding alert</button>'
-            '<p class="small muted">We send one confirmation email. Nothing happens until you click the link in it.</p></div></form></section>')
+            '<p class="small muted">We send one confirmation email. Nothing happens until you click the link in it.</p></div></form></details></section>')
 
 
 def d(s):
@@ -167,7 +168,7 @@ def main():
     opens = [r for r in s1 if r["badge"] == "Open" and r["deadline_iso"]]
     nearest = min(opens, key=lambda r: r["deadline_iso"]) if opens else None
     if preview:  # unconnected sign up box, shown so Denis sees the final page; never posts anywhere
-        box = signup_box("#preview-only-not-connected", "preview_hp").replace('<form class="sform"', '<p class="pvtag" style="margin:8px 0">PREVIEW ONLY: sign up box not connected to Mailchimp, goes live only after group and test sign up</p><form class="sform" onsubmit="return false"', 1)
+        box = signup_box("#preview-only-not-connected", "preview_hp").replace('</div><details class="sdrop">', '<p class="pvtag" style="margin:8px 0 0">PREVIEW ONLY: sign up box not connected to Mailchimp, goes live only after group and test sign up</p></div><details class="sdrop">', 1).replace('<form class="sform"', '<form class="sform" onsubmit="return false"', 1)
     else:
         if opt.get("--signup-action") and opt.get("--confirm-tracking") not in ("on", "off"):
             sys.exit("go live switch needs --confirm-tracking on|off (state of open and click tracking in the funding confirmation mail, LEGAL-R95 (7)); exactly one state")
@@ -192,6 +193,7 @@ def main():
         pvnote = ' <span class="pvtag">PREVIEW ONLY: not live until the sign up box is connected</span>' if preview else ""
         parts.append('<div class="actions"><a class="btn" href="#alerts">Get the free funding alert</a>%s</div>\n' % pvnote)
     parts.append('</div>\n')
+    parts.append(box + "\n")  # same position as /tenders/: directly below the page head, above the lists
     if nearest:
         parts.append('<div class="opennow"><span class="tagg">Closing next</span><p><b>%s</b> (%s): %s. Deadline %s. <a href="#f-%s">Go to this call</a></p></div>\n' % (
             e(nearest["name"]), e(nearest["country"]), e(nearest["oneline"]), e(nearest["deadline"]), re.sub(r"[^a-z0-9-]", "-", nearest["id"].lower())))
@@ -201,7 +203,6 @@ def main():
     parts.append('<div class="tsection"><h2 class="h2s">%s <span class="muted cnt" style="font-size:18px">(%d)</span></h2><p class="muted">%s</p>' % (e(S["sec2"]), len(s2), e(S["sec2_intro"])))
     parts.append("".join(card(r, build, False, preview) for r in s2) + "</div>\n")
     parts.append('<div class="tsection"><h2 class="h2s">%s</h2><p class="muted">%s</p></div>\n</div>\n' % (e(S["watch_h"]), e(S["watch"])))
-    parts.append(box + "\n")
     parts.append('<div class="notes">\n<p>%s</p>\n<p>%s</p>\n<p>%s</p>\n<p>Know a call we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Funding%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n' % (
         e(S["notes0"]), e(S["notes1"]), e(S["notes2"].format(build=build_s))))
     parts.append('<div class="notes" id="how"><p><b>%s.</b> %s</p></div>\n</div>\n' % (e(S["how_h"]), e(S["how"])))  # page footer block, below the Notes (LEGAL-R94)
