@@ -7,8 +7,8 @@ Usage: python3 tools/build_funding.py ROWS.json BUILD_DATE(dd.mm.yyyy) [--signup
 LIVE build (default, writes funding/index.html) refuses unless LEGAL-R89 holds: every card has its own single
 check date dd.mm.yyyy within 30 days (no date range as fallback, no placeholder). The 30 day rule is a build rule
 only (LEGAL-N90), it is not page text; the country list assert fell away with LEGAL-R94. PREVIEW build (--preview, needs --out elsewhere than funding/index.html) fills a
-missing single date with the last day of the range, marks it, adds a PREVIEW ONLY banner and shows an unconnected
-sign up box; it can never be mistaken for the live page (banner, noindex, refuses the live path).
+missing single date with the last day of the range, marks it, and shows an unconnected
+sign up box; it carries noindex and refuses the live path. No PREVIEW ONLY sign or banner anywhere [Denis, 11.12.2026]; the live build refuses any preview marker.
 
 ROWS.json (kept outside the repo, never committed) lists the entries of the current funding alert issue
 (CCO-R224): one object per card with the card texts word for word. Page and mail carry the same set.
@@ -171,7 +171,7 @@ def main():
     opens = [r for r in s1 if r["badge"] == "Open" and r["deadline_iso"]]
     nearest = min(opens, key=lambda r: r["deadline_iso"]) if opens else None
     if preview:  # unconnected sign up box, shown so Denis sees the final page; never posts anywhere
-        box = signup_box("#preview-only-not-connected", "preview_hp", opt.get("--confirm-tracking", "off")).replace('</div><details class="sdrop">', '<p class="pvtag" style="margin:8px 0 0">PREVIEW ONLY: sign up box not connected to Mailchimp, goes live only after group and test sign up</p></div><details class="sdrop">', 1).replace('<form class="sform"', '<form class="sform" onsubmit="return false"', 1)
+        box = signup_box("#preview-only-not-connected", "preview_hp", opt.get("--confirm-tracking", "off")).replace('<form class="sform"', '<form class="sform" onsubmit="return false"', 1)
     else:
         if opt.get("--signup-action") and opt.get("--confirm-tracking") not in ("on", "off"):
             sys.exit("go live switch needs --confirm-tracking on|off (state of open and click tracking in the funding confirmation mail, LEGAL-R95 (7)); exactly one state")
@@ -214,7 +214,6 @@ def main():
                       ".tender .badge.b-rolling{background:#D9D1EE;color:#2B1F45}.tender .badge.b-allocated{background:transparent;color:#46366B;border:1px solid #46366B;padding:2px 9px}</style></head>", 1)  # long Upcoming badges wrap at 390 px
     if preview:
         out = out.replace("</head>", '<meta name="robots" content="noindex"/>' + PV_STYLE + "</head>", 1)
-        out = out.replace("<body>", '<body><div class="pvbar">PREVIEW ONLY, NOT LIVE: sign up box not connected, page not published</div>', 1)
     # asserts: no script, no external request, no mailchimp unless the box is live, counts, charging out, no eligibility verdict words
     body = out[out.index("<main"):]
     if "<script" in body:
@@ -225,7 +224,7 @@ def main():
         sys.exit("How we check footer block must sit directly below the Notes")
     if re.search(r"eight countries|sources named under How we check\b.*countries", body, re.I) or re.search(r"within 30 days", re.sub(r'<section class="alertbox signup".*?</section>', "", body, flags=re.S), re.I):
         sys.exit("country list or 30 day wording on page text (LEGAL-N90, LEGAL-R94)")
-    if not preview and re.search(r"PREVIEW|class=\"pv|noindex", out):
+    if not preview and re.search(r"PREVIEW|preview-only|pvbar|pvtag|class=\"pv|noindex", out, re.I):
         sys.exit("preview marker in live build")
     if not box and re.search(r"mailchimp|list-manage|signup|id=\"alerts\"", body, re.I):
         sys.exit("sign up box must be hidden")

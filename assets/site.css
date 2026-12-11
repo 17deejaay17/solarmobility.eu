@@ -367,3 +367,6 @@ a.nobr{white-space:nowrap}
 @media (max-width:640px){.page-head dl.signed{grid-template-columns:minmax(0,1fr);gap:2px}.page-head dl.signed dd{margin:0 0 10px}}
 
 .sform .fline{margin:18px 0 0;font-size:13px;line-height:20px;color:var(--ink-muted)}.sform .fline+.srow{margin-top:10px}
+/* sign up tile height follows its content only (Denis 11.12.2026): no margin under the last line of the intro, nothing fixed */
+.alertbox.signup .sintro>:last-child{margin-bottom:0}
+.alertbox.signup:not(:has(.sdrop[open])) .sshort{margin-bottom:0}
