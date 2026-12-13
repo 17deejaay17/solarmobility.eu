@@ -8,6 +8,7 @@ from outside the repo and never committed. Only rows that pass are rendered;
 held back rows are only counted (N), none of their fields reach the output.
 Python 3 standard library only.
 """
+import clarity
 import html, json, re, sys, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -315,7 +316,7 @@ def main():
     total = len(shown)
     parts = [
         '<div class="page-head"><p class="eyebrow">Tenders</p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n' % (e(S["h1"]), e(S["lead"])),
-        '<div class="actions"><a class="btn ghost" href="mailto:info@dja-advisory.com?subject=Solar%20Mobility">Talk to us</a></div>\n</div>\n',
+        '</div>\n',  # 'Talk to us' button in the page head removed (CCO-R247 F)
     ]
     # line (a), then T1 once (LEGAL-R46), then the Open now boxes
     parts.append('<p class="tsrc">%s</p>\n' % (S["tsrc"] if keep_method else S["tsrc_a1"]))
@@ -347,7 +348,7 @@ def main():
     parts.append("</div>\n")
     src_p = (S["sources"] if keep_method else S["sources_s1"]).format(build=build_s)
     parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p id="translations">%s</p>\n<p%s>%s</p>\n<p>Know a tender we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % (e(S["t1"]), "" if keep_method else ' id="sources"', e(src_p)))
-    out = head + "".join(parts) + script
+    out = head + "".join(parts) + clarity.TENDERS_BLOCK + script  # 'Where we help', two cards at the page end (CCO-R247 F)
     # fail closed: no held back tender id may appear
     for r in rows:
         if passes(r, build.isoformat()) == "held" and r["tender_id"].lower() in out.lower():

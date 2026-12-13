@@ -370,3 +370,20 @@ a.nobr{white-space:nowrap}
 /* sign up tile height follows its content only (Denis 11.12.2026): no margin under the last line of the intro, nothing fixed */
 .alertbox.signup .sintro>:last-child{margin-bottom:0}
 .alertbox.signup:not(:has(.sdrop[open])) .sshort{margin-bottom:0}
+/* clarity build (CTO-222, CCO-R247): home layout, picture captions (LEGAL-R105), help blocks */
+.home2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px}
+.home2 .cards.hrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home2 .hcard.news{display:flex;flex-direction:column}.home2 .hcard.news .news-track{flex:1}
+.heropic{margin:0;justify-self:end;width:100%;max-width:460px}
+.heropic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:left top;border-radius:12px}
+.hero .proofline{margin:16px 0 0;font-size:14px;line-height:22px;color:var(--ink-muted)}
+.cardpic{margin:-24px -23px 14px}
+.cardpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:11px 11px 0 0}
+/* caption: plain text directly under the picture, 12px normal weight, ink-muted #5B5470 on white 7.1:1, always visible, gap 6px (max 8px) */
+.illu{display:block;margin:6px 0 0;font-size:.75rem;line-height:16px;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink-muted)}
+.cardpic .illu{padding:0 23px}
+.card .cardnote{margin:8px 0 0;flex:0 0 auto}
+.linec{margin:20px 0 0;max-width:780px;color:var(--ink)}
+.helpcard h2{margin-bottom:20px}.helpcard .card h3{font-size:22px;line-height:28px;margin:0 0 8px}
+@media (max-width:900px){.home2{grid-template-columns:minmax(0,1fr)}.heropic{justify-self:stretch;max-width:none}.heropic img{aspect-ratio:16/10}}
+@media (max-width:640px){.home2 .cards.hrow{grid-template-columns:minmax(0,1fr)}}

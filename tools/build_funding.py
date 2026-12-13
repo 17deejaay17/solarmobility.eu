@@ -18,6 +18,7 @@ The sign up box is only rendered when both --signup-action and --signup-honeypot
 together with the LEGAL-R88 Datenschutz changes (LEGAL-R87 (e), LEGAL-N82). Python 3 standard library only.
 No script and no external request on the page.
 """
+import clarity
 import html, json, re, sys, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -119,9 +120,7 @@ def card(r, build, gold, preview=False):
     chk = e(r["checked"])
     if preview and not SINGLE.match(r["checked"]):  # preview only: last day of the range as illustrative single date
         chk = '<mark class="pv">%s</mark><span class="pvtag">PREVIEW ONLY: date does not exist yet, was %s</span>' % (e(max(re.findall(r"\d{2}\.\d{2}\.\d{4}", r["checked"]), key=d)), e(r["checked"]))
-    btn = ""
-    if sec1 and r["badge"] in ("Open", "Upcoming", "Rolling"):
-        btn = '\n<a class="btn ghost sm" href="mailto:info@dja-advisory.com?subject=%s">Need help with an application? Talk to us</a>' % e("Funding: " + r["name"]).replace(" ", "%20").replace("&#x27;", "%27")
+    btn = ""  # card help lines and buttons removed (CCO-R247 G): one page level block at the page end instead
     return ('<article class="tender%s" id="%s"><div class="top"><div><h3>%s</h3><p class="buyer">%s · %s</p></div><span class="badge b-%s">%s</span></div>\n'
             '<div class="facts">\n<div><p class="k">What it funds</p><p>%s</p></div>\n<div><p class="k">%s</p><p>%s</p></div>\n'
             '<div><p class="k">%s</p><p>%s</p></div>\n<div><p class="k">Budget (as published)</p><p>%s</p></div>\n'
@@ -206,6 +205,7 @@ def main():
     parts.append('<div class="notes">\n<p>%s</p>\n<p>%s</p>\n<p>%s</p>\n<p>Know a call we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Funding%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n' % (
         e(S["notes0"]), e(S["notes1"]), e(S["notes2"].format(build=build_s))))
     parts.append('<div class="notes" id="how"><p><b>%s.</b> %s</p></div>\n</div>\n' % (e(S["how_h"]), e(S["how"])))  # page footer block, below the Notes (LEGAL-R94)
+    parts.append(clarity.FUNDING_BLOCK)  # CCO-R247 G: one page level block at the page end, not inside the authority cards
     out = head + "".join(parts) + foot
     out = out.replace("</head>", "<style>.tender .badge{white-space:normal;max-width:100%}"
                       ".alertbox.signup{margin-bottom:28px}.sform .opt label{row-gap:0}"  # same bottom gap as the tile on /tenders/ (heldback+alertbox rule), so Closing next does not touch the tile
