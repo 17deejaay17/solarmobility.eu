@@ -5,7 +5,7 @@ Usage: python3 tools/build_jobs.py
 
 players.json is the Players export of the ViPV News Ledger (CTO-109): only
 publish = yes rows, each with careers_url and jobs_scope (all, filtered, none).
-A player is listed on the Careers page when jobs_scope is all or filtered;
+A player is listed on the Jobs page when jobs_scope is all or filtered;
 none keeps it off the page. jobs/openings.json holds the openings confirmed on
 the employers' own career pages, by player_id. An opening of a player that is
 not listed is dropped and reported. Python 3 standard library only.
@@ -80,14 +80,14 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Careers in solar mobility: roles around vehicle solar companies</title>
+<title>Jobs in solar mobility: roles around vehicle solar companies</title>
 <meta content="Open roles at many of the companies on the solar mobility company map, linked straight to each company's own career page." name="description"/>
 <link href="https://solarmobility.eu/jobs/" rel="canonical"/>
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../assets/site.css" rel="stylesheet"/>
 <meta content="website" property="og:type"/>
 <meta content="Solar Mobility" property="og:site_name"/>
-<meta content="Careers in solar mobility: roles around vehicle solar companies" property="og:title"/>
+<meta content="Jobs in solar mobility: roles around vehicle solar companies" property="og:title"/>
 <meta content="Open roles at many of the companies on the solar mobility company map, linked straight to each company's own career page." property="og:description"/>
 <meta content="https://solarmobility.eu/jobs/" property="og:url"/>
 <meta content="https://solarmobility.eu/assets/og.png" property="og:image"/>
@@ -95,18 +95,18 @@ TEMPLATE = """<!DOCTYPE html>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="#2B1F45" name="theme-color"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Solar Mobility","item":"https://solarmobility.eu/"},{"@type":"ListItem","position":2,"name":"Careers","item":"https://solarmobility.eu/jobs/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Solar Mobility","item":"https://solarmobility.eu/"},{"@type":"ListItem","position":2,"name":"Jobs","item":"https://solarmobility.eu/jobs/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/logo-dark.svg" alt="Solar Mobility, home" width="104" height="73"/></a>
-<nav aria-label="Main"><a href="../map/index.html">Company map</a><a href="../tenders/index.html">Tenders</a><a href="../funding/index.html">Funding</a><a aria-current="page" href="../jobs/index.html">Careers</a></nav>
+<nav aria-label="Main"><a href="../map/index.html">Company map</a><a href="../tenders/index.html">Tenders</a><a href="../funding/index.html">Funding</a><a aria-current="page" href="../jobs/index.html">Jobs</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap">
-<div class="page-head"><p class="eyebrow">Careers</p>
-<h1>Careers in solar mobility</h1>
+<div class="page-head"><p class="eyebrow">Jobs</p>
+<h1>Jobs in solar mobility</h1>
 <p class="lead">Selected open roles at the companies on our company map, each linked to the posting on the employer's own career page.</p>
 </div>
 <form aria-label="Filter openings" class="filters" onsubmit="return false">
@@ -141,7 +141,7 @@ TEMPLATE = """<!DOCTYPE html>
 </div>
 </main>
 <footer><div class="wrap">
-<p><a href="../impressum/index.html">Impressum</a> · <a href="../datenschutz/index.html">Datenschutz</a> · <a href="../map/index.html">Company map</a> · <a href="../tenders/index.html">Tenders</a> · <a href="../funding/index.html">Funding</a> · <a href="../jobs/index.html">Careers</a></p>
+<p><a href="../impressum/index.html">Impressum</a> · <a href="../datenschutz/index.html">Datenschutz</a> · <a href="../map/index.html">Company map</a> · <a href="../tenders/index.html">Tenders</a> · <a href="../funding/index.html">Funding</a> · <a href="../jobs/index.html">Jobs</a></p>
 </div></footer>
 </body>
 </html>
