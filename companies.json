@@ -341,7 +341,7 @@
    "retrieved": "01.12.2026",
    "second_source_url": "",
    "careers_url": "https://www.nissanmotor.jobs/",
-   "jobs_scope": "none"
+   "jobs_scope": "filtered"
   },
   {
    "company_id": "toyota-europe",
@@ -413,7 +413,7 @@
    "retrieved": "10.12.2026",
    "second_source_url": "https://www.pv-tech.org/oxford-pvs-perovskite-expertise-to-help-advance-solar-powered-evs/",
    "careers_url": "https://www.oxfordpv.com/career",
-   "jobs_scope": "none"
+   "jobs_scope": "filtered"
   },
   {
    "company_id": "genie-insights",
@@ -467,7 +467,7 @@
    "retrieved": "10.12.2026",
    "second_source_url": "https://sunswap.co.uk/contact",
    "careers_url": "https://sunswap.co.uk/careers",
-   "jobs_scope": "none"
+   "jobs_scope": "all"
   },
   {
    "company_id": "thermo-king",
@@ -485,7 +485,7 @@
    "retrieved": "10.12.2026",
    "second_source_url": "https://www.thermoking.com/content/dam/thermoking/documents/products/TK-56237-11-IS-ThermoLite-110W-Installation-Instructions.pdf",
    "careers_url": "https://careers.tranetechnologies.com/global/en/home",
-   "jobs_scope": "none"
+   "jobs_scope": "filtered"
   },
   {
    "company_id": "carrier-transicold",
@@ -503,7 +503,7 @@
    "retrieved": "10.12.2026",
    "second_source_url": "https://www.carrier.com/truck-trailer/en/north-america/news/news-article/carrier-transicold-expands-line-of-solar-charging-systems--boosts-power-delivery.html",
    "careers_url": "https://jobs.carrier.com/",
-   "jobs_scope": "none"
+   "jobs_scope": "filtered"
   },
   {
    "company_id": "go-power-dometic",
@@ -539,7 +539,7 @@
    "retrieved": "10.12.2026",
    "second_source_url": "https://phillipsind.com/product/isoflex/",
    "careers_url": "https://phillipsind.com/company/careers/",
-   "jobs_scope": "none"
+   "jobs_scope": "filtered"
   },
   {
    "company_id": "powerfilm",
@@ -557,7 +557,7 @@
    "retrieved": "10.12.2026",
    "second_source_url": "https://www.powerfilmsolar.com/hubfs/documents/about%20us.pdf",
    "careers_url": "https://www.powerfilmsolar.com/explore/employment",
-   "jobs_scope": "none"
+   "jobs_scope": "filtered"
   },
   {
    "company_id": "aptera",
@@ -575,7 +575,7 @@
    "retrieved": "10.12.2026",
    "second_source_url": "https://aptera.us/how-aptera-gets-40-miles-of-solar-charge-per-day/",
    "careers_url": "https://aptera.us/careers/",
-   "jobs_scope": "none"
+   "jobs_scope": "all"
   },
   {
    "company_id": "sailectron",

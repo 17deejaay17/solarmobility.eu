@@ -49,7 +49,17 @@ def load():
     openings, dropped = [], []
     for o in ops["openings"]:
         (openings if o["company_id"] in listed else dropped).append(o)
-    return listed, openings, dropped, ops["checked"]
+    default = ops["checked"]
+    by_company = ops.get("checked_by_company", {})
+    checked = {cid: by_company.get(cid, default) for cid in listed}
+    for o in openings:
+        checked[o["company_id"]] = max(checked[o["company_id"]], o["retrieved"], key=dmy)
+    return listed, openings, dropped, checked
+
+
+def dmy(d):
+    day, month, year = d.split(".")
+    return (int(year), int(month), int(day))
 
 
 def build():
@@ -64,10 +74,10 @@ def build():
         for o in openings)
     cards = "".join(
         f'<li class="ecard" data-company="{e(p["company_id"])}"><h3>{e(p["name"])}</h3>'
-        f'<p>{e(p["city"])}, {e(COUNTRIES.get(p["country"], p["country"]))}</p>'
+        f'<p>{e(p["city"])}, {e(COUNTRIES.get(p["country"], p["country"]))}<br/><span class="small">Checked {e(checked[p["company_id"]])}</span></p>'
         f'<a href="{e(p["careers_url"])}" target="_blank" rel="noopener">Check their career page</a></li>'
         for p in by_name if p["company_id"] not in with_open)
-    page = TEMPLATE.replace("{OPTIONS}", options).replace("{OPENINGS}", lis).replace("{CARDS}", cards).replace("{CHECKED}", e(checked))
+    page = TEMPLATE.replace("{OPTIONS}", options).replace("{OPENINGS}", lis).replace("{CARDS}", cards).replace("{CHECKED}", e(max(checked.values(), key=dmy)))
     OUT.write_text(page, encoding="utf-8")
     print(f"build_jobs: {len(by_name)} companies listed, {len(openings)} openings, {len(by_name) - len(with_open)} without a confirmed opening")
     for o in dropped:
@@ -114,7 +124,7 @@ TEMPLATE = """<!DOCTYPE html>
 
 <p aria-live="polite" class="count" id="f-count"></p>
 </form>
-<h2 class="h2s">Confirmed openings</h2><p class="sub">Each role was open on the employer's own career page on the date shown.</p><p class="boxnote" hidden="" id="f-empty">No confirmed opening for this company right now.</p><ul class="openings olist" id="openings">{OPENINGS}</ul><h2 class="h2s" style="margin-top:44px">No solar mobility opening confirmed</h2><p class="sub">We checked these employers on {CHECKED} and found no solar mobility role. Roles change, so have a look yourself.</p><ul class="egrid" id="others" style="list-style:none;margin:0;padding:0">{CARDS}</ul>
+<h2 class="h2s">Confirmed openings</h2><p class="sub">Each role was open on the employer's own career page on the date shown.</p><p class="boxnote" hidden="" id="f-empty">No confirmed opening for this company right now.</p><ul class="openings olist" id="openings">{OPENINGS}</ul><h2 class="h2s" style="margin-top:44px">No solar mobility opening confirmed</h2><p class="sub">We checked each employer's career page on the date shown and found no solar mobility role. Roles change, so have a look yourself.</p><ul class="egrid" id="others" style="list-style:none;margin:0;padding:0">{CARDS}</ul>
 
 <script>
 (function(){

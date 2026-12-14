@@ -1,6 +1,6 @@
 {
  "checked": "03.12.2026",
- "note": "Openings confirmed on the employer's own career page (CTO-R14). Aggregators are never a source.",
+ "note": "Openings confirmed on the employer's own career page (CTO-R14). Aggregators are never a source. checked is the default check date; checked_by_company overrides it per company (CTO-227).",
  "openings": [
   {
    "company_id": "lightyear",
@@ -50,6 +50,44 @@
    "url": "https://www.squadmobility.com/jobs/detail/internships-15",
    "location": "Breda, Netherlands",
    "retrieved": "03.12.2026"
+  },
+  {
+   "company_id": "sunswap",
+   "title": "Procurement Officer",
+   "url": "https://sunswap.co.uk/careers/jobs/procurement-officer",
+   "location": "Leatherhead, United Kingdom",
+   "retrieved": "14.12.2026"
+  },
+  {
+   "company_id": "sunswap",
+   "title": "Training & Installations Lead",
+   "url": "https://sunswap.co.uk/careers/jobs/training-installations-lead",
+   "location": "Leatherhead, United Kingdom",
+   "retrieved": "14.12.2026"
+  },
+  {
+   "company_id": "sunswap",
+   "title": "Senior Electrical Systems Engineer",
+   "url": "https://sunswap.co.uk/careers/jobs/senior-electrical-systems-engineer",
+   "location": "Leatherhead, United Kingdom",
+   "retrieved": "14.12.2026"
+  },
+  {
+   "company_id": "sunswap",
+   "title": "Assembly Technician",
+   "url": "https://sunswap.co.uk/careers/jobs/assembly-technician-2",
+   "location": "Leatherhead, United Kingdom",
+   "retrieved": "14.12.2026"
   }
- ]
+ ],
+ "checked_by_company": {
+  "sunswap": "14.12.2026",
+  "aptera": "14.12.2026",
+  "nissan": "14.12.2026",
+  "oxford-pv": "14.12.2026",
+  "thermo-king": "14.12.2026",
+  "carrier-transicold": "14.12.2026",
+  "phillips-industries": "14.12.2026",
+  "powerfilm": "14.12.2026"
+ }
 }
