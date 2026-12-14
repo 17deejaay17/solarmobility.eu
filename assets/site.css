@@ -387,3 +387,6 @@ a.nobr{white-space:nowrap}
 .helpcard h2{margin-bottom:20px}.helpcard .card h3{font-size:22px;line-height:28px;margin:0 0 8px}
 @media (max-width:900px){.home2{grid-template-columns:minmax(0,1fr)}.heropic{justify-self:stretch;max-width:none}.heropic img{aspect-ratio:16/10}}
 @media (max-width:640px){.home2 .cards.hrow{grid-template-columns:minmax(0,1fr)}}
+
+.hero h1{text-wrap:balance}
+.hero h1 .h1b{display:block}

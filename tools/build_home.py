@@ -92,7 +92,7 @@ def main():
 <section class="hero"><div class="wrap grid">
   <div>
     <p class="eyebrow">The home for everything around Solar Mobility</p>
-    <h1>Who builds, buys and hires to bring solar on vehicles</h1>
+    <h1>Automotive and solar merged into one future: <span class="h1b">vehicles that make their own energy</span></h1>
     <p class="lead">%(sub)s</p>
     <p class="proofline">%(proof)s</p>
   </div>
