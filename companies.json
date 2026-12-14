@@ -1,5 +1,5 @@
 {
- "updated": "10.12.2026",
+ "updated": "14.12.2026",
  "companies": [
   {
    "company_id": "asom",
@@ -574,6 +574,24 @@
    "source_url": "https://aptera.us/aptera-expands-into-new-assembly-location/",
    "retrieved": "10.12.2026",
    "second_source_url": "https://aptera.us/how-aptera-gets-40-miles-of-solar-charge-per-day/",
+   "careers_url": "",
+   "jobs_scope": "none"
+  },
+  {
+   "company_id": "sailectron",
+   "name": "Sailectron Group",
+   "org_type": "supplier",
+   "country": "AT",
+   "city": "Graz",
+   "lat": "47.0707",
+   "lon": "15.4395",
+   "website": "https://sailectron.com",
+   "segments": "bus, truck, rail, other",
+   "one_line": "Austrian group from Graz supplying custom flexible PV modules and energy systems for coaches, refrigerated trucks, rail vehicles, emergency vehicles and boats.",
+   "asom_member": "unknown",
+   "source_url": "https://sailectron.com/",
+   "retrieved": "11.12.2026",
+   "second_source_url": "https://www.energy-xprt.com/news/greta-is-assisted-by-styrian-technologies-834250",
    "careers_url": "",
    "jobs_scope": "none"
   }
