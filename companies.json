@@ -1,8 +1,8 @@
 {
  "updated": "10.12.2026",
- "players": [
+ "companies": [
   {
-   "player_id": "asom",
+   "company_id": "asom",
    "name": "ASOM (Alliance for Solar Mobility)",
    "org_type": "association",
    "country": "NL",
@@ -20,7 +20,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "lightyear",
+   "company_id": "lightyear",
    "name": "Lightyear",
    "org_type": "supplier",
    "country": "NL",
@@ -38,7 +38,7 @@
    "jobs_scope": "all"
   },
   {
-   "player_id": "im-efficiency",
+   "company_id": "im-efficiency",
    "name": "IM Efficiency",
    "org_type": "supplier",
    "country": "NL",
@@ -56,7 +56,7 @@
    "jobs_scope": "all"
   },
   {
-   "player_id": "opes-solutions",
+   "company_id": "opes-solutions",
    "name": "OPES Solutions / OPES Solar Mobility",
    "org_type": "supplier",
    "country": "DE",
@@ -74,7 +74,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "tno",
+   "company_id": "tno",
    "name": "TNO",
    "org_type": "research",
    "country": "NL",
@@ -92,7 +92,7 @@
    "jobs_scope": "filtered"
   },
   {
-   "player_id": "university-of-twente",
+   "company_id": "university-of-twente",
    "name": "University of Twente",
    "org_type": "research",
    "country": "NL",
@@ -110,7 +110,7 @@
    "jobs_scope": "filtered"
   },
   {
-   "player_id": "tu-eindhoven",
+   "company_id": "tu-eindhoven",
    "name": "Eindhoven University of Technology",
    "org_type": "research",
    "country": "NL",
@@ -128,7 +128,7 @@
    "jobs_scope": "filtered"
   },
   {
-   "player_id": "fraunhofer-ise",
+   "company_id": "fraunhofer-ise",
    "name": "Fraunhofer ISE",
    "org_type": "research",
    "country": "DE",
@@ -146,7 +146,7 @@
    "jobs_scope": "filtered"
   },
   {
-   "player_id": "nivalis",
+   "company_id": "nivalis",
    "name": "Nivalis",
    "org_type": "supplier",
    "country": "US",
@@ -164,7 +164,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "green-energy",
+   "company_id": "green-energy",
    "name": "Green Energy",
    "org_type": "supplier",
    "country": "DK",
@@ -182,7 +182,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "movolta",
+   "company_id": "movolta",
    "name": "Movolta",
    "org_type": "startup",
    "country": "DE",
@@ -200,7 +200,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "merlin-solar",
+   "company_id": "merlin-solar",
    "name": "Merlin Solar",
    "org_type": "supplier",
    "country": "US",
@@ -218,7 +218,7 @@
    "jobs_scope": "all"
   },
   {
-   "player_id": "solarwing",
+   "company_id": "solarwing",
    "name": "SolarWing",
    "org_type": "startup",
    "country": "AT",
@@ -236,7 +236,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "solbian",
+   "company_id": "solbian",
    "name": "Solbian",
    "org_type": "supplier",
    "country": "IT",
@@ -254,7 +254,7 @@
    "jobs_scope": "all"
   },
   {
-   "player_id": "squad-mobility",
+   "company_id": "squad-mobility",
    "name": "Squad Mobility",
    "org_type": "startup",
    "country": "NL",
@@ -272,7 +272,7 @@
    "jobs_scope": "all"
   },
   {
-   "player_id": "agc-automotive-europe",
+   "company_id": "agc-automotive-europe",
    "name": "AGC Automotive Europe",
    "org_type": "supplier",
    "country": "BE",
@@ -290,7 +290,7 @@
    "jobs_scope": "filtered"
   },
   {
-   "player_id": "zf",
+   "company_id": "zf",
    "name": "ZF",
    "org_type": "supplier",
    "country": "DE",
@@ -308,7 +308,7 @@
    "jobs_scope": "filtered"
   },
   {
-   "player_id": "apollo",
+   "company_id": "apollo",
    "name": "Apollo Power",
    "org_type": "supplier",
    "country": "IL",
@@ -326,7 +326,7 @@
    "jobs_scope": "all"
   },
   {
-   "player_id": "nissan",
+   "company_id": "nissan",
    "name": "Nissan",
    "org_type": "oem",
    "country": "JP",
@@ -344,7 +344,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "toyota-europe",
+   "company_id": "toyota-europe",
    "name": "Toyota Motor Europe",
    "org_type": "oem",
    "country": "BE",
@@ -362,7 +362,7 @@
    "jobs_scope": "filtered"
   },
   {
-   "player_id": "volkswagen",
+   "company_id": "volkswagen",
    "name": "Volkswagen",
    "org_type": "oem",
    "country": "DE",
@@ -380,7 +380,7 @@
    "jobs_scope": "filtered"
   },
   {
-   "player_id": "fuyao",
+   "company_id": "fuyao",
    "name": "Fuyao Glass",
    "org_type": "supplier",
    "country": "CN",
@@ -398,7 +398,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "oxford-pv",
+   "company_id": "oxford-pv",
    "name": "Oxford PV",
    "org_type": "supplier",
    "country": "GB",
@@ -416,7 +416,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "genie-insights",
+   "company_id": "genie-insights",
    "name": "Genie Insights",
    "org_type": "supplier",
    "country": "GB",
@@ -434,7 +434,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "dartsolar",
+   "company_id": "dartsolar",
    "name": "DartSolar",
    "org_type": "supplier",
    "country": "US",
@@ -452,7 +452,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "sunswap",
+   "company_id": "sunswap",
    "name": "Sunswap",
    "org_type": "supplier",
    "country": "GB",
@@ -470,7 +470,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "thermo-king",
+   "company_id": "thermo-king",
    "name": "Thermo King (Trane Technologies)",
    "org_type": "supplier",
    "country": "US",
@@ -488,7 +488,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "carrier-transicold",
+   "company_id": "carrier-transicold",
    "name": "Carrier Transicold",
    "org_type": "supplier",
    "country": "US",
@@ -506,7 +506,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "go-power-dometic",
+   "company_id": "go-power-dometic",
    "name": "Go Power! (Dometic)",
    "org_type": "supplier",
    "country": "CA",
@@ -524,7 +524,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "phillips-industries",
+   "company_id": "phillips-industries",
    "name": "Phillips Industries",
    "org_type": "supplier",
    "country": "US",
@@ -542,7 +542,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "powerfilm",
+   "company_id": "powerfilm",
    "name": "PowerFilm Solar",
    "org_type": "supplier",
    "country": "US",
@@ -560,7 +560,7 @@
    "jobs_scope": "none"
   },
   {
-   "player_id": "aptera",
+   "company_id": "aptera",
    "name": "Aptera Motors",
    "org_type": "oem",
    "country": "US",
