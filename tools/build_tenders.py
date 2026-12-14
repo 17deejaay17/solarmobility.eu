@@ -397,7 +397,7 @@ def main():
         sys.exit("Deadline and Original run together")
     OUT.write_text(out, encoding="utf-8")
     held_ids = {r["tender_id"] for r in rows if passes(r, build.isoformat()) == "held"}
-    for f in list(ROOT.glob("*.html")) + list(ROOT.glob("*/index.html")) + [ROOT / "players.json"]:
+    for f in list(ROOT.glob("*.html")) + list(ROOT.glob("*/index.html")) + [ROOT / "companies.json"]:
         txt = f.read_text(encoding="utf-8").lower()
         for hid in held_ids:
             if hid.lower() in txt:

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build map/index.html pins, company list and filters from players.json (CTO-109, CTO-201).
+"""Build map/index.html pins, company list and filters from companies.json (CTO-109, CTO-201).
 
-players.json is the Players export of the ViPV News Ledger (tab Export, cell A2):
+companies.json is the Companies export of the ViPV News Ledger (tab Export, cell A2):
 only rows with map yes, status verified and publish yes (CTO-F30).
 
 Usage:
   python3 tools/build_map.py --export export.json --date 10.12.2026
-      writes players.json ({"updated", "players"}) from the raw Export cell, then rebuilds the map
+      writes companies.json ({"updated", "companies"}) from the raw Export cell, then rebuilds the map
   python3 tools/build_map.py
-      rebuilds map/index.html from the current players.json
+      rebuilds map/index.html from the current companies.json
 
 Only the parts between the existing markers are replaced: the pin group in the SVG,
 the company list, the country and vehicle class options and the "Last update" date.
@@ -27,7 +27,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "map" / "index.html"
-PLAYERS = ROOT / "players.json"
+COMPANIES = ROOT / "companies.json"
 
 KX, BX, KY, BY = 6.69118, 1204.4348, -10.00117, 840.0614
 CLUSTER_KM = 30.0
@@ -57,13 +57,13 @@ def km(a, b):
     return 6371 * 2 * math.asin(math.sqrt(h))
 
 
-def check(players):
+def check(companies):
     errors = []
     ids = set()
-    for p in players:
-        pid = p.get("player_id", "")
+    for p in companies:
+        pid = p.get("company_id", "")
         if not re.fullmatch(r"[a-z0-9-]+", pid) or pid in ids:
-            errors.append(f"{pid}: bad or duplicate player_id")
+            errors.append(f"{pid}: bad or duplicate company_id")
         ids.add(pid)
         if p.get("country") not in COUNTRIES:
             errors.append(f"{pid}: country {p.get('country')} has no name in COUNTRIES")
@@ -96,12 +96,12 @@ def host(url):
     return h[4:] if h.startswith("www.") else h
 
 
-def build(players, updated):
+def build(companies, updated):
     s = MAP.read_text(encoding="utf-8")
 
     # groups: in export order, a company joins the first group with a member within CLUSTER_KM
     groups = []
-    for p in players:
+    for p in companies:
         pt = (float(p["lat"]), float(p["lon"]))
         for g in groups:
             if any(km(pt, (float(q["lat"]), float(q["lon"]))) <= CLUSTER_KM for q in g):
@@ -113,7 +113,7 @@ def build(players, updated):
     pin_html = []
     for i, g in enumerate(groups):
         for p in g:
-            gid[p["player_id"]] = f"g{i}"
+            gid[p["company_id"]] = f"g{i}"
         x = sum(KX * float(p["lon"]) + BX for p in g) / len(g)
         y = sum(KY * float(p["lat"]) + BY for p in g) / len(g)
         cities = []
@@ -128,7 +128,7 @@ def build(players, updated):
                         f'role="button" aria-label="{label}"><title>{label}</title>{circle}{text}</g>')
 
     cards = []
-    for p in sorted(players, key=lambda p: p["name"].casefold()):
+    for p in sorted(companies, key=lambda p: p["name"].casefold()):
         sg = segs(p)
         dl = (f'<dt>Website</dt><dd><a href="{e(p["website"])}" rel="noopener" target="_blank">{e(host(p["website"]))}</a></dd>'
               f'<dt>Source</dt><dd><a href="{e(p["source_url"])}" rel="noopener" target="_blank">public source</a>, checked {e(p["retrieved"])}</dd>')
@@ -138,7 +138,7 @@ def build(players, updated):
             dl += f'<dt>ASOM</dt><dd>Listed as member on the ASOM website ({e(p["retrieved"])})</dd>'
         tags = "".join(f'<span class="tag">{SEG_LABEL[x]}</span>' for x in sg)
         cards.append(
-            f'<article class="player" id="p-{e(p["player_id"])}" data-g="{gid[p["player_id"]]}" data-seg="{e("|".join(sg))}" '
+            f'<article class="company" id="p-{e(p["company_id"])}" data-g="{gid[p["company_id"]]}" data-seg="{e("|".join(sg))}" '
             f'data-country="{e(p["country"])}" data-type="{e(p["org_type"])}">\n'
             f'<div class="pc1"><h3>{e(p["name"])}</h3>\n'
             f'<p class="meta">{TYPES[p["org_type"]]} · {e(p["city"])}, {COUNTRIES[p["country"]]}</p></div>\n'
@@ -151,18 +151,18 @@ def build(players, updated):
     s = s[:a] + "\n".join(pin_html) + s[b:]
 
     # list
-    a = s.index('<article class="player"')
+    a = s.index('<article class="company"')
     b = s.rindex("</article>") + len("</article>")
     s = s[:a] + "".join(cards) + s[b:]
 
     # country options
-    present = sorted({p["country"] for p in players}, key=lambda c: COUNTRIES[c])
+    present = sorted({p["country"] for p in companies}, key=lambda c: COUNTRIES[c])
     opts = '<option value="">All countries</option>' + "".join(
         f'<option value="{c}">{COUNTRIES[c]}</option>' for c in present)
     s = re.sub(r'(<select id="f-country">).*?(</select>)', lambda m: m.group(1) + opts + m.group(2), s, count=1)
 
     # vehicle class options: the six standard ones always, rail only when a company has it
-    used = {x for p in players for x in segs(p)}
+    used = {x for p in companies for x in segs(p)}
     opts = '<option value="">All vehicle classes</option>' + "".join(
         f'<option value="{k}">{v}</option>' for k, v in SEGS if k in ALWAYS_SEGS or k in used)
     s = re.sub(r'(<select id="f-seg">).*?(</select>)', lambda m: m.group(1) + opts + m.group(2), s, count=1)
@@ -172,9 +172,9 @@ def build(players, updated):
         sys.exit("Last update line not found exactly once")
 
     # asserts
-    assert len(re.findall(r'<article class="player"', s)) == len(players)
+    assert len(re.findall(r'<article class="company"', s)) == len(companies)
     assert len(re.findall(r'<g class="pin"', s)) == len(groups)
-    assert sum(int(x) for x in re.findall(r'data-n="(\d+)"', s)) == len(players)
+    assert sum(int(x) for x in re.findall(r'data-n="(\d+)"', s)) == len(companies)
     MAP.write_text(s, encoding="utf-8")
     return len(groups)
 
@@ -187,21 +187,21 @@ def main():
     if a.export:
         if not a.date or not re.fullmatch(r"\d\d\.\d\d\.\d{4}", a.date):
             sys.exit("--date dd.mm.yyyy needed with --export")
-        players = json.loads(Path(a.export).read_text(encoding="utf-8"))
-        for p in players:
+        companies = json.loads(Path(a.export).read_text(encoding="utf-8"))
+        for p in companies:
             for k in ("lat", "lon"):
                 p[k] = f"{float(p[k]):.4f}"
-        errs = check(players)
+        errs = check(companies)
         if errs:
             sys.exit("\n".join(errs))
-        PLAYERS.write_text(json.dumps({"updated": a.date, "players": players}, ensure_ascii=False, indent=1) + "\n",
+        COMPANIES.write_text(json.dumps({"updated": a.date, "companies": companies}, ensure_ascii=False, indent=1) + "\n",
                            encoding="utf-8")
-    d = json.loads(PLAYERS.read_text(encoding="utf-8"))
-    errs = check(d["players"])
+    d = json.loads(COMPANIES.read_text(encoding="utf-8"))
+    errs = check(d["companies"])
     if errs:
         sys.exit("\n".join(errs))
-    n = build(d["players"], d["updated"])
-    print(f"map built: {len(d['players'])} companies, {n} pins, updated {d['updated']}")
+    n = build(d["companies"], d["updated"])
+    print(f"map built: {len(d['companies'])} companies, {n} pins, updated {d['updated']}")
 
 
 if __name__ == "__main__":

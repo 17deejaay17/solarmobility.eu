@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Build jobs/index.html from players.json and jobs/openings.json (CTO-198).
+"""Build jobs/index.html from companies.json and jobs/openings.json (CTO-198).
 
 Usage: python3 tools/build_jobs.py
 
-players.json is the Players export of the ViPV News Ledger (CTO-109): only
+companies.json is the Companies export of the ViPV News Ledger (CTO-109): only
 publish = yes rows, each with careers_url and jobs_scope (all, filtered, none).
-A player is listed on the Jobs page when jobs_scope is all or filtered;
+A company is listed on the Jobs page when jobs_scope is all or filtered;
 none keeps it off the page. jobs/openings.json holds the openings confirmed on
-the employers' own career pages, by player_id. An opening of a player that is
+the employers' own career pages, by company_id. An opening of a company that is
 not listed is dropped and reported. Python 3 standard library only.
 """
 import html, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PLAYERS = ROOT / "players.json"
+COMPANIES = ROOT / "companies.json"
 OPENINGS = ROOT / "jobs" / "openings.json"
 OUT = ROOT / "jobs" / "index.html"
 
@@ -27,51 +27,51 @@ e = lambda s: html.escape(s or "", quote=True)
 
 
 def load():
-    players = json.loads(PLAYERS.read_text(encoding="utf-8"))
-    players = players["players"] if isinstance(players, dict) else players
+    companies = json.loads(COMPANIES.read_text(encoding="utf-8"))
+    companies = companies["companies"] if isinstance(companies, dict) else companies
     ops = json.loads(OPENINGS.read_text(encoding="utf-8"))
     errors = []
     listed = {}
-    for p in players:
+    for p in companies:
         scope = (p.get("jobs_scope") or "").strip()
         if scope not in SCOPES:
-            errors.append(f"{p['player_id']}: jobs_scope '{scope}' not one of all, filtered, none")
+            errors.append(f"{p['company_id']}: jobs_scope '{scope}' not one of all, filtered, none")
             continue
         if scope == "none":
             continue
         url = (p.get("careers_url") or "").strip()
         if not url.startswith("https://"):
-            errors.append(f"{p['player_id']}: jobs_scope {scope} needs an https careers_url")
+            errors.append(f"{p['company_id']}: jobs_scope {scope} needs an https careers_url")
             continue
-        listed[p["player_id"]] = p
+        listed[p["company_id"]] = p
     if errors:
         sys.exit("build_jobs: " + "; ".join(errors))
     openings, dropped = [], []
     for o in ops["openings"]:
-        (openings if o["player_id"] in listed else dropped).append(o)
+        (openings if o["company_id"] in listed else dropped).append(o)
     return listed, openings, dropped, ops["checked"]
 
 
 def build():
     listed, openings, dropped, checked = load()
     by_name = sorted(listed.values(), key=lambda p: p["name"].lower())
-    with_open = {o["player_id"] for o in openings}
-    options = "".join(f'<option value="{e(p["player_id"])}">{e(p["name"])}</option>' for p in by_name)
+    with_open = {o["company_id"] for o in openings}
+    options = "".join(f'<option value="{e(p["company_id"])}">{e(p["name"])}</option>' for p in by_name)
     lis = "".join(
-        f'<li class="opening" data-player="{e(o["player_id"])}"><div class="o-main"><h3><a href="{e(o["url"])}" target="_blank" rel="noopener">{e(o["title"])}</a></h3>'
-        f'<p class="muted">{e(listed[o["player_id"]]["name"])} · {e(o["location"])}</p></div>'
-        f'<p class="o-src small muted">Source: {e(listed[o["player_id"]]["name"])} career page, retrieved {e(o["retrieved"])}</p></li>'
+        f'<li class="opening" data-company="{e(o["company_id"])}"><div class="o-main"><h3><a href="{e(o["url"])}" target="_blank" rel="noopener">{e(o["title"])}</a></h3>'
+        f'<p class="muted">{e(listed[o["company_id"]]["name"])} · {e(o["location"])}</p></div>'
+        f'<p class="o-src small muted">Source: {e(listed[o["company_id"]]["name"])} career page, retrieved {e(o["retrieved"])}</p></li>'
         for o in openings)
     cards = "".join(
-        f'<li class="ecard" data-player="{e(p["player_id"])}"><h3>{e(p["name"])}</h3>'
+        f'<li class="ecard" data-company="{e(p["company_id"])}"><h3>{e(p["name"])}</h3>'
         f'<p>{e(p["city"])}, {e(COUNTRIES.get(p["country"], p["country"]))}</p>'
         f'<a href="{e(p["careers_url"])}" target="_blank" rel="noopener">Check their career page</a></li>'
-        for p in by_name if p["player_id"] not in with_open)
+        for p in by_name if p["company_id"] not in with_open)
     page = TEMPLATE.replace("{OPTIONS}", options).replace("{OPENINGS}", lis).replace("{CARDS}", cards).replace("{CHECKED}", e(checked))
     OUT.write_text(page, encoding="utf-8")
-    print(f"build_jobs: {len(by_name)} players listed, {len(openings)} openings, {len(by_name) - len(with_open)} without a confirmed opening")
+    print(f"build_jobs: {len(by_name)} companies listed, {len(openings)} openings, {len(by_name) - len(with_open)} without a confirmed opening")
     for o in dropped:
-        print(f"build_jobs: dropped opening '{o['title']}', player {o['player_id']} not listed")
+        print(f"build_jobs: dropped opening '{o['title']}', company {o['company_id']} not listed")
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -110,7 +110,7 @@ TEMPLATE = """<!DOCTYPE html>
 <p class="lead">Selected open roles at the companies on our company map, each linked to the posting on the employer's own career page.</p>
 </div>
 <form aria-label="Filter openings" class="filters" onsubmit="return false">
-<label>Company<select id="f-player"><option value="">All companies</option>{OPTIONS}</select></label>
+<label>Company<select id="f-company"><option value="">All companies</option>{OPTIONS}</select></label>
 
 <p aria-live="polite" class="count" id="f-count"></p>
 </form>
@@ -118,14 +118,14 @@ TEMPLATE = """<!DOCTYPE html>
 
 <script>
 (function(){
-  var sel=document.getElementById('f-player'),
+  var sel=document.getElementById('f-company'),
       items=[].slice.call(document.querySelectorAll('#openings .opening')),
       others=[].slice.call(document.querySelectorAll('#others .ecard')),
       cnt=document.getElementById('f-count'),empty=document.getElementById('f-empty');
   function apply(){
     var p=sel.value,n=0;
-    items.forEach(function(li){var ok=!p||li.dataset.player===p;li.hidden=!ok;if(ok)n++;});
-    others.forEach(function(li){li.hidden=!!p&&li.dataset.player!==p;});
+    items.forEach(function(li){var ok=!p||li.dataset.company===p;li.hidden=!ok;if(ok)n++;});
+    others.forEach(function(li){li.hidden=!!p&&li.dataset.company!==p;});
     cnt.textContent=n+(n===1?' confirmed opening':' confirmed openings');
     empty.hidden=n>0;
     try{history.replaceState(null,'',p?'#'+p:location.pathname);}catch(e){}
