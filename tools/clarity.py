@@ -1,7 +1,7 @@
 """Shared copy and blocks of the clarity build (CTO-222, CCO-122, copy list CCO-R247).
 
 Every text below is word for word from CCO-R247 (cleared in LEGAL-R104 and LEGAL-R105, 13.12.2026).
-Python 3 standard library only. Imported by build_home.py, build_tenders.py, build_funding.py and apply_clarity_pages.py.
+Python 3 standard library only. Imported by build_home.py, build_tenders.py and apply_clarity_pages.py.
 """
 import html
 
@@ -37,11 +37,6 @@ MAP_BLOCK = contact_block(
     "Shortlisted a few suppliers?",
     "Before you ask for offers, pin down what a pilot must prove: roof data, energy need, installer, warranty, measurement.",
     "Talk about your pilot", "Solar%20Mobility%20pilot", FIRST_CALL)
-
-FUNDING_BLOCK = contact_block(
-    "Applying for one of these calls?",
-    "We help you plan and write the application, paid by time spent, never by success. Whether you qualify is decided by the programme.",
-    "Talk about an application", "Funding%20application", None)
 
 TENDERS_BLOCK = (
     '<section class="helpcard" style="padding-top:56px;padding-bottom:64px"><div class="wrap">\n  <h2>Where we help</h2>\n  <div class="cards who2">\n'
