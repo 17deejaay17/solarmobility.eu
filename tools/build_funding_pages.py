@@ -53,7 +53,7 @@ def build(key, c):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="../../index.html"><img src="../../assets/logo-dark.svg" alt="Solar Mobility, home" width="104" height="73"></a>
-  <nav aria-label="Main"><a href="../../map/index.html">Company map</a><a href="../../tenders/index.html">Tenders</a><a aria-current="page" href="../index.html">Funding</a><a href="../../jobs/index.html">Careers</a></nav>
+  <nav aria-label="Main"><a href="../../map/index.html">Company map</a><a href="../../tenders/index.html">Tenders</a><a aria-current="page" href="../index.html">Funding</a><a href="../../jobs/index.html">Jobs</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap"><div class="page-head" style="padding-bottom:96px;max-width:760px">
@@ -65,7 +65,7 @@ def build(key, c):
 </div></div>
 </main>
 <footer><div class="wrap">
-  <p><a href="../../impressum/index.html">Impressum</a> &middot; <a href="../../datenschutz/index.html">Datenschutz</a> &middot; <a href="../../map/index.html">Company map</a> &middot; <a href="../../tenders/index.html">Tenders</a> &middot; <a href="../index.html">Funding</a> &middot; <a href="../../jobs/index.html">Careers</a></p>
+  <p><a href="../../impressum/index.html">Impressum</a> &middot; <a href="../../datenschutz/index.html">Datenschutz</a> &middot; <a href="../../map/index.html">Company map</a> &middot; <a href="../../tenders/index.html">Tenders</a> &middot; <a href="../index.html">Funding</a> &middot; <a href="../../jobs/index.html">Jobs</a></p>
 </div></footer>
 </body>
 </html>
