@@ -87,14 +87,14 @@ footer p{margin:0}
 .pin.off{opacity:.18}
 .pin:focus{outline:none}
 .maphint{font-size:13px;color:var(--ink-muted);margin:8px 0 0}
-.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:24px}
-.player{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:20px}
-.player.hl{border-color:var(--gold-400);box-shadow:0 0 0 2px var(--gold-400) inset}
-.player .meta{font-size:13px;line-height:19px;color:var(--ink-muted);margin:0 0 10px}
-.player p{margin:0 0 10px;font-size:15px;line-height:23px}
-.player dl{margin:0;font-size:13px;line-height:20px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
-.player dt{color:var(--ink-muted)}
-.player dd{margin:0;overflow-wrap:anywhere}
+.companies{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:24px}
+.company{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:20px}
+.company.hl{border-color:var(--gold-400);box-shadow:0 0 0 2px var(--gold-400) inset}
+.company .meta{font-size:13px;line-height:19px;color:var(--ink-muted);margin:0 0 10px}
+.company p{margin:0 0 10px;font-size:15px;line-height:23px}
+.company dl{margin:0;font-size:13px;line-height:20px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.company dt{color:var(--ink-muted)}
+.company dd{margin:0;overflow-wrap:anywhere}
 .tag{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border-radius:99px;background:var(--gold-400);color:var(--ink);font-weight:500;margin:0 4px 4px 0}
 .reset{font:inherit;font-size:14px;background:none;border:0;color:var(--dusk-700);text-decoration:underline;cursor:pointer;padding:0}
 /* tenders */
@@ -171,9 +171,9 @@ footer p{margin:0}
 .mp-p{border-top:1px solid var(--dusk-200);padding:10px 0}.mp-p a{font-weight:500}.mp-p p{margin:0;font-size:14px;line-height:20px;color:var(--ink-muted)}
 .mpanel .btn{margin-top:10px}
 .plist{display:block;background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:0 22px}
-.plist .player{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-start;background:none;border:0;border-bottom:1px solid var(--dusk-100);border-radius:0;padding:16px 0}
-.plist .player:last-child{border-bottom:0}
-.plist .player.hl{box-shadow:inset 3px 0 0 var(--gold-400);padding-left:12px}
+.plist .company{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-start;background:none;border:0;border-bottom:1px solid var(--dusk-100);border-radius:0;padding:16px 0}
+.plist .company:last-child{border-bottom:0}
+.plist .company.hl{box-shadow:inset 3px 0 0 var(--gold-400);padding-left:12px}
 .plist .pc1{flex:1 1 220px;min-width:0}.plist .pc1 h3{margin:0 0 2px;font-size:18px;line-height:24px}.plist .pc1 .meta{margin:0}
 .plist .pc2{flex:2 1 340px;min-width:0}.plist .pc2 p{margin:0 0 8px}.plist .pc2 p:last-child{margin:0}
 .plist .pc3{flex:1 1 200px;min-width:0}.plist .tag{border-radius:4px}
@@ -253,15 +253,15 @@ sup a{font-size:inherit;line-height:inherit}
    2. Text inside every box starts the same distance in: --bx (24 px from the box edge, border included), so card titles, card text and buttons share one left line.
    3. A filter label starts where the text inside its box starts: --fx (select border 1 px + padding 10 px). */
 :root{--bx:24px;--fx:11px}
-.card,.hcard,.tender,.player,.job,.ecard,.mpanel,.plist,.olist,.heldback{padding-left:calc(var(--bx) - 1px);padding-right:calc(var(--bx) - 1px)}
+.card,.hcard,.tender,.company,.job,.ecard,.mpanel,.plist,.olist,.heldback{padding-left:calc(var(--bx) - 1px);padding-right:calc(var(--bx) - 1px)}
 .method,.boxnote,.opennow,.alertbox{padding-left:var(--bx);padding-right:var(--bx)}
 /* long home tile, look A Night band (CCO-R207, [Denis, 09.12.2026: "A"]): dusk-900 fill, title #F4F1FA 13.6:1, text #BDB4D6 7.7:1, gold only as a small sun dot and a thin path line (decorative, CSS only, inside the bottom padding so the tile size stays), no left bar, card corner radius */
 .card.long{position:relative;background:var(--dusk-900);border:1px solid var(--dusk-900);border-left:1px solid var(--dusk-900);box-shadow:none}
 .card.long h2{color:#F4F1FA}.card.long p{color:#BDB4D6}
 .card.long::before{content:"";position:absolute;left:calc(var(--bx) - 1px);bottom:11px;width:64px;height:2px;border-radius:1px;background:var(--gold-400)}
 .card.long::after{content:"";position:absolute;left:calc(var(--bx) + 63px);bottom:8px;width:8px;height:8px;border-radius:50%;background:var(--gold-400)}
-.plist .player{padding-left:0;padding-right:0}
-.plist .player.hl{margin-left:-12px;padding-left:12px}
+.plist .company{padding-left:0;padding-right:0}
+.plist .company.hl{margin-left:-12px;padding-left:12px}
 .filters label{padding-left:var(--fx)}
 .filters select{margin-left:calc(-1 * var(--fx))}
 @media (max-width:640px){.filters select{width:calc(100% + var(--fx))}}
@@ -370,3 +370,23 @@ a.nobr{white-space:nowrap}
 /* sign up tile height follows its content only (Denis 11.12.2026): no margin under the last line of the intro, nothing fixed */
 .alertbox.signup .sintro>:last-child{margin-bottom:0}
 .alertbox.signup:not(:has(.sdrop[open])) .sshort{margin-bottom:0}
+/* clarity build (CTO-222, CCO-R247): home layout, picture captions (LEGAL-R105), help blocks */
+.home2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px}
+.home2 .cards.hrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home2 .hcard.news{display:flex;flex-direction:column}.home2 .hcard.news .news-track{flex:1}
+.heropic{margin:0;justify-self:end;width:100%;max-width:460px}
+.heropic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:left top;border-radius:12px}
+.hero .proofline{margin:16px 0 0;font-size:14px;line-height:22px;color:var(--ink-muted)}
+.cardpic{margin:-24px -23px 14px}
+.cardpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:11px 11px 0 0}
+/* caption: plain text directly under the picture, 12px normal weight, ink-muted #5B5470 on white 7.1:1, always visible, gap 6px (max 8px) */
+.illu{display:block;margin:6px 0 0;font-size:.75rem;line-height:16px;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink-muted)}
+.cardpic .illu{padding:0 23px}
+.card .cardnote{margin:8px 0 0;flex:0 0 auto}
+.linec{margin:20px 0 0;max-width:780px;color:var(--ink)}
+.helpcard h2{margin-bottom:20px}.helpcard .card h3{font-size:22px;line-height:28px;margin:0 0 8px}
+@media (max-width:900px){.home2{grid-template-columns:minmax(0,1fr)}.heropic{justify-self:stretch;max-width:none}.heropic img{aspect-ratio:16/10}}
+@media (max-width:640px){.home2 .cards.hrow{grid-template-columns:minmax(0,1fr)}}
+
+.hero h1{text-wrap:balance}
+.hero h1 .h1b{display:block}
