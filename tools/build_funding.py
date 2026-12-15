@@ -5,7 +5,13 @@ Usage: python3 tools/build_funding.py ROWS.json BUILD_DATE(dd.mm.yyyy) [--signup
        python3 tools/build_funding.py ROWS.json BUILD_DATE --preview --out PATH   (preview only, never live)
 
 LIVE build (default, writes funding/index.html) refuses unless LEGAL-R89 holds: every card has its own single
-check date dd.mm.yyyy within 30 days (no date range as fallback, no placeholder). The 30 day rule is a build rule
+check date dd.mm.yyyy within 30 days (no date range as fallback, no placeholder).
+Horizon rule (CTO-214, LEGAL-R101): an Upcoming section 1 card whose single opening date is on or before the build
+date builds as Open only when its checked date equals the build date and its row carries portal_status "open"
+(the person who checked the official portal that day saw it open for submission); "forthcoming" keeps Upcoming.
+Once the opening date has passed, the live build refuses such a card without a check that day, so the page never
+says "opens <past date>": the row then needs a new opening date or a badge_note. Other Open cards are unchanged:
+Open with a single check date within 30 days (LEGAL-R89 (ii)). The 30 day rule is a build rule
 only (LEGAL-N90), it is not page text; the country list assert fell away with LEGAL-R94. PREVIEW build (--preview, needs --out elsewhere than funding/index.html) fills a
 missing single date with the last day of the range, marks it, and shows an unconnected
 sign up box; it carries noindex and refuses the live path. No PREVIEW ONLY sign or banner anywhere [Denis, 11.12.2026]; the live build refuses any preview marker.
@@ -148,11 +154,24 @@ def main():
         sys.exit("preview must not write the live path funding/index.html")
     if not preview and "--out" in opt:
         sys.exit("--out only with --preview")
-    for r in rows:  # date driven badge (CTO-203, LEGAL-N82): an Upcoming call with a single opening date on or before the build date builds as Open; wording of the card unchanged
-        if r["section"] == 1 and r["badge"] == "Upcoming" and SINGLE.match(r.get("opens") or "") and d(r["opens"]) <= build:
+    for r in rows:  # date driven badge (CTO-214, LEGAL-R101 (3)): applies only to a section 1 card that is Upcoming with a single opening date and no badge_note
+        if not (r["section"] == 1 and r["badge"] == "Upcoming" and not r.get("badge_note") and SINGLE.match(r.get("opens") or "") and d(r["opens"]) <= build):
+            continue
+        checked_today = SINGLE.match(r.get("checked") or "") and d(r["checked"]) == build
+        status = (r.get("portal_status") or "").strip().lower()
+        if checked_today and status == "open":  # a person saw 'Open for submission' on the official portal on the build day and recorded it
             r["badge"] = "Open"
-            r.pop("badge_note", None)
-            print("badge Upcoming -> Open (opening date %s reached): %s" % (r["opens"], r["id"]))
+            print("badge Upcoming -> Open (opening date %s reached, portal checked open %s): %s" % (r["opens"], r["checked"], r["id"]))
+        elif checked_today and status == "forthcoming":
+            if d(r["opens"]) < build and not preview:  # 'opens <past date>' would be untrue: new date or a badge_note first
+                sys.exit("LIVE REFUSED (LEGAL-R101 (3)): %s opening date %s passed and the portal still shows it forthcoming; set the new opening date or badge_note 'opening date to be confirmed'" % (r["id"], r["opens"]))
+            print("badge stays Upcoming (portal checked forthcoming %s): %s" % (r["checked"], r["id"]))
+        elif checked_today:
+            sys.exit("REFUSED (CTO-214): %s checked %s but portal_status is %r; record open or forthcoming from the portal check" % (r["id"], r["checked"], status))
+        elif d(r["opens"]) < build and not preview:  # no portal check today and the opening date already passed
+            sys.exit("LIVE REFUSED (LEGAL-R101 (3)): %s opening date %s passed but no portal check on the build day (checked %s); check the portal and set checked and portal_status, or a new date or badge_note" % (r["id"], r["opens"], r.get("checked")))
+        else:  # opening day without a portal check that day: stays Upcoming
+            print("badge stays Upcoming (opening day %s, no portal check recorded on the build day, checked %s): %s" % (r["opens"], r.get("checked"), r["id"]))
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):
         sys.exit("duplicate id")
