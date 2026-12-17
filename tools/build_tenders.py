@@ -570,7 +570,7 @@ def render(shown, build, build_s, n_held, cutoff_iso, since_iso, guarded, keep_m
         parts.append("".join(article(r, build, 2) for r in s2) + "</div>")
     parts.append("</div>\n")
     src_p = (S["sources"] if keep_method else S["sources_s1"]).format(build=build_s)
-    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p id="translations">%s</p>\n<p%s>%s</p>\n<p>Know a tender we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Tender%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n</div>\n' % (e(S["t1"]), "" if keep_method else ' id="sources"', e(src_p)))
+    parts.append('<div class="notes">\n<p>Information only, no guarantee. The official notice is binding; check deadlines there.</p>\n<p id="translations">%s</p>\n<p%s>%s</p>\n<p>Know a tender we missed? Write to <a class="nobr" href="mailto:info@solarmobility.eu?subject=Tender%%20tip">info@solarmobility.eu</a>.</p>\n</div>\n</div>\n' % (e(S["t1"]), "" if keep_method else ' id="sources"', e(src_p)))
     return head + "".join(parts) + clarity.TENDERS_BLOCK + script  # 'Where we help', two cards at the page end (CCO-R247 F)
 
 

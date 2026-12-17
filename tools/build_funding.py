@@ -227,7 +227,7 @@ def main():
     parts.append('<div class="tsection"><h2 class="h2s">%s <span class="muted cnt" style="font-size:18px">(%d)</span></h2><p class="muted">%s</p>' % (e(S["sec2"]), len(s2), e(S["sec2_intro"])))
     parts.append("".join(card(r, build, False, preview) for r in s2) + "</div>\n")
     parts.append('<div class="tsection"><h2 class="h2s">%s</h2><p class="muted">%s</p></div>\n</div>\n' % (e(S["watch_h"]), e(S["watch"])))
-    parts.append('<div class="notes">\n<p>%s</p>\n<p>%s</p>\n<p>%s</p>\n<p>Know a call we missed? Write to <a class="nobr" href="mailto:info@dja-advisory.com?subject=Funding%%20tip">info@dja-advisory.com</a>.</p>\n</div>\n' % (
+    parts.append('<div class="notes">\n<p>%s</p>\n<p>%s</p>\n<p>%s</p>\n<p>Know a call we missed? Write to <a class="nobr" href="mailto:info@solarmobility.eu?subject=Funding%%20tip">info@solarmobility.eu</a>.</p>\n</div>\n' % (
         e(S["notes0"]), e(S["notes1"]), e(S["notes2"].format(build=build_s))))
     parts.append('<div class="notes" id="how"><p><b>%s.</b> %s</p></div>\n</div>\n' % (e(S["how_h"]), e(S["how"])))  # page footer block, below the Notes (LEGAL-R94)
     out = head + "".join(parts) + foot
