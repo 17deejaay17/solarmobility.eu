@@ -7,7 +7,7 @@ import html
 
 e = lambda s: html.escape(s, quote=True)
 
-MAIL = "mailto:info@dja-advisory.com"
+MAIL = "mailto:info@solarmobility.eu"  # CTO-244 (CCO-N278): contact and Talk to us links only
 FIRST_CALL = "30 minute first call, no obligation."
 
 # Picture caption (LEGAL-R105, CCO-R247 I). ONE constant: if Denis or Legal rule that the Gemini area mask counts as AI use,

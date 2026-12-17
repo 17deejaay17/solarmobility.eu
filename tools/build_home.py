@@ -133,7 +133,7 @@ def main():
 <section class="contact" id="contact"><div class="wrap">
   <h2>Talk about your fleet, tender or pilot</h2>
   <p>Tell us about your vehicles, your tender or your product. 30 minute first call, no obligation.</p>
-  <div class="cbox"><a class="btn" href="mailto:info@dja-advisory.com?subject=Solar%%20Mobility">Email us</a><span class="addr">info@dja-advisory.com</span></div>
+  <div class="cbox"><a class="btn" href="mailto:info@solarmobility.eu?subject=Solar%%20Mobility">Email us</a><span class="addr">info@solarmobility.eu</span></div>
 </div></section>
 </main>
 <footer><div class="wrap">
