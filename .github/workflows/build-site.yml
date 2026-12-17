@@ -32,7 +32,7 @@ env:
   # Published CSV of tab Export only (File > Share > Publish to web > Export > CSV). Never publish the whole sheet.
   CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRcjd_UtD4B8yDMyB3e7_ibojR7JF-srOU7rjxDU0o_1CeChdtDjWZ45ardDXO4j9cc9W487cwA9iZC/pub?gid=1852440370&single=true&output=csv"
   # Published CSV of tab 'News export' of the ViPV News Ledger (sheetId 2115319390). Empty = news step skipped.
-  NEWS_CSV_URL: ""
+  NEWS_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRzYaeNEW8T2fz5zDGe9eZQ8t50sF0WqdWcYj1qIePlbd2fmwVmuUGGYzd4kiFd2lxjIV78H1nLMbbs/pub?gid=2115319390&single=true&output=csv"
   DRY: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) && '--dry-run' || '' }}
   PYTHONDONTWRITEBYTECODE: "1"
 
