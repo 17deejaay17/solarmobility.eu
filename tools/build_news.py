@@ -2,6 +2,13 @@
 """Build the home news slider from the static tile data tools/news_static.json (CTO-193, CCO-R210, LEGAL-R71, LEGAL-N66).
 
 Usage: python3 tools/build_news.py BUILD_DATE(dd.mm.yyyy)
+       python3 tools/build_news.py --csv URL_OR_PATH [--date dd.mm.yyyy] [--dry-run]
+
+CSV mode (CTO-199, CTO-N149, CCO-R271): reads the published CSV of tab 'News export' of the ViPV News Ledger
+(columns ID, Published, First checked, Source, Link, Tile headline, Tile fact, Tile icon; only rows with
+R = yes and a tile headline). Expiry = Published + 90 days, or First checked + 90 days where Published is not
+confirmed (LEGAL-R71 (7), (8)); the source line shows the date only where Published is filled. Order: newest
+first by that date, ID as tie break (CCO-R188), at most 5. Any other column or a malformed row aborts.
 
 Launch variant: the five strings of each tile are baked from tools/news_static.json (id, icon, headline, fact,
 publisher, published or empty, link, expires). A tile is dropped when BUILD_DATE is after its expiry date (LEGAL-R71 (8)).
@@ -9,7 +16,7 @@ Fewer than 3 tiles left: the cleared thin week box (title 'Latest from solar mob
 no tile left: the box is left out. 'Source: {publisher}, {dd.mm.yyyy}' only where published is filled, else 'Source: {publisher}'.
 Output goes between <!--home-news--> and <!--/home-news--> in index.html. Python 3 standard library only.
 """
-import html, json, re, sys, datetime, pathlib
+import csv, html, io, json, re, sys, datetime, pathlib, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IDX = ROOT / "index.html"
@@ -61,6 +68,44 @@ def load_static(build):
     return out, dropped
 
 
+NEWS_COLS = ["ID", "Published", "First checked", "Source", "Link", "Tile headline", "Tile fact", "Tile icon"]
+
+
+def load_csv(src, build):
+    if re.match(r"https?://", src):
+        if not src.startswith("https://docs.google.com/spreadsheets/"):
+            sys.exit("CSV URL is not a Google Sheets publish URL")
+        with urllib.request.urlopen(src, timeout=60) as f:
+            raw = f.read().decode("utf-8")
+    else:
+        raw = pathlib.Path(src).read_text(encoding="utf-8")
+    if raw.lstrip().lower().startswith("<"):
+        sys.exit("CSV source returned HTML, not CSV (tab not published?)")
+    rows = [r for r in csv.reader(io.StringIO(raw)) if any(c.strip() for c in r)]
+    if not rows or [h.strip() for h in rows[0]] != NEWS_COLS:
+        sys.exit("News export header differs from %s" % NEWS_COLS)
+    out, dropped = [], []
+    for r in rows[1:]:
+        r = (r + [""] * 8)[:8]
+        rid, pub_s, fc_s, publisher, link, head, fact, icon = [c.strip() for c in r]
+        pub, fc = pdate(pub_s), pdate(fc_s)
+        if (pub_s and pub is None) or fc is None:
+            sys.exit("row %s: Published must be empty or dd.mm.yyyy, First checked dd.mm.yyyy" % rid)
+        base = pub or fc
+        exp = base + datetime.timedelta(days=MAX_AGE_DAYS)
+        if build > exp:
+            dropped.append(rid)
+            continue
+        if base > build:
+            sys.exit("row %s: date after the build date" % rid)
+        t = {"id": rid, "icon": icon, "headline": head, "fact": fact, "publisher": publisher, "published": pub_s, "link": link}
+        if not re.fullmatch(r"https://[^\s\"'<>]+", link) or not publisher or not head:
+            sys.exit("tile %s incomplete" % rid)
+        out.append((pub, base, t))
+    out.sort(key=lambda x: (-x[1].toordinal(), x[2]["id"]))
+    return [(pub, t) for pub, _, t in out], dropped
+
+
 def icon_svg(r):
     slug = (r.get("icon") or "").strip().lower() or ICON_DEFAULT
     if slug not in ICONS:
@@ -81,14 +126,22 @@ def tile(i, n, d, r):
     src = "Source: %s%s" % (e(pub), (", " + d.strftime("%d.%m.%Y")) if d else "")
     return ('<article class="news-tile%s" role="group" aria-roledescription="slide" aria-label="%d of %d">'
             '%s<h3>%s</h3>%s<p class="src">%s</p>'
-            '<a class="more" href="%s" target="_blank" rel="noopener noreferrer">Read at %s</a></article>') % (
+            '<a class="more" href="%s" rel="noopener noreferrer" target="_blank">Read at %s</a></article>') % (
         cur, i + 1, n, icon_svg(r), e(head), ('<p class="fact">%s</p>' % e(fact)) if fact else "",
         src, e(r["link"].strip()), e(pub))
 
 
 def main():
-    build = datetime.datetime.strptime(sys.argv[1], "%d.%m.%Y").date()
-    shown, dropped = load_static(build)
+    dry = "--dry-run" in sys.argv
+    if "--csv" in sys.argv:
+        src = sys.argv[sys.argv.index("--csv") + 1]
+        d = sys.argv[sys.argv.index("--date") + 1] if "--date" in sys.argv else datetime.datetime.now().strftime("%d.%m.%Y")
+        build = datetime.datetime.strptime(d, "%d.%m.%Y").date()
+        shown, dropped = load_csv(src, build)
+    else:
+        d = sys.argv[1]
+        build = datetime.datetime.strptime(d, "%d.%m.%Y").date()
+        shown, dropped = load_static(build)
     ids = [r["id"] for _, r in shown]
     if len(ids) != len(set(ids)):
         sys.exit("duplicate tile id, abort")
@@ -127,9 +180,11 @@ def main():
     h2, k = re.subn(r"<!--home-news-->.*?<!--/home-news-->", lambda m: box, h, flags=re.S)
     if k != 1:
         sys.exit("home news markers not found")
-    IDX.write_text(h2, encoding="utf-8")
-    print("news build %s: shown %d %s, dropped expired %s, mode %s" % (
-        sys.argv[1], n, ids, dropped, "slider" if slider else ("box" if n else "none")))
+    state = "unchanged, nothing written" if h2 == h else ("dry run, nothing written (would change)" if dry else "written")
+    if h2 != h and not dry:
+        IDX.write_text(h2, encoding="utf-8")
+    print("news build %s: %s; shown %d %s, dropped expired %s, mode %s" % (
+        d, state, n, ids, dropped, "slider" if slider else ("box" if n else "none")))
 
 
 if __name__ == "__main__":

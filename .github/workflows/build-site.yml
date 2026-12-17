@@ -1,0 +1,113 @@
+# Scheduled release build of the tenders page and the home news tiles (CTO-199; tenders part from 9579153 / CTO-158, design CTO-R39).
+# Tenders: tab Export of the website sheet, published as CSV; it holds only rows that pass, held back rows never leave the sheet.
+# News: tab 'News export' of the ViPV News Ledger, published as CSV (CTO-N149, CCO-R271).
+# Both scripts fail closed: any violation stops that step and nothing of it is committed (GitHub mails a failed run).
+# Release guard (LEGAL-R75 (1)): if the tenders build fails, a guard step still sets the cleared fallback line from the
+# first working day of the next quarter, so the page never keeps a 'next release' line past that day.
+name: Build tenders and news
+
+on:
+  push:
+    branches: [release-build]         # test branch only: always a dry run, never commits (CTO-199 tests)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build and check, commit nothing"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "7 12 * * 1"              # every Monday 12:07 UTC (13:07 Berlin), after Penny's Monday check
+    - cron: "7 12 28-31 3,6,9,12 *"   # daily around each quarter start: release build date (Export config build_release)
+    - cron: "7 12 1-7 1,4,7,10 *"     # ... and the guard date (first working day of the quarter)
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+env:
+  # Published CSV of tab Export only (File > Share > Publish to web > Export > CSV). Never publish the whole sheet.
+  CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRcjd_UtD4B8yDMyB3e7_ibojR7JF-srOU7rjxDU0o_1CeChdtDjWZ45ardDXO4j9cc9W487cwA9iZC/pub?gid=1852440370&single=true&output=csv"
+  # Published CSV of tab 'News export' of the ViPV News Ledger (sheetId 2115319390). Empty = news step skipped.
+  NEWS_CSV_URL: ""
+  DRY: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) && '--dry-run' || '' }}
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
+
+      - name: Build date
+        id: d
+        run: echo "date=$(TZ=Europe/Berlin date +%d.%m.%Y)" >> "$GITHUB_OUTPUT"
+
+      - name: Tenders build
+        id: tenders
+        continue-on-error: true
+        run: |
+          case "$CSV_URL" in
+            https://docs.google.com/spreadsheets/d/e/*output=csv*) ;;
+            *) echo "CSV_URL is not a published CSV URL"; exit 1 ;;
+          esac
+          OUT=$(python3 tools/build_tenders.py --csv "$CSV_URL" --date "${{ steps.d.outputs.date }}" $DRY)
+          echo "$OUT"
+          echo "summary=$(echo "$OUT" | grep -o 'shown [0-9]* ([^)]*), open [0-9]*, held back N=[0-9]*; cutoff [0-9-]*; released [a-z]*; guard [0-9.]*[A-Z ]*' || true)" >> "$GITHUB_OUTPUT"
+
+      - name: Release guard (only if the tenders build failed)
+        if: steps.tenders.outcome == 'failure'
+        run: python3 tools/build_tenders.py --guard-only --date "${{ steps.d.outputs.date }}" $DRY
+
+      - name: Test only, guard on 03.01. and 04.01.2027 (dry run)
+        if: github.event_name == 'push'
+        run: |
+          git stash -q || true
+          python3 tools/build_tenders.py --guard-only --date 03.01.2027 --dry-run
+          python3 tools/build_tenders.py --guard-only --date 04.01.2027 --dry-run
+          git stash pop -q || true
+
+      - name: News tiles build
+        id: news
+        continue-on-error: true
+        run: |
+          if [ -z "$NEWS_CSV_URL" ]; then echo "NEWS_CSV_URL not set: news step skipped"; exit 0; fi
+          case "$NEWS_CSV_URL" in
+            https://docs.google.com/spreadsheets/d/e/*output=csv*) ;;
+            *) echo "NEWS_CSV_URL is not a published CSV URL"; exit 1 ;;
+          esac
+          python3 tools/build_news.py --csv "$NEWS_CSV_URL" --date "${{ steps.d.outputs.date }}" $DRY
+
+      - name: Link check
+        run: python3 tools/external_links.py --check
+
+      - name: Commit and push
+        if: env.DRY == ''
+        run: |
+          if git diff --quiet; then echo "No change, no commit"; exit 0; fi
+          BAD=$(git status --porcelain | grep -v '__pycache__' | grep -vxF -e ' M tenders/index.html' -e ' M index.html' || true)
+          if [ -n "$BAD" ]; then echo "Unexpected changes: $BAD"; exit 1; fi
+          git config user.name "site-build"
+          git config user.email "site-build@users.noreply.github.com"
+          git add tenders/index.html index.html
+          # counts only, never row text (CTO-R39)
+          git commit -m "Site build ${{ steps.d.outputs.date }}: tenders ${{ steps.tenders.outcome }} ${{ steps.tenders.outputs.summary }}; news ${{ steps.news.outcome }}"
+          git push origin HEAD:main
+
+      - name: Request Pages build
+        if: env.DRY == ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Fail the run if a build step failed
+        if: steps.tenders.outcome == 'failure' || steps.news.outcome == 'failure'
+        run: |
+          echo "tenders: ${{ steps.tenders.outcome }}, news: ${{ steps.news.outcome }} (see the step logs)"
+          exit 1
