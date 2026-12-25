@@ -23,7 +23,7 @@ header.top nav a.cta{color:#fff;border:1px solid var(--dusk-500);border-radius:8
 h1,h2,h3{font-weight:500;color:var(--dusk-900)}
 h2{font-size:30px;line-height:38px;margin:0 0 16px;letter-spacing:-.01em}
 h3{font-size:19px;line-height:26px;margin:0 0 6px}
-.lead{font-size:20px;line-height:30px;max-width:720px;margin:0 0 16px}
+.lead{font-size:20px;line-height:30px;max-width:720px;margin:0 0 16px;text-wrap:pretty}
 .muted{color:var(--ink-muted)}
 .small{font-size:14px;line-height:22px}
 .btn{display:inline-block;background:var(--dusk-900);color:#fff;font-weight:500;text-decoration:none;padding:13px 22px;border-radius:8px;border:0;font:inherit;font-weight:500;cursor:pointer}
@@ -105,6 +105,7 @@ footer p{margin:0}
 .tender .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .badge{font-size:12px;line-height:18px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--dusk-100);color:var(--dusk-900);white-space:nowrap}
 .badge.open{background:var(--dusk-700);color:#fff}
+.badge.b-open{background:#2B1F45;color:#FAF8F5}
 .tender dl{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;margin:14px 0;font-size:15px;line-height:23px}
 .tender dt{color:var(--ink-muted)}
 .tender dd{margin:0;overflow-wrap:anywhere}

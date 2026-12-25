@@ -380,7 +380,7 @@ def article(r, build, sec):
     if notice:
         src_html += '<p class="n">Notice: %s</p>' % e(notice)
     country = COUNTRIES.get(r["country"].strip(), r["country"].strip())
-    return ('<article class="tender%s" id="%s" data-open="%s"><div class="top"><div><h3>%s</h3>%s<p class="buyer">%s · %s</p></div><span class="badge">%s</span></div>\n'
+    return ('<article class="tender%s" id="%s" data-open="%s"><div class="top"><div><h3>%s</h3>%s<p class="buyer">%s · %s</p></div><span class="badge%s">%s</span></div>\n'
             '<div class="facts">\n'
             '<div><p class="k">%s</p><p>%s</p>%s</div>\n'
             '<div><p class="k">Status and deadline</p><p>%s</p></div>\n'
@@ -388,7 +388,7 @@ def article(r, build, sec):
             '<div><p class="k">Contact</p><p>%s</p></div>\n'
             '</div>\n<p class="use">%s</p>\n</article>') % (
         " open" if key == "open" else "", tid, "1" if key == "open" else "0", e(t["title"]), orig_line(t["title_orig"], t["lang"]),
-        e(r["buyer"]), e(country), e(badge),
+        e(r["buyer"]), e(country), " b-open" if key == "open" else "", e(badge),
         e(spec[0]), e(spec[1]), orig_line(strip_weight(t["detail_orig"])[0], t["lang"]), e(sd), src_html, contact_html(r), e(use))
 
 
